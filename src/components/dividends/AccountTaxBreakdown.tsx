@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info } from 'lucide-react';
 import type { AccountIncomeGroup } from '../../types/dividends';
 
 interface AccountTaxBreakdownProps {
@@ -19,16 +19,13 @@ export const AccountTaxBreakdown: React.FC<AccountTaxBreakdownProps> = React.mem
     ({ groups, metadataLoading }) => {
         return (
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 flex flex-col">
-                <div className="flex items-center gap-2.5 mb-4">
-                    <ShieldCheck size={18} className="text-blue-400" />
-                    <div>
-                        <h2 className="text-base font-bold text-white tracking-tight">
-                            Account &amp; Canadian Tax Breakdown
-                        </h2>
-                        <p className="text-xs text-slate-400">
-                            Income by account type &amp; US 15% withholding tax efficiency
-                        </p>
-                    </div>
+                <div className="mb-4">
+                    <h2 className="text-base font-bold text-white tracking-tight">
+                        Account &amp; Canadian Tax Breakdown
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                        Income by account type &amp; US 15% withholding tax efficiency
+                    </p>
                 </div>
 
                 {metadataLoading ? (
@@ -76,10 +73,10 @@ export const AccountTaxBreakdown: React.FC<AccountTaxBreakdownProps> = React.mem
                                     </div>
 
                                     <div className="text-right shrink-0">
-                                        <p className="font-mono font-bold text-sm text-emerald-400 tabular-nums">
+                                        <p className="font-bold text-sm text-emerald-400 tabular-nums">
                                             {fmtCad(group.projectedAnnualCad)}/yr
                                         </p>
-                                        <p className="font-mono text-[11px] text-slate-400 tabular-nums">
+                                        <p className="text-[11px] text-slate-400 tabular-nums">
                                             YTD {fmtCad(group.ytdCad)} · {group.shareOfTotalPct.toFixed(1)}%
                                         </p>
                                     </div>
@@ -90,7 +87,7 @@ export const AccountTaxBreakdown: React.FC<AccountTaxBreakdownProps> = React.mem
                                         {group.usPayers.map((payer, idx) => (
                                             <span
                                                 key={`${payer.ticker}-${payer.accountName}-${idx}`}
-                                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono border bg-slate-900 ${
+                                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] border bg-slate-900 ${
                                                     payer.taxTreatment === 'withholding-lost'
                                                         ? 'border-blue-500/40 text-blue-300'
                                                         : payer.taxTreatment === 'treaty-exempt'

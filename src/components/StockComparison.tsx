@@ -98,7 +98,6 @@ const CompareTooltip = ({ active, payload, label, isDark }: CompareTooltipProps)
               style={{
                 color: entry.value >= 0 ? posColor : negColor,
                 fontWeight: 700,
-                fontFamily: 'monospace',
               }}
             >
               {formatPct(entry.value)}
@@ -192,16 +191,11 @@ const StockComparison: React.FC = () => {
     <section className="space-y-5">
       {/* Section Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-            <BarChart2 size={20} />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-white tracking-tight">Performance Comparison</h2>
-            <p className="text-xs text-slate-300">
-              Normalized % total return (dividend-adjusted) — all symbols indexed to 0% at period start
-            </p>
-          </div>
+        <div>
+          <h2 className="text-xl font-bold text-white tracking-tight">Performance Comparison</h2>
+          <p className="text-xs text-slate-300">
+            Normalized % total return (dividend-adjusted) — all symbols indexed to 0% at period start
+          </p>
         </div>
       </div>
 
@@ -229,7 +223,7 @@ const StockComparison: React.FC = () => {
                     backgroundColor: `${color}18`,
                     borderColor: `${color}66`,
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold font-mono border text-white"
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border text-white"
                 >
                   <span
                     className="w-2.5 h-2.5 rounded-full shrink-0"
@@ -416,18 +410,18 @@ const StockComparison: React.FC = () => {
                             className="w-3 h-3 rounded-full shrink-0"
                             style={{ backgroundColor: color }}
                           />
-                          <span className="text-white font-bold font-mono text-sm">{sym}</span>
+                          <span className="text-white font-bold text-sm">{sym}</span>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 text-right font-mono tabular-nums text-sm text-slate-300">
+                      <td className="px-5 py-3.5 text-right tabular-nums text-sm text-slate-300">
                         ${s.firstPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-mono tabular-nums text-sm text-white font-semibold">
+                      <td className="px-5 py-3.5 text-right tabular-nums text-sm text-white font-semibold">
                         ${s.currentPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </td>
                       <td className="px-5 py-3.5 text-right">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono tabular-nums font-bold text-sm border ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg tabular-nums font-bold text-sm border ${
                             isPos
                               ? 'bg-green-500/15 border-green-500/35 text-green-400'
                               : 'bg-red-500/15 border-red-500/35 text-red-400'

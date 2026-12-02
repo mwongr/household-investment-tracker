@@ -2,15 +2,12 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
     X,
     Upload,
-    FileText,
     Download,
     CheckCircle2,
     AlertCircle,
     ChevronDown,
     ChevronUp,
     RefreshCw,
-    Wallet,
-    Tag,
     ArrowRight,
     RotateCcw,
     Maximize2,
@@ -460,12 +457,8 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                 
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90 shrink-0">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-blue-500/15 rounded-xl border border-blue-500/30 text-blue-400">
-                            <Upload size={22} />
-                        </div>
-                        <div>
-                            <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                    <div>
+                        <h2 className="text-xl font-bold text-white flex items-center gap-2">
                                 Import Investments
                                 {parseResult?.brokerPreset === 'wealthsimple' && (
                                     <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
@@ -487,7 +480,6 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                 Import current portfolio holdings or historical transactions into an account
                             </p>
                         </div>
-                    </div>
                     <div className="flex items-center gap-1.5">
                         <button
                             type="button"
@@ -530,8 +522,8 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                     <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 space-y-3.5">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
-                                <label className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                                    <Wallet size={15} className="text-blue-400" /> Destination Account
+                                <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    Destination Account
                                 </label>
                                 <p className="text-[11px] text-slate-400 mt-0.5">
                                     {targetType === 'new'
@@ -656,7 +648,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                         placeholder="0.00"
                                         value={newCashBalance}
                                         onChange={e => setNewCashBalance(e.target.value)}
-                                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-blue-500"
                                     />
                                 </div>
                             </div>
@@ -667,8 +659,8 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                     <div className="space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                    <FileText size={15} className="text-blue-400" /> Select CSV File
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    Select CSV File
                                 </span>
                                 <div className="flex items-center gap-1 bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs">
                                     <button
@@ -783,7 +775,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     }}
                                     placeholder={`Paste CSV text here...\nExample:\nTicker,Shares,Average Cost,Currency\nXEQT.TO,100,28.50,CAD\nVFV.TO,50,118.25,CAD`}
                                     rows={5}
-                                    className="w-full bg-slate-900 border border-slate-700 text-white font-mono text-xs rounded-xl p-3 focus:outline-none focus:border-blue-500"
+                                    className="w-full bg-slate-900 border border-slate-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-blue-500"
                                 />
                             </div>
                         )}
@@ -1014,7 +1006,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                                         Valid Records
                                     </span>
-                                    <span className="text-xl font-bold font-mono text-green-400">
+                                    <span className="text-xl font-bold text-green-400">
                                         {parseResult.stats.validRows}
                                     </span>
                                     <span className="text-xs text-slate-400 ml-1">
@@ -1026,7 +1018,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                                         Unique Tickers
                                     </span>
-                                    <span className="text-xl font-bold font-mono text-blue-400">
+                                    <span className="text-xl font-bold text-blue-400">
                                         {parseResult.stats.tickersCount}
                                     </span>
                                 </div>
@@ -1035,7 +1027,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                                         Est. Total Cost
                                     </span>
-                                    <span className="text-xl font-bold font-mono text-white">
+                                    <span className="text-xl font-bold text-white">
                                         ${parseResult.stats.totalEstimatedValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </span>
                                 </div>
@@ -1044,7 +1036,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
                                         Errors
                                     </span>
-                                    <span className={`text-xl font-bold font-mono ${parseResult.stats.invalidRows > 0 ? 'text-amber-400' : 'text-slate-400'}`}>
+                                    <span className={`text-xl font-bold ${parseResult.stats.invalidRows > 0 ? 'text-amber-400' : 'text-slate-400'}`}>
                                         {parseResult.stats.invalidRows}
                                     </span>
                                 </div>
@@ -1059,19 +1051,19 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-[11px] text-slate-400">
                                         <div className="bg-slate-800/50 p-2 rounded-lg border border-slate-750">
                                             <span className="font-bold text-white block mb-0.5">Deposit / Withdrawal</span>
-                                            Cash amount goes in <span className="text-blue-300 font-mono">Amount</span>. Ticker & Shares stay empty.
+                                            Cash amount goes in <span className="text-blue-300">Amount</span>. Ticker & Shares stay empty.
                                         </div>
                                         <div className="bg-slate-800/50 p-2 rounded-lg border border-slate-750">
                                             <span className="font-bold text-white block mb-0.5">Dividend Payout</span>
-                                            Stock in <span className="text-blue-300 font-mono">Ticker</span>, cash received in <span className="text-blue-300 font-mono">Amount</span>.
+                                            Stock in <span className="text-blue-300">Ticker</span>, cash received in <span className="text-blue-300">Amount</span>.
                                         </div>
                                         <div className="bg-slate-800/50 p-2 rounded-lg border border-slate-750">
                                             <span className="font-bold text-white block mb-0.5">Buy / Sell Order</span>
-                                            Stock in <span className="text-blue-300 font-mono">Ticker</span>, <span className="text-blue-300 font-mono">Shares</span>, and <span className="text-blue-300 font-mono">Price</span>.
+                                            Stock in <span className="text-blue-300">Ticker</span>, <span className="text-blue-300">Shares</span>, and <span className="text-blue-300">Price</span>.
                                         </div>
                                         <div className="bg-slate-800/50 p-2 rounded-lg border border-slate-750">
                                             <span className="font-bold text-white block mb-0.5">DRIP (Reinvested)</span>
-                                            Stock in <span className="text-blue-300 font-mono">Ticker</span>, new shares in <span className="text-blue-300 font-mono">Shares</span>, price in <span className="text-blue-300 font-mono">Price</span>.
+                                            Stock in <span className="text-blue-300">Ticker</span>, new shares in <span className="text-blue-300">Shares</span>, price in <span className="text-blue-300">Price</span>.
                                         </div>
                                     </div>
                                 </div>
@@ -1081,23 +1073,18 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                             {parseResult.detectedTickers.length > 0 && (
                                 <div className="bg-slate-900 border border-slate-700/80 rounded-xl overflow-hidden shadow-lg">
                                     <div className="px-4 py-3 bg-slate-800/80 border-b border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                        <div className="flex items-center gap-2.5">
-                                            <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                                                <Tag size={16} />
+                                        <div>
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-xs font-bold uppercase tracking-wider text-white">
+                                                    Review &amp; Correct Stock Symbols
+                                                </span>
+                                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                                                    {parseResult.detectedTickers.length} Symbols
+                                                </span>
                                             </div>
-                                            <div>
-                                                <div className="flex items-center gap-2">
-                                                    <span className="text-xs font-bold uppercase tracking-wider text-white">
-                                                        Review &amp; Correct Stock Symbols
-                                                    </span>
-                                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 font-mono">
-                                                        {parseResult.detectedTickers.length} Symbols
-                                                    </span>
-                                                </div>
-                                                <p className="text-[11px] text-slate-400 mt-0.5">
-                                                    Assign exchange suffixes (e.g. <span className="font-mono text-slate-200">CL.CN</span>, <span className="font-mono text-slate-200">AYR-A.CN</span>) or set currency (e.g. <span className="font-mono text-slate-200">TRUL</span> in USD). Mappings are saved for future imports.
-                                                </p>
-                                            </div>
+                                            <p className="text-[11px] text-slate-400 mt-0.5">
+                                                Assign exchange suffixes (e.g. <span className="text-slate-200">CL.CN</span>, <span className="text-slate-200">AYR-A.CN</span>) or set currency (e.g. <span className="text-slate-200">TRUL</span> in USD). Mappings are saved for future imports.
+                                            </p>
                                         </div>
                                         <button
                                             type="button"
@@ -1127,7 +1114,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                                     >
                                                         {/* Raw CSV Symbol Info */}
                                                         <div className="flex items-center gap-2.5 min-w-[220px]">
-                                                            <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-mono font-bold text-xs border border-slate-700 shadow-sm">
+                                                            <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold text-xs border border-slate-700 shadow-sm">
                                                                 {item.rawTicker}
                                                             </span>
                                                             <div className="min-w-0">
@@ -1136,7 +1123,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                                                         {item.sampleName}
                                                                     </div>
                                                                 )}
-                                                                <span className="text-[11px] text-slate-400 font-mono">
+                                                                <span className="text-[11px] text-slate-400">
                                                                     {item.count} {item.count === 1 ? 'transaction' : 'transactions'}
                                                                 </span>
                                                             </div>
@@ -1156,12 +1143,12 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                                                     value={currentTarget}
                                                                     onChange={e => handleUpdateTicker(item.rawTicker, e.target.value)}
                                                                     placeholder="Target Ticker"
-                                                                    className="w-28 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 focus:border-blue-500 text-white font-mono font-bold text-xs outline-none shadow-inner"
+                                                                    className="w-28 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 focus:border-blue-500 text-white font-bold text-xs outline-none shadow-inner"
                                                                 />
                                                             </div>
 
                                                             {/* Quick Exchange Suffix Buttons */}
-                                                            <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-lg border border-slate-800 text-[10px] font-mono">
+                                                            <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-lg border border-slate-800 text-[10px]">
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => handleApplySuffix(item.rawTicker, currentTarget, '.CN')}
@@ -1296,7 +1283,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                                 <th className="px-3 py-2">Curr</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-slate-800/70 font-mono">
+                                        <tbody className="divide-y divide-slate-800/70">
                                             {parseResult.validatedRows.slice(0, 50).map(row => {
                                                 const tx = row.transaction;
                                                 const holding = row.holdingSummary;
@@ -1350,7 +1337,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                                                         <td className="px-3 py-2 text-right font-bold text-white">
                                                             ${(tx?.amount || holding?.totalCost || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                         </td>
-                                                        <td className="px-3 py-2 font-mono">
+                                                        <td className="px-3 py-2">
                                                             <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                                                 (tx?.currency || holding?.currency) === 'USD'
                                                                     ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'

@@ -5,26 +5,14 @@ import {
     Trash2,
     AlertTriangle,
     Check,
-    Settings as SettingsIcon,
-    Folder,
     FolderOpen,
-    Users,
-    Building2,
     Plus,
     Save,
     X,
     Pencil,
     Sun,
     Moon,
-    ToggleRight,
-    TrendingUp,
-    Calculator,
-    Percent,
-    ShieldAlert,
-    Database,
-    Tag,
     Sparkles,
-    Heart,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useTheme } from '../context/ThemeContext';
@@ -39,8 +27,6 @@ interface EntityItem {
 }
 
 interface EntityManagerCardProps {
-    icon: React.ReactNode;
-    iconTone: string;
     title: string;
     description: string;
     itemLabel: string;
@@ -53,8 +39,6 @@ interface EntityManagerCardProps {
 }
 
 const EntityManagerCard: React.FC<EntityManagerCardProps> = ({
-    icon,
-    iconTone,
     title,
     description,
     itemLabel,
@@ -114,17 +98,14 @@ const EntityManagerCard: React.FC<EntityManagerCardProps> = ({
         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden flex flex-col">
             {/* Header */}
             <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                    <div className={`p-2.5 rounded-xl border shrink-0 ${iconTone}`}>{icon}</div>
-                    <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                            <h2 className="text-lg font-bold text-white tracking-tight truncate">{title}</h2>
-                            <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-800 border border-slate-700 text-slate-300">
+                <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                        <h2 className="text-lg font-bold text-white tracking-tight truncate">{title}</h2>
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-800 border border-slate-700 text-slate-300">
                                 {items.length}
                             </span>
                         </div>
                         <p className="text-xs text-slate-300 truncate">{description}</p>
-                    </div>
                 </div>
                 {!isAdding && (
                     <button
@@ -243,7 +224,7 @@ const EntityManagerCard: React.FC<EntityManagerCardProps> = ({
                                                 <span className="font-semibold text-sm text-white truncate">
                                                     {item.name}
                                                 </span>
-                                                <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
+                                                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 border border-slate-700 text-slate-300 shrink-0">
                                                     {accountCount} {accountCount === 1 ? 'account' : 'accounts'}
                                                 </span>
                                             </div>
@@ -289,38 +270,27 @@ const FeaturesCard = () => {
             key: 'enableNetWorth' as const,
             title: 'Net Worth Tracker',
             description: 'Track external bank cash, liabilities, and living expenses',
-            icon: <TrendingUp size={18} />,
-            tone: 'bg-blue-500/15 border-blue-500/35 text-blue-400',
             enabled: preferences.enableNetWorth,
         },
         {
             key: 'enableTaxOptimizer' as const,
             title: 'Tax Optimizer',
             description: 'Model RRSP contributions and marginal tax bracket refunds',
-            icon: <Percent size={18} />,
-            tone: 'bg-blue-500/15 border-blue-500/35 text-blue-400',
             enabled: preferences.enableTaxOptimizer,
         },
         {
             key: 'enableAcbTracker' as const,
             title: 'ACB Tracker',
             description: 'Track Adjusted Cost Base and capital gains for non-registered accounts',
-            icon: <Calculator size={18} />,
-            tone: 'bg-blue-500/15 border-blue-500/35 text-blue-400',
             enabled: preferences.enableAcbTracker,
         },
     ];
 
     return (
         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden flex flex-col">
-            <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400 shrink-0">
-                    <ToggleRight size={20} />
-                </div>
-                <div>
-                    <h2 className="text-lg font-bold text-white tracking-tight">Features &amp; Modules</h2>
-                    <p className="text-xs text-slate-300">Show or hide optional pages in the navigation bar</p>
-                </div>
+            <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80">
+                <h2 className="text-lg font-bold text-white tracking-tight">Features &amp; Modules</h2>
+                <p className="text-xs text-slate-300">Show or hide optional pages in the navigation bar</p>
             </div>
 
             <div className="p-5 space-y-3 flex-1">
@@ -330,23 +300,20 @@ const FeaturesCard = () => {
                         onClick={() => updatePreferences({ [mod.key]: !mod.enabled })}
                         className="flex items-center justify-between gap-4 p-4 bg-slate-900/65 hover:bg-slate-900/90 rounded-xl border border-slate-700/80 cursor-pointer transition-colors"
                     >
-                        <div className="flex items-center gap-3.5 min-w-0">
-                            <div className={`p-2 rounded-xl border shrink-0 ${mod.tone}`}>{mod.icon}</div>
-                            <div className="min-w-0">
-                                <div className="flex items-center gap-2">
-                                    <h3 className="font-bold text-sm text-white">{mod.title}</h3>
-                                    <span
-                                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
-                                            mod.enabled
-                                                ? 'bg-blue-500/15 border-blue-500/35 text-blue-400'
-                                                : 'bg-slate-800 border-slate-700 text-slate-400'
-                                        }`}
-                                    >
-                                        {mod.enabled ? 'Active' : 'Hidden'}
-                                    </span>
-                                </div>
-                                <p className="text-xs text-slate-300 mt-0.5">{mod.description}</p>
+                        <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                                <h3 className="font-bold text-sm text-white">{mod.title}</h3>
+                                <span
+                                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                                        mod.enabled
+                                            ? 'bg-blue-500/15 border-blue-500/35 text-blue-400'
+                                            : 'bg-slate-800 border-slate-700 text-slate-400'
+                                    }`}
+                                >
+                                    {mod.enabled ? 'Active' : 'Hidden'}
+                                </span>
                             </div>
+                            <p className="text-xs text-slate-300 mt-0.5">{mod.description}</p>
                         </div>
 
                         <button
@@ -493,16 +460,11 @@ const Settings = () => {
         <div className="space-y-6 pb-12">
             {/* Page Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                        <SettingsIcon size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Configure household members, financial institutions, enabled modules, theme &amp; backups
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Settings</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Configure household members, financial institutions, enabled modules, theme &amp; backups
+                    </p>
                 </div>
 
                 {/* Theme Toggle */}
@@ -571,8 +533,6 @@ const Settings = () => {
             {/* Row 1: Household Members, Financial Institutions & Account Types */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <EntityManagerCard
-                    icon={<Users size={20} />}
-                    iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
                     title="Household Members"
                     description="Individuals linked to accounts & tax views"
                     itemLabel="Member"
@@ -585,8 +545,6 @@ const Settings = () => {
                 />
 
                 <EntityManagerCard
-                    icon={<Building2 size={20} />}
-                    iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
                     title="Financial Institutions"
                     description="Brokerages and banks holding your accounts"
                     itemLabel="Institution"
@@ -599,8 +557,6 @@ const Settings = () => {
                 />
 
                 <EntityManagerCard
-                    icon={<Tag size={20} />}
-                    iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
                     title="Account Types"
                     description="Account classifications (TFSA, RRSP, FHSA, etc.)"
                     itemLabel="Type"
@@ -620,16 +576,11 @@ const Settings = () => {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Data Management */}
                 <section className="lg:col-span-2 bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
-                    <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400 shrink-0">
-                            <Database size={20} />
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-white tracking-tight">Data Management &amp; Backups</h2>
-                            <p className="text-xs text-slate-300">
-                                Export JSON snapshots, restore from a file, or configure the script backup path
-                            </p>
-                        </div>
+                    <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80">
+                        <h2 className="text-lg font-bold text-white tracking-tight">Data Management &amp; Backups</h2>
+                        <p className="text-xs text-slate-300">
+                            Export JSON snapshots, restore from a file, or configure the script backup path
+                        </p>
                     </div>
 
                     <div className="p-5 space-y-5">
@@ -675,12 +626,9 @@ const Settings = () => {
 
                             <div className={`bg-slate-900/65 border rounded-xl p-4 flex flex-col justify-between gap-4 ${isDemoData ? 'border-blue-500/40 bg-blue-500/5' : 'border-slate-700/80'}`}>
                                 <div>
-                                    <div className="flex items-center gap-1.5">
-                                        <Sparkles size={16} className="text-blue-400" />
-                                        <h3 className="font-bold text-sm text-white">
-                                            {isDemoData ? 'Demo Mode Active' : 'Sample / Demo Data'}
-                                        </h3>
-                                    </div>
+                                    <h3 className="font-bold text-sm text-white">
+                                        {isDemoData ? 'Demo Mode Active' : 'Sample / Demo Data'}
+                                    </h3>
                                     <p className="text-xs text-slate-300 mt-1">
                                         {isDemoData
                                             ? 'Currently viewing sample household data. Clear it when ready for your real data.'
@@ -716,12 +664,9 @@ const Settings = () => {
                         </div>
 
                         <div className="bg-slate-900/65 border border-slate-700/80 rounded-xl p-4 space-y-2">
-                            <div className="flex items-center gap-2">
-                                <Folder size={15} className="text-blue-400" />
-                                <h3 className="font-bold text-sm text-white">Automated Backup Location</h3>
-                            </div>
+                            <h3 className="font-bold text-sm text-white">Automated Backup Location</h3>
                             <p className="text-xs text-slate-300">
-                                Folder path used by <code className="font-mono text-blue-400">Start App.bat</code> when saving automatic backups.
+                                Folder path used by <code className="text-blue-400">Start App.bat</code> when saving automatic backups.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-2">
                                 <input
@@ -732,7 +677,7 @@ const Settings = () => {
                                         setBackupPath(e.target.value);
                                     }}
                                     placeholder="e.g. D:\Backups"
-                                    className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2 text-sm font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                    className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                 />
                                 <button
                                     type="button"
@@ -753,14 +698,9 @@ const Settings = () => {
 
                 {/* Danger Zone */}
                 <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden flex flex-col">
-                    <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-red-400 shrink-0">
-                            <ShieldAlert size={20} />
-                        </div>
-                        <div>
-                            <h2 className="text-lg font-bold text-red-400 tracking-tight">Danger Zone</h2>
-                            <p className="text-xs text-slate-300">Irreversible destructive actions</p>
-                        </div>
+                    <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80">
+                        <h2 className="text-lg font-bold text-red-400 tracking-tight">Danger Zone</h2>
+                        <p className="text-xs text-slate-300">Irreversible destructive actions</p>
                     </div>
 
                     <div className="p-5 flex-1 flex flex-col justify-between gap-5">
@@ -783,18 +723,13 @@ const Settings = () => {
 
             {/* Row 4: Support the Project */}
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700 text-rose-400 shrink-0">
-                        <Heart size={18} />
-                    </div>
-                    <div className="min-w-0">
-                        <h2 className="text-sm font-bold text-white tracking-tight">
-                            Support Household Investment Tracker
-                        </h2>
-                        <p className="text-xs text-slate-300">
-                            If this app helps you manage your household portfolio, consider supporting ongoing development.
-                        </p>
-                    </div>
+                <div className="min-w-0">
+                    <h2 className="text-sm font-bold text-white tracking-tight">
+                        Support Household Investment Tracker
+                    </h2>
+                    <p className="text-xs text-slate-300">
+                        If this app helps you manage your household portfolio, consider supporting ongoing development.
+                    </p>
                 </div>
                 <KofiButton size="md" className="self-start sm:self-auto" />
             </section>

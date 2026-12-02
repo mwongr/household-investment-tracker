@@ -5,10 +5,7 @@ import {
     Copy,
     Download,
     ExternalLink,
-    Info,
     RotateCcw,
-    Sparkles,
-    Terminal,
     X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -66,21 +63,16 @@ export const UpdateModal: React.FC = () => {
             <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 bg-slate-900/80">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-blue-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                            <Sparkles className="w-5 h-5" />
-                        </div>
-                        <div>
-                            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                                Update Available
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                    v{versionInfo.latestVersion}
-                                </span>
-                            </h2>
-                            <p className="text-sm text-slate-400 mt-0.5">
-                                A newer version of Household Investment Tracker is ready.
-                            </p>
-                        </div>
+                    <div>
+                        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                            Update Available
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                v{versionInfo.latestVersion}
+                            </span>
+                        </h2>
+                        <p className="text-sm text-slate-400 mt-0.5">
+                            A newer version of Household Investment Tracker is ready.
+                        </p>
                     </div>
                     <button
                         type="button"
@@ -121,9 +113,8 @@ export const UpdateModal: React.FC = () => {
                     {/* Release Notes */}
                     {versionInfo.releaseNotes && (
                         <div className="bg-blue-950/20 border border-blue-500/20 rounded-xl p-4">
-                            <div className="flex items-center gap-2 text-blue-400 font-semibold mb-1.5">
-                                <Info className="w-4 h-4 shrink-0" />
-                                <span>Release Notes</span>
+                            <div className="text-blue-400 font-semibold mb-1.5">
+                                Release Notes
                             </div>
                             <p className="text-slate-300 whitespace-pre-wrap leading-relaxed">
                                 {versionInfo.releaseNotes}
@@ -166,10 +157,9 @@ export const UpdateModal: React.FC = () => {
                     ) : (
                         <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2 text-slate-300 font-semibold">
-                                    <Terminal className="w-4 h-4 text-emerald-400" />
-                                    <span>How to Update via Git</span>
-                                </div>
+                                <span className="text-slate-300 font-semibold">
+                                    How to Update via Git
+                                </span>
                                 <button
                                     type="button"
                                     onClick={handleCopy}
@@ -190,7 +180,7 @@ export const UpdateModal: React.FC = () => {
                             </div>
 
                             {/* Terminal snippet */}
-                            <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 font-mono text-xs text-emerald-300 flex items-center justify-between overflow-x-auto">
+                            <div className="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-emerald-300 flex items-center justify-between overflow-x-auto">
                                 <code>{commandText}</code>
                             </div>
 

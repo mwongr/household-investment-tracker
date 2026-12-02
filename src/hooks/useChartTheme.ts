@@ -19,31 +19,30 @@ export function useChartTheme(): ChartTheme {
     return useMemo<ChartTheme>(
         () => ({
             isDark,
-            tickColor: isDark ? '#94a3b8' : '#57534E',
-            gridColor: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(28, 25, 23, 0.08)',
+            tickColor: isDark ? '#94a3b8' : '#494d54',
+            gridColor: isDark ? 'rgba(148, 163, 184, 0.14)' : '#e3e6ed',
             tooltipStyle: {
                 backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                borderColor: isDark ? '#334155' : '#e4ddd0',
+                borderColor: isDark ? '#334155' : '#e3e6ed',
                 borderRadius: '0.75rem',
-                color: isDark ? '#f8fafc' : '#1c1917',
+                color: isDark ? '#f8fafc' : '#12161d',
                 fontSize: '12px',
                 padding: '8px 12px',
                 boxShadow: isDark
                     ? '0 10px 25px -5px rgba(0,0,0,0.4)'
-                    : '0 10px 25px -5px rgba(28, 25, 23, 0.12)',
+                    : '0 10px 25px -5px rgba(18, 22, 29, 0.12)',
             },
             tooltipItemStyle: {
-                color: isDark ? '#f8fafc' : '#1c1917',
+                color: isDark ? '#f8fafc' : '#12161d',
                 fontWeight: 700,
-                fontFamily: 'monospace',
             },
             tooltipLabelStyle: {
-                color: isDark ? '#cbd5e1' : '#57534e',
+                color: isDark ? '#cbd5e1' : '#494d54',
                 fontWeight: 600,
                 marginBottom: '2px',
             },
-            cursorFill: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(28, 25, 23, 0.06)',
-            cursorStroke: isDark ? '#64748b' : '#78716c',
+            cursorFill: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(37, 99, 235, 0.06)',
+            cursorStroke: isDark ? '#64748b' : '#8f9298',
         }),
         [isDark]
     );

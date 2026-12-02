@@ -90,7 +90,7 @@ const RangeBar = ({ label, low, high, current }: { label: string; low?: number; 
         <div className="py-2.5 border-b border-slate-700/60 last:border-0 space-y-1.5">
             <div className="flex justify-between items-center text-sm">
                 <span className="text-slate-300 font-medium">{label}</span>
-                <span className="text-white font-mono tabular-nums font-semibold">
+                <span className="text-white tabular-nums font-semibold">
                     {low != null && high != null ? `$${low.toFixed(2)} – $${high.toFixed(2)}` : '—'}
                 </span>
             </div>
@@ -177,7 +177,7 @@ const StockDetails = ({ data, onClose }: StockDetailsProps) => {
             <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
                 <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-3">
-                        <span className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xl font-bold font-mono tracking-tight text-white">
+                        <span className="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xl font-bold tracking-tight text-white">
                             {data.symbol}
                         </span>
                         <h2 className="text-xl sm:text-2xl font-bold text-white">{data.shortName}</h2>
@@ -196,12 +196,12 @@ const StockDetails = ({ data, onClose }: StockDetailsProps) => {
 
                 <div className="flex flex-wrap items-center justify-between lg:justify-end gap-5 w-full lg:w-auto">
                     <div className="text-left lg:text-right">
-                        <div className="text-3xl sm:text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
+                        <div className="text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
                             ${data.price != null ? data.price.toFixed(2) : '—'}
                         </div>
                         <div className="mt-1 flex lg:justify-end">
                             <span
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-sm font-semibold font-mono tabular-nums border bg-slate-900/80 border-slate-700 ${
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-sm font-semibold tabular-nums border bg-slate-900/80 border-slate-700 ${
                                     isPositive ? 'text-green-400' : 'text-red-400'
                                 }`}
                             >
@@ -368,7 +368,7 @@ const StockDetails = ({ data, onClose }: StockDetailsProps) => {
                                                 color: tooltipText,
                                                 boxShadow: '0 10px 25px -5px rgba(0,0,0,0.25)',
                                             }}
-                                            itemStyle={{ color: tooltipText, fontWeight: 700, fontFamily: 'monospace' }}
+                                            itemStyle={{ color: tooltipText, fontWeight: 700 }}
                                             labelStyle={{ color: tooltipLabel, marginBottom: '4px', fontWeight: 600, fontSize: '12px' }}
                                             formatter={(value) => [`$${Number(value).toFixed(2)}`, 'Price']}
                                             labelFormatter={(label) => {
@@ -416,7 +416,7 @@ const StockDetails = ({ data, onClose }: StockDetailsProps) => {
                                                 color: tooltipText,
                                                 boxShadow: '0 10px 25px -5px rgba(0,0,0,0.25)',
                                             }}
-                                            itemStyle={{ color: tooltipText, fontWeight: 700, fontFamily: 'monospace' }}
+                                            itemStyle={{ color: tooltipText, fontWeight: 700 }}
                                             labelStyle={{ color: tooltipLabel, marginBottom: '4px', fontWeight: 600, fontSize: '12px' }}
                                             formatter={(value, name, props) => {
                                                 const payload = (props as { payload?: SparklinePoint }).payload;
@@ -456,7 +456,7 @@ const StockDetails = ({ data, onClose }: StockDetailsProps) => {
 const Row = ({ label, value }: { label: string; value: string | number }) => (
     <div className="flex justify-between items-center py-2.5 border-b border-slate-700/60 last:border-0 text-sm">
         <span className="text-slate-300 font-medium">{label}</span>
-        <span className="text-white font-mono tabular-nums font-semibold">{value}</span>
+        <span className="text-white tabular-nums font-semibold">{value}</span>
     </div>
 );
 

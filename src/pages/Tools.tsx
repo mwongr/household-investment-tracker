@@ -1,20 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-    Wrench,
-    Target,
-    Shield,
-    PieChart,
-    Leaf,
     Plus,
     Trash2,
-    TrendingUp,
     AlertTriangle,
     CheckCircle,
     RotateCcw,
-    ShoppingCart,
-    Radio,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { CompoundGrowthMerCalc } from '../components/CompoundGrowthMerCalc';
 import '../styles/shared.css';
 
 // ─── Constants & Helpers ─────────────────────────────────────────────────────
@@ -64,7 +57,7 @@ const InputField: React.FC<InputFieldProps> = ({
                 type="number"
                 step={step}
                 min={min}
-                className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl py-2 px-3 text-sm font-mono tabular-nums font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl py-2 px-3 text-sm tabular-nums font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
                 style={{
                     paddingLeft: prefix ? '1.75rem' : undefined,
                     paddingRight: suffix ? '2.25rem' : undefined,
@@ -90,28 +83,23 @@ const ResultRow: React.FC<{ label: string; value: string; color?: string; large?
 }) => (
     <div className="flex justify-between items-center py-2.5 border-b border-slate-700/60 last:border-0">
         <span className="text-sm text-slate-300 font-medium">{label}</span>
-        <span className={`font-mono tabular-nums font-bold ${large ? 'text-lg' : 'text-sm'} ${color}`}>{value}</span>
+        <span className={`tabular-nums font-bold ${large ? 'text-lg' : 'text-sm'} ${color}`}>{value}</span>
     </div>
 );
 
 interface CardShellProps {
-    icon: React.ReactNode;
-    iconTone: string;
     title: string;
     subtitle: string;
     onClear?: () => void;
     children: React.ReactNode;
 }
 
-const CardShell: React.FC<CardShellProps> = ({ icon, iconTone, title, subtitle, onClear, children }) => (
+const CardShell: React.FC<CardShellProps> = ({ title, subtitle, onClear, children }) => (
     <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl overflow-hidden shadow-xl flex flex-col">
         <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex justify-between items-center gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-                <div className={`p-2.5 rounded-xl border shrink-0 ${iconTone}`}>{icon}</div>
-                <div className="min-w-0">
-                    <h2 className="text-lg font-bold text-white tracking-tight truncate">{title}</h2>
-                    <p className="text-xs text-slate-300 mt-0.5">{subtitle}</p>
-                </div>
+            <div className="min-w-0">
+                <h2 className="text-lg font-bold text-white tracking-tight truncate">{title}</h2>
+                <p className="text-xs text-slate-300 mt-0.5">{subtitle}</p>
             </div>
             {onClear && (
                 <button
@@ -307,8 +295,6 @@ const StockBuyingPlanner: React.FC = () => {
 
     return (
         <CardShell
-            icon={<ShoppingCart size={20} />}
-            iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
             title="Stock Buying Planner"
             subtitle="Plan purchases by account, track remaining cash, and preview updated average cost"
             onClear={handleClear}
@@ -358,7 +344,7 @@ const StockBuyingPlanner: React.FC = () => {
                                         <p className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
                                             Available Cash
                                         </p>
-                                        <p className="font-mono tabular-nums font-bold text-lg text-green-400">
+                                        <p className="tabular-nums font-bold text-lg text-green-400">
                                             ${fmtCurrency(availableCash)}
                                         </p>
                                     </div>
@@ -377,7 +363,7 @@ const StockBuyingPlanner: React.FC = () => {
                             </div>
 
                             {/* Column Labels (Desktop) */}
-                            <div className="hidden md:grid md:grid-cols-[1.2fr_1fr_20px_1fr_110px_36px] gap-3 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <div className="hidden xl:grid xl:grid-cols-[1.15fr_1fr_16px_0.9fr_96px_32px] gap-2.5 px-3 text-xs font-bold uppercase tracking-wider text-slate-400">
                                 <span>Ticker</span>
                                 <span>Price ($)</span>
                                 <span />
@@ -410,10 +396,10 @@ const StockBuyingPlanner: React.FC = () => {
                                             key={buy.id}
                                             className="flex flex-col gap-2 p-3 bg-slate-800/80 rounded-xl border border-slate-700/80"
                                         >
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.2fr_1fr_20px_1fr_110px_36px] items-center gap-3">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.15fr_1fr_16px_0.9fr_96px_32px] items-center gap-2.5">
                                                 <input
                                                     type="text"
-                                                    className="bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm font-bold font-mono uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                                    className="min-w-0 bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm font-bold uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                                     placeholder="TICKER"
                                                     value={buy.ticker}
                                                     onChange={e => updateBuy(group.id, buy.id, 'ticker', e.target.value)}
@@ -422,26 +408,26 @@ const StockBuyingPlanner: React.FC = () => {
                                                 />
                                                 <input
                                                     type="number"
-                                                    className="input-no-spinner bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm font-mono tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                                    className="min-w-0 input-no-spinner bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                                     placeholder="Price ($)"
                                                     value={buy.price}
                                                     onChange={e => updateBuy(group.id, buy.id, 'price', e.target.value)}
                                                 />
-                                                <span className="text-slate-400 text-sm font-bold text-center hidden md:block">
+                                                <span className="text-slate-400 text-sm font-bold text-center hidden xl:block">
                                                     ×
                                                 </span>
                                                 <input
                                                     type="number"
-                                                    className="input-no-spinner bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm font-mono tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                                    className="min-w-0 input-no-spinner bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                                     placeholder="Shares"
                                                     value={buy.shares}
                                                     onChange={e => updateBuy(group.id, buy.id, 'shares', e.target.value)}
                                                 />
-                                                <div className="flex items-center justify-between md:justify-end">
-                                                    <span className="text-xs font-semibold text-slate-400 md:hidden">
+                                                <div className="flex items-center justify-between xl:justify-end">
+                                                    <span className="text-xs font-semibold text-slate-400 xl:hidden">
                                                         Est. Cost:
                                                     </span>
-                                                    <span className="font-mono tabular-nums font-bold text-sm text-white">
+                                                    <span className="tabular-nums font-bold text-sm text-white">
                                                         ${fmtCurrency(cost)}
                                                     </span>
                                                 </div>
@@ -473,14 +459,14 @@ const StockBuyingPlanner: React.FC = () => {
                                                                     buy.currentPrice!.toFixed(2)
                                                                 )
                                                             }
-                                                            className="text-xs font-mono font-semibold text-green-400 bg-green-500/15 hover:bg-green-500/25 border border-green-500/35 px-2.5 py-0.5 rounded-md transition-colors"
+                                                            className="text-xs font-semibold text-green-400 bg-green-500/15 hover:bg-green-500/25 border border-green-500/35 px-2.5 py-0.5 rounded-md transition-colors"
                                                             title="Click to apply current market price"
                                                         >
                                                             Market: ${buy.currentPrice.toFixed(2)}
                                                         </button>
                                                     )}
                                                     {newAvgCostMsg && (
-                                                        <span className="text-xs font-mono font-semibold text-blue-400 bg-blue-500/15 border border-blue-500/35 px-2.5 py-0.5 rounded-md">
+                                                        <span className="text-xs font-semibold text-blue-400 bg-blue-500/15 border border-blue-500/35 px-2.5 py-0.5 rounded-md">
                                                             {newAvgCostMsg}
                                                         </span>
                                                     )}
@@ -504,7 +490,7 @@ const StockBuyingPlanner: React.FC = () => {
                                     <p className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                                         Account Spend
                                     </p>
-                                    <p className="font-mono tabular-nums font-bold text-base text-white mt-0.5">
+                                    <p className="tabular-nums font-bold text-base text-white mt-0.5">
                                         ${fmtCurrency(groupTotal)}
                                     </p>
                                 </div>
@@ -513,7 +499,7 @@ const StockBuyingPlanner: React.FC = () => {
                                         Remaining Cash
                                     </p>
                                     <p
-                                        className={`font-mono tabular-nums font-bold text-base mt-0.5 ${
+                                        className={`tabular-nums font-bold text-base mt-0.5 ${
                                             isOverdrawn ? 'text-red-400' : 'text-green-400'
                                         }`}
                                     >
@@ -537,7 +523,7 @@ const StockBuyingPlanner: React.FC = () => {
                         <span className="text-sm font-bold text-green-400 uppercase tracking-widest">
                             Grand Total Spend
                         </span>
-                        <span className="font-mono tabular-nums font-bold text-2xl text-green-400">
+                        <span className="tabular-nums font-bold text-2xl text-green-400">
                             ${fmtCurrency(grandTotal)}
                         </span>
                     </div>
@@ -596,8 +582,6 @@ const ProfitLossCalc: React.FC = () => {
 
     return (
         <CardShell
-            icon={<Target size={20} />}
-            iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
             title="Profit / Loss & Risk-Reward"
             subtitle="Evaluate your trade's upside vs. downside before entering"
             onClear={handleClear}
@@ -644,7 +628,7 @@ const ProfitLossCalc: React.FC = () => {
                     <div className="flex justify-between items-center pt-3 mt-1 border-t border-slate-700/60">
                         <span className="text-sm font-medium text-slate-300">Risk : Reward</span>
                         <div className="flex items-center gap-2.5">
-                            <span className="font-mono tabular-nums font-bold text-white text-lg">
+                            <span className="tabular-nums font-bold text-white text-lg">
                                 1 : {result.rrRatio.toFixed(2)}
                             </span>
                             {result.isFavorable ? (
@@ -744,8 +728,6 @@ const PositionSizingCalc: React.FC = () => {
 
     return (
         <CardShell
-            icon={<Shield size={20} />}
-            iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
             title="Position Sizing"
             subtitle="Cap maximum dollar risk per trade using account size & stop distance"
             onClear={handleClear}
@@ -776,16 +758,15 @@ const PositionSizingCalc: React.FC = () => {
 
             {/* ATR Lookup Panel */}
             <div className="bg-slate-900/75 rounded-xl p-4 border border-slate-700/80 flex flex-col gap-3.5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400">
-                    <Radio size={14} />
-                    <span>ATR-Based Stop Loss</span>
+                <div className="text-xs font-bold uppercase tracking-wider text-blue-400">
+                    ATR-Based Stop Loss
                 </div>
 
                 {/* Ticker fetch row */}
                 <div className="flex gap-2">
                     <input
                         type="text"
-                        className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2 text-sm font-mono font-semibold uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                        className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2 text-sm font-semibold uppercase focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                         placeholder="Ticker (e.g. AAPL)"
                         value={atrTicker}
                         onChange={e => setAtrTicker(e.target.value.toUpperCase())}
@@ -821,7 +802,7 @@ const PositionSizingCalc: React.FC = () => {
                             <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                                 Volatility Mult.
                             </label>
-                            <span className="text-xs font-mono font-bold text-blue-400">{multiplier.toFixed(1)}×</span>
+                            <span className="text-xs font-bold text-blue-400">{multiplier.toFixed(1)}×</span>
                         </div>
                         <input
                             type="range"
@@ -843,11 +824,11 @@ const PositionSizingCalc: React.FC = () => {
                 {/* Preview of auto stop loss */}
                 {canAutoSL && (
                     <div className="flex items-center justify-between px-3.5 py-2.5 bg-blue-500/15 border border-blue-500/35 rounded-xl">
-                        <span className="text-xs font-medium text-slate-200 font-mono">
+                        <span className="text-xs font-medium text-slate-200">
                             Auto Stop: {parseFloat(entryPrice).toFixed(2)} − ({parseFloat(currentATR).toFixed(4)} ×{' '}
                             {multiplier.toFixed(1)})
                         </span>
-                        <span className="font-mono tabular-nums font-bold text-blue-400 text-sm">
+                        <span className="tabular-nums font-bold text-blue-400 text-sm">
                             = ${Math.max(0, parseFloat(entryPrice) - parseFloat(currentATR) * multiplier).toFixed(2)}
                         </span>
                     </div>
@@ -863,7 +844,7 @@ const PositionSizingCalc: React.FC = () => {
                             </p>
                             <p className="text-xs text-slate-300">Exact loss if stopped out</p>
                         </div>
-                        <span className="font-mono tabular-nums font-bold text-2xl text-amber-400">
+                        <span className="tabular-nums font-bold text-2xl text-amber-400">
                             -${fmtCurrency(result.dollarRisk)}
                         </span>
                     </div>
@@ -942,8 +923,6 @@ const PortfolioSplitter: React.FC = () => {
 
     return (
         <CardShell
-            icon={<PieChart size={20} />}
-            iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
             title="Portfolio Allocation Splitter"
             subtitle="Divide available cash across target weights with exact dollar amounts"
             onClear={handleClear}
@@ -955,7 +934,7 @@ const PortfolioSplitter: React.FC = () => {
                 <div className="flex justify-between items-center">
                     <span className="text-xs text-slate-300 font-bold uppercase tracking-wider">Allocation Total</span>
                     <span
-                        className={`text-xs font-mono font-bold ${
+                        className={`text-xs font-bold ${
                             isValid ? 'text-green-400' : totalPct > 100 ? 'text-red-400' : 'text-amber-400'
                         }`}
                     >
@@ -981,7 +960,7 @@ const PortfolioSplitter: React.FC = () => {
                         >
                             <input
                                 type="text"
-                                className="w-24 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-lg px-2.5 py-1.5 text-sm font-bold font-mono uppercase focus:outline-none focus:border-blue-500"
+                                className="w-24 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-lg px-2.5 py-1.5 text-sm font-bold uppercase focus:outline-none focus:border-blue-500"
                                 placeholder="TICK"
                                 value={asset.ticker}
                                 onChange={e => updateAsset(asset.id, 'ticker', e.target.value)}
@@ -993,7 +972,7 @@ const PortfolioSplitter: React.FC = () => {
                                     step="0.1"
                                     min="0"
                                     max="100"
-                                    className="input-no-spinner w-20 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-lg pl-2.5 pr-6 py-1.5 text-sm text-right font-mono tabular-nums focus:outline-none focus:border-blue-500"
+                                    className="input-no-spinner w-20 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-lg pl-2.5 pr-6 py-1.5 text-sm text-right tabular-nums focus:outline-none focus:border-blue-500"
                                     placeholder="0"
                                     value={asset.pct || ''}
                                     onChange={e => updateAsset(asset.id, 'pct', e.target.value)}
@@ -1004,11 +983,11 @@ const PortfolioSplitter: React.FC = () => {
                             </div>
                             <div className="flex-1 text-right">
                                 {dollars !== null ? (
-                                    <span className="font-mono tabular-nums font-bold text-sm text-blue-400">
+                                    <span className="tabular-nums font-bold text-sm text-blue-400">
                                         ${fmtCurrency(dollars)}
                                     </span>
                                 ) : (
-                                    <span className="text-slate-400 text-xs font-mono">—</span>
+                                    <span className="text-slate-400 text-xs">—</span>
                                 )}
                             </div>
                             <button
@@ -1103,8 +1082,6 @@ const DripCalculator: React.FC = () => {
 
     return (
         <CardShell
-            icon={<Leaf size={20} />}
-            iconTone="bg-blue-500/15 border-blue-500/35 text-blue-400"
             title="DRIP Calculator"
             subtitle="Compare dividend reinvestment compounding vs. taking cash dividends"
             onClear={handleClear}
@@ -1122,7 +1099,7 @@ const DripCalculator: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="bg-green-500/15 border border-green-500/35 rounded-xl p-4 text-center space-y-2">
                             <p className="text-xs font-bold uppercase tracking-wider text-green-400">With DRIP</p>
-                            <p className="text-2xl font-bold font-mono tabular-nums text-green-400">
+                            <p className="text-2xl font-bold tabular-nums text-green-400">
                                 ${fmtCurrency(withDripFinal)}
                             </p>
                             <div className="h-2 bg-slate-900 border border-slate-700 rounded-full overflow-hidden">
@@ -1135,7 +1112,7 @@ const DripCalculator: React.FC = () => {
 
                         <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-4 text-center space-y-2">
                             <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Without DRIP</p>
-                            <p className="text-2xl font-bold font-mono tabular-nums text-white">
+                            <p className="text-2xl font-bold tabular-nums text-white">
                                 ${fmtCurrency(withoutDripFinal)}
                             </p>
                             <div className="h-2 bg-slate-800 border border-slate-700 rounded-full overflow-hidden">
@@ -1149,11 +1126,8 @@ const DripCalculator: React.FC = () => {
 
                     {/* DRIP advantage callout */}
                     <div className="flex flex-wrap items-center justify-between gap-2 bg-green-500/15 border border-green-500/35 rounded-xl px-4 py-3">
-                        <div className="flex items-center gap-2 text-green-400">
-                            <TrendingUp size={16} />
-                            <span className="text-sm font-bold">DRIP Advantage</span>
-                        </div>
-                        <div className="text-right font-mono tabular-nums">
+                        <span className="text-sm font-bold text-green-400">DRIP Advantage</span>
+                        <div className="text-right tabular-nums">
                             <span className="font-bold text-green-400 text-lg">+${fmtCurrency(advantage)}</span>
                             <span className="text-xs font-semibold text-slate-200 ml-2">
                                 (+{fmtPct(advantagePct)} more)
@@ -1196,13 +1170,13 @@ const DripCalculator: React.FC = () => {
                                         .map(row => (
                                             <tr key={row.year} className="hover:bg-slate-800/70 transition-colors">
                                                 <td className="px-4 py-2.5 font-bold text-white">Yr {row.year}</td>
-                                                <td className="px-4 py-2.5 text-right font-mono tabular-nums font-semibold text-green-400">
+                                                <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-green-400">
                                                     ${fmtCurrency(row.withDrip)}
                                                 </td>
-                                                <td className="px-4 py-2.5 text-right font-mono tabular-nums text-slate-300">
+                                                <td className="px-4 py-2.5 text-right tabular-nums text-slate-300">
                                                     ${fmtCurrency(row.withoutDrip)}
                                                 </td>
-                                                <td className="px-4 py-2.5 text-right font-mono tabular-nums font-semibold text-amber-400">
+                                                <td className="px-4 py-2.5 text-right tabular-nums font-semibold text-amber-400">
                                                     +${fmtCurrency(row.withDrip - row.withoutDrip)}
                                                 </td>
                                             </tr>
@@ -1222,27 +1196,21 @@ const DripCalculator: React.FC = () => {
 const Tools: React.FC = () => (
     <div className="space-y-8">
         {/* Page Header */}
-        <div className="flex items-center gap-3.5">
-            <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                <Wrench size={24} />
-            </div>
-            <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Investment Tools</h1>
-                <p className="text-slate-300 text-sm mt-0.5">
-                    Interactive calculators for position planning, risk management, allocation &amp; compounding
-                </p>
-            </div>
+        <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Investment Tools</h1>
+            <p className="text-slate-300 text-sm mt-0.5">
+                Interactive calculators for position planning, risk management, allocation &amp; compounding
+            </p>
         </div>
 
-        {/* Responsive Grid */}
+        {/* Responsive 2 × 3 Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="lg:col-span-2">
-                <StockBuyingPlanner />
-            </div>
+            <StockBuyingPlanner />
             <ProfitLossCalc />
             <PositionSizingCalc />
             <PortfolioSplitter />
             <DripCalculator />
+            <CompoundGrowthMerCalc />
         </div>
     </div>
 );

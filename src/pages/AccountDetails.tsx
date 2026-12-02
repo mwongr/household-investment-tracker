@@ -9,7 +9,6 @@ import {
     Trash2,
     Save,
     RotateCcw,
-    Wallet,
     ArrowRightLeft,
     Upload,
     Users,
@@ -95,6 +94,7 @@ const AccountDetails = () => {
 
     // Transaction Form State
     const [ticker, setTicker] = useState('');
+    const [isCustomTicker, setIsCustomTicker] = useState(false);
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [type, setType] = useState<TransactionType>('Buy');
     const [shares, setShares] = useState('');
@@ -252,6 +252,72 @@ const AccountDetails = () => {
         }
     };
 
+    const sortedAccountAssets = [...assets].sort((a, b) => a.ticker.localeCompare(b.ticker));
+
+    const renderTickerField = (colSpanFull = false) => {
+        const hasExistingSymbols = sortedAccountAssets.length > 0;
+        const showSelect = hasExistingSymbols && !isCustomTicker;
+
+        return (
+            <div className={colSpanFull ? 'col-span-full' : undefined}>
+                <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
+                        Ticker Symbol
+                    </label>
+                    {hasExistingSymbols && isCustomTicker && (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setIsCustomTicker(false);
+                                setTicker('');
+                            }}
+                            className="text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+                        >
+                            Choose existing
+                        </button>
+                    )}
+                </div>
+                {showSelect ? (
+                    <select
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-blue-500"
+                        value={ticker}
+                        onChange={e => {
+                            if (e.target.value === '__CUSTOM__') {
+                                setIsCustomTicker(true);
+                                setTicker('');
+                            } else {
+                                setTicker(e.target.value);
+                            }
+                        }}
+                        required
+                        autoFocus
+                    >
+                        <option value="" disabled>
+                            Select a symbol...
+                        </option>
+                        {sortedAccountAssets.map(a => (
+                            <option key={a.ticker} value={a.ticker}>
+                                {a.ticker}
+                                {a.name && a.name !== a.ticker ? ` — ${a.name}` : ''}
+                            </option>
+                        ))}
+                        <option value="__CUSTOM__">+ Enter new symbol manually...</option>
+                    </select>
+                ) : (
+                    <input
+                        type="text"
+                        className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase focus:outline-none focus:border-blue-500"
+                        placeholder="e.g. AAPL"
+                        value={ticker}
+                        onChange={e => setTicker(e.target.value.toUpperCase())}
+                        required
+                        autoFocus
+                    />
+                )}
+            </div>
+        );
+    };
+
     const handleRefresh = async () => {
         setIsRefreshing(true);
         await refreshPrices();
@@ -259,8 +325,12 @@ const AccountDetails = () => {
     };
 
     const startEditTx = (tx: Transaction) => {
+        const txTicker = (tx.ticker || '').toUpperCase();
         setEditingTxId(tx.id);
         setTicker(tx.ticker || '');
+        setIsCustomTicker(
+            Boolean(txTicker) && !assets.some(a => a.ticker.toUpperCase() === txTicker)
+        );
         setDate(tx.date ? tx.date.split('T')[0] : '');
         setType(tx.type);
         setShares(tx.shares?.toString() || '');
@@ -288,6 +358,7 @@ const AccountDetails = () => {
 
     const resetForm = () => {
         setTicker('');
+        setIsCustomTicker(false);
         setShares('');
         setPrice('');
         setCommission('0');
@@ -370,7 +441,6 @@ const AccountDetails = () => {
     const tooltipItemStyle = {
         color: isDark ? '#f8fafc' : '#0f172a',
         fontWeight: 700,
-        fontFamily: 'monospace',
     };
 
     const getEffectiveBookCost = (asset: Asset) =>
@@ -464,7 +534,7 @@ const AccountDetails = () => {
                         <input
                             type="number"
                             step="any"
-                            className="w-28 bg-slate-900 border border-blue-500 rounded-lg px-2 py-1 text-sm text-white font-mono focus:outline-none input-no-spinner"
+                            className="w-28 bg-slate-900 border border-blue-500 rounded-lg px-2 py-1 text-sm text-white focus:outline-none input-no-spinner"
                             value={customBookCostInput[asset.id] || ''}
                             onChange={e =>
                                 setCustomBookCostInput({
@@ -526,7 +596,7 @@ const AccountDetails = () => {
                         const rawVal = parseFloat((customBookCostInput[asset.id] || '').replace(/[,$]/g, ''));
                         if (!isNaN(rawVal) && rawVal > 0 && asset.quantity > 0) {
                             return (
-                                <p className="text-[11px] text-blue-400 font-mono mt-1">
+                                <p className="text-[11px] text-blue-400 mt-1">
                                     ≈ ${fmt2(rawVal / asset.quantity)} / share
                                 </p>
                             );
@@ -539,7 +609,7 @@ const AccountDetails = () => {
 
         return (
             <div className={`flex items-center ${justifyClass} gap-1.5`}>
-                <p className={`${textSizeClass} font-mono tabular-nums font-bold text-slate-200`}>
+                <p className={`${textSizeClass} tabular-nums font-bold text-slate-200`}>
                     ${fmt2(effectiveBookCost)}
                 </p>
                 <button
@@ -563,13 +633,13 @@ const AccountDetails = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-slate-900/60 border border-slate-700/70 p-3.5 rounded-xl">
             <div>
                 <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1">52W High</p>
-                <p className="font-mono tabular-nums text-white text-base font-bold">
+                <p className="tabular-nums text-white text-base font-bold">
                     {asset.high52Week ? `$${asset.high52Week.toFixed(2)}` : '—'}
                 </p>
             </div>
             <div>
                 <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1">52W Low</p>
-                <p className="font-mono tabular-nums text-white text-base font-bold">
+                <p className="tabular-nums text-white text-base font-bold">
                     {asset.low52Week ? `$${asset.low52Week.toFixed(2)}` : '—'}
                 </p>
             </div>
@@ -587,7 +657,7 @@ const AccountDetails = () => {
                             }}
                         />
                     </div>
-                    <span className="text-xs text-white font-mono tabular-nums font-bold">
+                    <span className="text-xs text-white tabular-nums font-bold">
                         {asset.high52Week ? `${(100 - (asset.currentPrice / asset.high52Week) * 100).toFixed(1)}%` : '—'}
                     </span>
                 </div>
@@ -715,7 +785,7 @@ const AccountDetails = () => {
                         </div>
                         <p className="text-sm text-slate-300 mt-0.5">
                             Available Cash:{' '}
-                            <span className="font-mono font-bold text-green-400">
+                            <span className="font-bold text-green-400">
                                 ${fmt2(account.cashBalance)}
                             </span>
                         </p>
@@ -749,20 +819,20 @@ const AccountDetails = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl">
                     <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1.5">Total Value</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-white font-mono tabular-nums">
+                    <p className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
                         ${fmt2(totalValue)}
                     </p>
                 </div>
                 <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl">
                     <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1.5">Total Cost</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-slate-200 font-mono tabular-nums">
+                    <p className="text-2xl sm:text-3xl font-bold text-slate-200 tabular-nums">
                         ${fmt2(totalCost)}
                     </p>
                 </div>
                 <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl">
                     <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1.5">Total Profit</p>
                     <p
-                        className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
+                        className={`text-2xl sm:text-3xl font-bold tabular-nums ${
                             totalProfit >= 0 ? 'text-green-400' : 'text-red-400'
                         }`}
                     >
@@ -772,7 +842,7 @@ const AccountDetails = () => {
                 <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl">
                     <p className="text-xs text-slate-300 font-bold uppercase tracking-wider mb-1.5">Total Return</p>
                     <p
-                        className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
+                        className={`text-2xl sm:text-3xl font-bold tabular-nums ${
                             totalProfitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                         }`}
                     >
@@ -781,11 +851,8 @@ const AccountDetails = () => {
                     </p>
                 </div>
                 <div className="bg-slate-800/95 border border-blue-500/40 rounded-2xl p-5 shadow-xl">
-                    <div className="flex items-center justify-between mb-1.5">
-                        <p className="text-xs text-blue-400 font-bold uppercase tracking-wider">Available Cash</p>
-                        <Wallet size={16} className="text-blue-400" />
-                    </div>
-                    <p className="text-2xl sm:text-3xl font-bold text-white font-mono tabular-nums">
+                    <p className="text-xs text-blue-400 font-bold uppercase tracking-wider mb-1.5">Available Cash</p>
+                    <p className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
                         ${fmt2(account.cashBalance)}
                     </p>
                 </div>
@@ -829,31 +896,31 @@ const AccountDetails = () => {
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div className="bg-slate-900/75 rounded-xl p-3.5 border border-green-500/25">
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Deposits</p>
-                        <p className="text-lg font-bold font-mono tabular-nums text-green-400">
+                        <p className="text-lg font-bold tabular-nums text-green-400">
                             ${fmt2(txSummary.deposits)}
                         </p>
                     </div>
                     <div className="bg-slate-900/75 rounded-xl p-3.5 border border-red-500/25">
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Withdrawals</p>
-                        <p className="text-lg font-bold font-mono tabular-nums text-red-400">
+                        <p className="text-lg font-bold tabular-nums text-red-400">
                             ${fmt2(txSummary.withdrawals)}
                         </p>
                     </div>
                     <div className="bg-slate-900/75 rounded-xl p-3.5 border border-blue-500/25">
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Buys</p>
-                        <p className="text-lg font-bold font-mono tabular-nums text-blue-400">
+                        <p className="text-lg font-bold tabular-nums text-blue-400">
                             ${fmt2(txSummary.buys)}
                         </p>
                     </div>
                     <div className="bg-slate-900/75 rounded-xl p-3.5 border border-red-500/25">
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Sells</p>
-                        <p className="text-lg font-bold font-mono tabular-nums text-red-400">
+                        <p className="text-lg font-bold tabular-nums text-red-400">
                             ${fmt2(txSummary.sells)}
                         </p>
                     </div>
                     <div className="bg-slate-900/75 rounded-xl p-3.5 border border-amber-500/25">
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Dividends</p>
-                        <p className="text-lg font-bold font-mono tabular-nums text-amber-400">
+                        <p className="text-lg font-bold tabular-nums text-amber-400">
                             ${fmt2(txSummary.dividends)}
                         </p>
                     </div>
@@ -864,7 +931,7 @@ const AccountDetails = () => {
                     >
                         <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Realized P/L</p>
                         <p
-                            className={`text-lg font-bold font-mono tabular-nums ${
+                            className={`text-lg font-bold tabular-nums ${
                                 txSummary.realizedGains >= 0 ? 'text-green-400' : 'text-red-400'
                             }`}
                         >
@@ -1025,12 +1092,7 @@ const AccountDetails = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
                     <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-2xl p-6 shadow-2xl animate-in fade-in zoom-in duration-200">
                         <div className="flex justify-between items-center mb-5 pb-4 border-b border-slate-700/80">
-                            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                                {editingTxId ? (
-                                    <Pencil size={20} className="text-blue-400" />
-                                ) : (
-                                    <Plus size={20} className="text-blue-400" />
-                                )}
+                            <h3 className="text-xl font-bold text-white">
                                 {editingTxId ? 'Edit Transaction' : 'Add Transaction'}
                             </h3>
                             <button
@@ -1080,7 +1142,7 @@ const AccountDetails = () => {
                                 </label>
                                 <input
                                     type="date"
-                                    className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                    className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                     value={date}
                                     onChange={e => setDate(e.target.value)}
                                     required
@@ -1095,7 +1157,7 @@ const AccountDetails = () => {
                                     <input
                                         type="number"
                                         step="any"
-                                        className="input-no-spinner w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-lg font-mono font-bold text-green-400 focus:outline-none focus:border-blue-500"
+                                        className="input-no-spinner w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-lg font-bold text-white focus:outline-none focus:border-blue-500"
                                         placeholder="0.00"
                                         value={price}
                                         onChange={e => setPrice(e.target.value)}
@@ -1110,20 +1172,7 @@ const AccountDetails = () => {
                                 </div>
                             ) : type === 'Dividend' || type === 'Dividend Income' ? (
                                 <>
-                                    <div>
-                                        <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
-                                            Ticker Symbol
-                                        </label>
-                                        <input
-                                            type="text"
-                                            className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase focus:outline-none focus:border-blue-500"
-                                            placeholder="e.g. AAPL"
-                                            value={ticker}
-                                            onChange={e => setTicker(e.target.value.toUpperCase())}
-                                            required
-                                            autoFocus
-                                        />
-                                    </div>
+                                    {renderTickerField()}
                                     <div>
                                         <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
                                             Dividend Amount Total ($)
@@ -1131,7 +1180,7 @@ const AccountDetails = () => {
                                         <input
                                             type="number"
                                             step="any"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="0.00"
                                             value={price}
                                             onChange={e => setPrice(e.target.value)}
@@ -1141,20 +1190,7 @@ const AccountDetails = () => {
                                 </>
                             ) : type === 'Stock Split' ? (
                                 <>
-                                    <div className="col-span-full">
-                                        <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
-                                            Ticker Symbol
-                                        </label>
-                                        <input
-                                            type="text"
-                                            className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase focus:outline-none focus:border-blue-500"
-                                            placeholder="e.g. AAPL"
-                                            value={ticker}
-                                            onChange={e => setTicker(e.target.value.toUpperCase())}
-                                            required
-                                            autoFocus
-                                        />
-                                    </div>
+                                    {renderTickerField(true)}
                                     <div>
                                         <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
                                             Old Shares (From)
@@ -1163,7 +1199,7 @@ const AccountDetails = () => {
                                             type="number"
                                             step="any"
                                             min="0.0001"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="e.g. 3"
                                             value={splitFrom}
                                             onChange={e => setSplitFrom(e.target.value)}
@@ -1178,7 +1214,7 @@ const AccountDetails = () => {
                                             type="number"
                                             step="any"
                                             min="0.0001"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="e.g. 1"
                                             value={splitTo}
                                             onChange={e => setSplitTo(e.target.value)}
@@ -1191,20 +1227,7 @@ const AccountDetails = () => {
                                 </>
                             ) : (
                                 <>
-                                    <div>
-                                        <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
-                                            Ticker Symbol
-                                        </label>
-                                        <input
-                                            type="text"
-                                            className="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase focus:outline-none focus:border-blue-500"
-                                            placeholder="e.g. AAPL"
-                                            value={ticker}
-                                            onChange={e => setTicker(e.target.value.toUpperCase())}
-                                            required
-                                            autoFocus
-                                        />
-                                    </div>
+                                    {renderTickerField()}
                                     <div>
                                         <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block mb-1.5">
                                             Shares
@@ -1212,7 +1235,7 @@ const AccountDetails = () => {
                                         <input
                                             type="number"
                                             step="any"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="0"
                                             value={shares}
                                             onChange={e => setShares(e.target.value)}
@@ -1226,7 +1249,7 @@ const AccountDetails = () => {
                                         <input
                                             type="number"
                                             step="any"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="0.00"
                                             value={price}
                                             onChange={e => setPrice(e.target.value)}
@@ -1240,7 +1263,7 @@ const AccountDetails = () => {
                                         <input
                                             type="number"
                                             step="any"
-                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-blue-500"
+                                            className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500"
                                             placeholder="0.00"
                                             value={commission}
                                             onChange={e => setCommission(e.target.value)}
@@ -1289,7 +1312,7 @@ const AccountDetails = () => {
                                             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-5 items-center">
                                                 {/* 1. Stock Symbol/Shares */}
                                                 <div>
-                                                    <h3 className="text-xl sm:text-2xl font-bold font-mono text-white leading-none flex items-center gap-2">
+                                                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-none flex items-center gap-2">
                                                         <span>{asset.ticker}</span>
                                                         {asset.currency === 'USD' && (
                                                             <span className="text-[11px] font-sans font-bold px-1.5 py-0.5 rounded bg-blue-500/15 border border-blue-500/35 text-blue-400">
@@ -1306,7 +1329,7 @@ const AccountDetails = () => {
                                                             <Pencil size={13} />
                                                         </button>
                                                     </h3>
-                                                    <p className="text-xs text-slate-300 font-mono font-semibold mt-1.5">
+                                                    <p className="text-xs text-slate-300 font-semibold mt-1.5">
                                                         {asset.quantity.toLocaleString()} shares
                                                     </p>
                                                     <div className="mt-2 flex items-center gap-1 flex-wrap">
@@ -1322,7 +1345,7 @@ const AccountDetails = () => {
                                                             <span className="text-[10px] text-blue-400 font-normal">(custom)</span>
                                                         )}
                                                     </p>
-                                                    <p className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-slate-200">
+                                                    <p className="text-xl sm:text-2xl tabular-nums font-bold text-slate-200">
                                                         ${fmt2(impliedAvgCost)}
                                                     </p>
                                                 </div>
@@ -1333,11 +1356,11 @@ const AccountDetails = () => {
                                                         Current Price
                                                     </p>
                                                     <div className="flex flex-wrap items-center md:justify-center gap-1.5">
-                                                        <span className="text-xl sm:text-2xl font-mono tabular-nums font-bold text-white">
+                                                        <span className="text-xl sm:text-2xl tabular-nums font-bold text-white">
                                                             ${asset.currentPrice.toFixed(2)}
                                                         </span>
                                                         <span
-                                                            className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md border bg-slate-900/80 border-slate-700 ${
+                                                            className={`text-xs font-bold px-2 py-0.5 rounded-md border bg-slate-900/80 border-slate-700 ${
                                                                 asset.todayChangePercent >= 0
                                                                     ? 'text-green-400'
                                                                     : 'text-red-400'
@@ -1368,7 +1391,7 @@ const AccountDetails = () => {
                                                         Market Value
                                                     </p>
                                                     <p
-                                                        className={`text-xl sm:text-2xl font-mono tabular-nums font-bold ${
+                                                        className={`text-xl sm:text-2xl tabular-nums font-bold ${
                                                             asset.marketValue >= effectiveBookCost ? 'text-green-400' : 'text-red-400'
                                                         }`}
                                                     >
@@ -1382,7 +1405,7 @@ const AccountDetails = () => {
                                                         P/L ($)
                                                     </p>
                                                     <p
-                                                        className={`text-xl sm:text-2xl font-mono tabular-nums font-bold ${
+                                                        className={`text-xl sm:text-2xl tabular-nums font-bold ${
                                                             asset.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                                         }`}
                                                     >
@@ -1396,7 +1419,7 @@ const AccountDetails = () => {
                                                         P/L (%)
                                                     </p>
                                                     <p
-                                                        className={`text-xl sm:text-2xl font-mono tabular-nums font-bold ${
+                                                        className={`text-xl sm:text-2xl tabular-nums font-bold ${
                                                             asset.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                                         }`}
                                                     >
@@ -1438,7 +1461,7 @@ const AccountDetails = () => {
                                         <div className="p-4 bg-slate-900/65 border-b border-slate-700/80 flex items-start justify-between gap-3">
                                             <div>
                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <h3 className="text-lg font-bold font-mono text-white leading-none">
+                                                    <h3 className="text-lg font-bold text-white leading-none">
                                                         {asset.ticker}
                                                     </h3>
                                                     {asset.currency === 'USD' && (
@@ -1457,7 +1480,7 @@ const AccountDetails = () => {
                                                     </button>
                                                 </div>
                                                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                                                    <span className="text-xs text-slate-300 font-mono font-semibold">
+                                                    <span className="text-xs text-slate-300 font-semibold">
                                                         {asset.quantity.toLocaleString()} sh
                                                     </span>
                                                     {renderSignalBadge(asset)}
@@ -1465,11 +1488,11 @@ const AccountDetails = () => {
                                             </div>
 
                                             <div className="text-right shrink-0">
-                                                <p className="text-lg font-mono tabular-nums font-bold text-white leading-none">
+                                                <p className="text-lg tabular-nums font-bold text-white leading-none">
                                                     ${asset.currentPrice.toFixed(2)}
                                                 </p>
                                                 <span
-                                                    className={`inline-block mt-1.5 text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-md border bg-slate-900/80 border-slate-700 ${
+                                                    className={`inline-block mt-1.5 text-[11px] font-bold px-1.5 py-0.5 rounded-md border bg-slate-900/80 border-slate-700 ${
                                                         asset.todayChangePercent >= 0
                                                             ? 'text-green-400'
                                                             : 'text-red-400'
@@ -1488,7 +1511,7 @@ const AccountDetails = () => {
                                                     Market Value
                                                 </p>
                                                 <p
-                                                    className={`font-mono tabular-nums font-bold text-base ${
+                                                    className={`tabular-nums font-bold text-base ${
                                                         asset.marketValue >= effectiveBookCost ? 'text-green-400' : 'text-red-400'
                                                     }`}
                                                 >
@@ -1500,7 +1523,7 @@ const AccountDetails = () => {
                                                     P/L
                                                 </p>
                                                 <p
-                                                    className={`font-mono tabular-nums font-bold text-base ${
+                                                    className={`tabular-nums font-bold text-base ${
                                                         asset.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                                     }`}
                                                 >
@@ -1515,7 +1538,7 @@ const AccountDetails = () => {
                                                 <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
                                                     Avg. Cost
                                                 </p>
-                                                <p className="font-mono tabular-nums font-semibold text-slate-200">
+                                                <p className="tabular-nums font-semibold text-slate-200">
                                                     ${fmt2(impliedAvgCost)}
                                                 </p>
                                             </div>
@@ -1660,7 +1683,7 @@ const AccountDetails = () => {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => handleResearchClick(asset.ticker)}
-                                                                    className="font-bold font-mono text-white hover:text-blue-400 transition-colors text-base"
+                                                                    className="font-bold text-white hover:text-blue-400 transition-colors text-base"
                                                                     title="View detailed research"
                                                                 >
                                                                     {asset.ticker}
@@ -1681,11 +1704,11 @@ const AccountDetails = () => {
                                                                 </button>
                                                                 {renderSignalBadge(asset, 'sm')}
                                                             </div>
-                                                            <p className="text-xs text-slate-400 font-mono mt-0.5">
+                                                            <p className="text-xs text-slate-400 mt-0.5">
                                                                 {asset.quantity.toLocaleString()} shares
                                                             </p>
                                                         </td>
-                                                        <td className="px-4 py-3.5 text-right font-mono tabular-nums font-semibold text-slate-200">
+                                                        <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-slate-200">
                                                             ${fmt2(impliedAvgCost)}
                                                             {asset.customBookCost !== undefined && asset.customBookCost !== null && (
                                                                 <span className="block text-[10px] text-blue-400 font-sans font-normal">
@@ -1694,11 +1717,11 @@ const AccountDetails = () => {
                                                             )}
                                                         </td>
                                                         <td className="px-4 py-3.5 text-right">
-                                                            <span className="font-mono tabular-nums font-bold text-white">
+                                                            <span className="tabular-nums font-bold text-white">
                                                                 ${asset.currentPrice.toFixed(2)}
                                                             </span>
                                                             <span
-                                                                className={`block text-[11px] font-mono font-bold mt-0.5 ${
+                                                                className={`block text-[11px] font-bold mt-0.5 ${
                                                                     asset.todayChangePercent >= 0 ? 'text-green-400' : 'text-red-400'
                                                                 }`}
                                                             >
@@ -1710,21 +1733,21 @@ const AccountDetails = () => {
                                                             {renderBookCost(asset, 'sm', 'right')}
                                                         </td>
                                                         <td
-                                                            className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                                            className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                                 asset.marketValue >= effectiveBookCost ? 'text-green-400' : 'text-red-400'
                                                             }`}
                                                         >
                                                             ${fmt2(asset.marketValue)}
                                                         </td>
                                                         <td
-                                                            className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                                            className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                                 asset.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                                             }`}
                                                         >
                                                             {asset.profit >= 0 ? '+' : '-'}${fmt2(Math.abs(asset.profit))}
                                                         </td>
                                                         <td
-                                                            className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                                            className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                                 asset.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                                             }`}
                                                         >
@@ -1831,35 +1854,14 @@ const AccountDetails = () => {
                                     })
                                     .map(tx => (
                                         <tr key={tx.id} className="hover:bg-slate-750/60 transition-colors">
-                                            <td className="px-6 py-4 text-slate-300 font-mono tabular-nums">{tx.date ? tx.date.split('T')[0] : ''}</td>
-                                            <td className="px-6 py-4 font-bold font-mono text-white">
+                                            <td className="px-6 py-4 text-slate-300 tabular-nums">{tx.date ? tx.date.split('T')[0] : ''}</td>
+                                            <td className="px-6 py-4 font-bold text-white">
                                                 {tx.ticker || '—'}
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <span
-                                                    className={`px-2.5 py-0.5 rounded-md text-xs font-bold uppercase border ${
-                                                        tx.type === 'Buy' ||
-                                                        tx.type === 'DRIP' ||
-                                                        tx.type === 'Dividend Reinvested' ||
-                                                        tx.type === 'Stock Split'
-                                                            ? 'bg-slate-900/80 border-slate-700 text-green-400'
-                                                            : tx.type === 'Sell'
-                                                            ? 'bg-slate-900/80 border-slate-700 text-red-400'
-                                                            : tx.type === 'Dividend Income' || tx.type === 'Dividend'
-                                                            ? 'bg-amber-500/15 border-amber-500/35 text-amber-400'
-                                                            : tx.type === 'Withdrawal'
-                                                            ? 'bg-purple-500/15 border-purple-500/35 text-purple-400'
-                                                            : tx.type === 'Interest'
-                                                            ? 'bg-slate-900/80 border-slate-700 text-emerald-400'
-                                                            : tx.type === 'Fee'
-                                                            ? 'bg-amber-500/15 border-amber-500/35 text-amber-400'
-                                                            : 'bg-blue-500/15 border-blue-500/35 text-blue-400'
-                                                    }`}
-                                                >
-                                                    {tx.type}
-                                                </span>
+                                            <td className="px-6 py-4 text-slate-200">
+                                                {tx.type}
                                             </td>
-                                            <td className="px-6 py-4 text-right font-mono tabular-nums text-slate-200">
+                                            <td className="px-6 py-4 text-right tabular-nums text-slate-200">
                                                 {tx.type === 'Stock Split' && tx.splitFrom && tx.splitTo
                                                     ? `${tx.splitTo} : ${tx.splitFrom}`
                                                     : tx.shares
@@ -1867,10 +1869,10 @@ const AccountDetails = () => {
                                                       tx.shares.toLocaleString(undefined, { maximumFractionDigits: 4 })
                                                     : '—'}
                                             </td>
-                                            <td className="px-6 py-4 text-right font-mono tabular-nums text-slate-300">
+                                            <td className="px-6 py-4 text-right tabular-nums text-slate-300">
                                                 ${tx.pricePerShare ? fmt2(tx.pricePerShare) : '0.00'}
                                             </td>
-                                            <td className="px-6 py-4 text-right font-mono tabular-nums text-white font-bold">
+                                            <td className="px-6 py-4 text-right tabular-nums text-white font-bold">
                                                 ${tx.amount ? fmt2(tx.amount) : '0.00'}
                                             </td>
                                             <td className="px-6 py-4 text-right">
@@ -1953,14 +1955,9 @@ const AccountDetails = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
                     <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden p-6 space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                            <div className="flex items-center gap-2">
-                                <div className="p-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                                    <Pencil size={16} />
-                                </div>
-                                <h3 className="text-base font-bold text-white">
-                                    Rename / Merge Ticker Symbol
-                                </h3>
-                            </div>
+                            <h3 className="text-base font-bold text-white">
+                                Rename / Merge Ticker Symbol
+                            </h3>
                             <button
                                 onClick={() => setRenameModalOpen(false)}
                                 className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
@@ -1970,7 +1967,7 @@ const AccountDetails = () => {
                         </div>
 
                         <p className="text-xs text-slate-300 leading-relaxed">
-                            Use this when a company uplisted, reorganized, or changed symbols (e.g. <span className="font-mono text-white font-bold">TRUL</span> &rarr; <span className="font-mono text-white font-bold">TRLV</span> or <span className="font-mono text-white font-bold">CL</span> &rarr; <span className="font-mono text-white font-bold">CL.CN</span>). All past transactions in this account will be updated to the new symbol, merging shares and ACB, and live quotes will refresh immediately.
+                            Use this when a company uplisted, reorganized, or changed symbols (e.g. <span className="text-white font-bold">TRUL</span> &rarr; <span className="text-white font-bold">TRLV</span> or <span className="text-white font-bold">CL</span> &rarr; <span className="text-white font-bold">CL.CN</span>). All past transactions in this account will be updated to the new symbol, merging shares and ACB, and live quotes will refresh immediately.
                         </p>
 
                         <form onSubmit={handleRenameSubmit} className="space-y-4">
@@ -1982,7 +1979,7 @@ const AccountDetails = () => {
                                     type="text"
                                     disabled
                                     value={renameOldTicker}
-                                    className="w-full px-3 py-2 bg-slate-800/60 border border-slate-700 text-slate-400 rounded-xl text-sm font-mono font-bold cursor-not-allowed"
+                                    className="w-full px-3 py-2 bg-slate-800/60 border border-slate-700 text-slate-400 rounded-xl text-sm font-bold cursor-not-allowed"
                                 />
                             </div>
 
@@ -1997,7 +1994,7 @@ const AccountDetails = () => {
                                     placeholder="e.g. TRLV"
                                     autoFocus
                                     required
-                                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 focus:border-blue-500 text-white rounded-xl text-sm font-mono font-bold outline-none uppercase"
+                                    className="w-full px-3 py-2 bg-slate-800 border border-slate-700 focus:border-blue-500 text-white rounded-xl text-sm font-bold outline-none uppercase"
                                 />
                             </div>
 

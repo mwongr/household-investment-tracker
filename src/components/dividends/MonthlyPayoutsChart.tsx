@@ -8,7 +8,6 @@ import {
     XAxis,
     YAxis,
 } from 'recharts';
-import { BarChart3 } from 'lucide-react';
 import type { ChartTheme } from '../../hooks/useChartTheme';
 import type { AnnualPayoutPoint, MonthlyPayoutPoint } from '../../types/dividends';
 
@@ -69,12 +68,12 @@ const MonthlyTooltip: React.FC<CustomTooltipProps> = ({
                 {label} {currentYear}
             </div>
             <div className="flex items-center justify-between gap-4">
-                <span className="text-emerald-500 font-medium">Total ({currentYear})</span>
-                <span className="font-mono font-bold tabular-nums">{fmtCad(point.current)}</span>
+                <span className="text-blue-400 font-medium">Total ({currentYear})</span>
+                <span className="font-bold tabular-nums">{fmtCad(point.current)}</span>
             </div>
             <div className="flex items-center justify-between gap-4 text-[11px] opacity-80">
                 <span>Cash / DRIP</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                     {fmtCad(point.currentCash)} / {fmtCad(point.currentReinvested)}
                 </span>
             </div>
@@ -82,7 +81,7 @@ const MonthlyTooltip: React.FC<CustomTooltipProps> = ({
                 <>
                     <div className="border-t border-slate-700/40 pt-1 flex items-center justify-between gap-4">
                         <span className="opacity-80">{currentYear - 1}</span>
-                        <span className="font-mono font-semibold tabular-nums">
+                        <span className="font-semibold tabular-nums">
                             {fmtCad(point.previous)}
                         </span>
                     </div>
@@ -90,7 +89,7 @@ const MonthlyTooltip: React.FC<CustomTooltipProps> = ({
                         <div className="flex items-center justify-between gap-4 text-[11px]">
                             <span className="opacity-75">YoY Change</span>
                             <span
-                                className={`font-mono font-semibold tabular-nums ${
+                                className={`font-semibold tabular-nums ${
                                     yoyDelta >= 0 ? 'text-emerald-400' : 'text-red-400'
                                 }`}
                             >
@@ -132,11 +131,11 @@ const AnnualTooltip: React.FC<AnnualTooltipProps> = ({
             </div>
             <div className="flex items-center justify-between gap-4">
                 <span className="text-emerald-500 font-medium">Total</span>
-                <span className="font-mono font-bold tabular-nums">{fmtCad(point.total)}</span>
+                <span className="font-bold tabular-nums">{fmtCad(point.total)}</span>
             </div>
             <div className="flex items-center justify-between gap-4 text-[11px] opacity-80">
                 <span>Cash / DRIP</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                     {fmtCad(point.cash)} / {fmtCad(point.reinvested)}
                 </span>
             </div>
@@ -154,18 +153,15 @@ export const MonthlyPayoutsChart: React.FC<MonthlyPayoutsChartProps> = React.mem
         return (
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 flex flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2.5">
-                        <BarChart3 size={18} className="text-blue-400" />
-                        <div>
-                            <h2 className="text-base font-bold text-white tracking-tight">
-                                {viewMode === 'annual'
-                                    ? 'Annual Dividend Payouts'
-                                    : 'Monthly Dividend Payouts'}
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                                Cash &amp; reinvested dividends recorded in CAD
-                            </p>
-                        </div>
+                    <div>
+                        <h2 className="text-base font-bold text-white tracking-tight">
+                            {viewMode === 'annual'
+                                ? 'Annual Dividend Payouts'
+                                : 'Monthly Dividend Payouts'}
+                        </h2>
+                        <p className="text-xs text-slate-400">
+                            Cash &amp; reinvested dividends recorded in CAD
+                        </p>
                     </div>
 
                     <div className="inline-flex flex-wrap rounded-lg border border-slate-700 bg-slate-900/70 p-0.5 text-xs">
@@ -243,7 +239,7 @@ export const MonthlyPayoutsChart: React.FC<MonthlyPayoutsChartProps> = React.mem
                                 <Bar
                                     dataKey="total"
                                     name="Total"
-                                    fill="#10b981"
+                                    fill={chartTheme.isDark ? '#3b82f6' : '#2563eb'}
                                     radius={[4, 4, 0, 0]}
                                     isAnimationActive={false}
                                 />
@@ -297,7 +293,7 @@ export const MonthlyPayoutsChart: React.FC<MonthlyPayoutsChartProps> = React.mem
                                 <Bar
                                     dataKey="current"
                                     name={String(currentYear)}
-                                    fill="#10b981"
+                                    fill={chartTheme.isDark ? '#3b82f6' : '#2563eb'}
                                     radius={[4, 4, 0, 0]}
                                     isAnimationActive={false}
                                 />

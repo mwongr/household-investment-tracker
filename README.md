@@ -32,7 +32,7 @@
 
 No Node.js or terminal setup required — download and run the Windows installer directly:
 
-* **[Download Household Investment Tracker V1.2.0 (.exe)](https://github.com/mwongr/household-investment-tracker/releases/download/V1.2.0/Household-Investment-Tracker-Setup-1.2.0.exe)**
+* **[Download Household Investment Tracker V1.3.0 (.exe)](https://github.com/mwongr/household-investment-tracker/releases/download/V1.3.0/Household-Investment-Tracker-Setup-1.3.0.exe)**
 * Browse all versions and release notes on the **[GitHub Releases page](https://github.com/mwongr/household-investment-tracker/releases)**.
 
 ---
@@ -132,6 +132,7 @@ While flexible enough for general portfolio tracking, the app is purpose-built a
 *   **Profit/Loss & Risk-Reward Calculator**: Model entry, target, and stop-loss levels with an "Auto 1:2" helper.
 *   **Position Sizing Calculator**: Risk-based share sizing with live ATR volatility stop-loss suggestions.
 *   **Allocation Splitter & DRIP Simulator**: Split cash across custom asset weights and project dividend reinvestment compounding up to 50 years.
+*   **Compound Growth & MER Impact**: Project long-term portfolio growth, compare gross vs. net returns after MER fees and optional inflation adjustment, and inspect year-by-year compounding and fee drag.
 
 ---
 
@@ -160,7 +161,7 @@ While flexible enough for general portfolio tracking, the app is purpose-built a
 ## Installation
 
 ### Option 1: Windows Installer (Recommended)
-1. Download the installer: **[Household-Investment-Tracker-Setup-1.2.0.exe](https://github.com/mwongr/household-investment-tracker/releases/download/V1.2.0/Household-Investment-Tracker-Setup-1.2.0.exe)** (also available on the **[Releases page](https://github.com/mwongr/household-investment-tracker/releases)**).
+1. Download the installer: **[Household-Investment-Tracker-Setup-1.3.0.exe](https://github.com/mwongr/household-investment-tracker/releases/download/V1.3.0/Household-Investment-Tracker-Setup-1.3.0.exe)** (also available on the **[Releases page](https://github.com/mwongr/household-investment-tracker/releases)**).
 2. Run the `.exe` installer and follow the setup wizard.
 3. Launch **Household Investment Tracker** from your Desktop or Start Menu.
 
@@ -217,7 +218,7 @@ Open **[http://localhost:5847](http://localhost:5847)** in your browser.
 
 When a new release is available, an update notification appears in the app:
 *   **Windows Desktop App (`.exe`)**: Updates download automatically in the background — click **Restart & Install** from the update banner (or the **About** page) to apply the update.
-*   **Running from Source**: Stop the app, run `git pull origin main && npm ci` in the project directory, and restart. (For Docker deployments, see [README-Docker.md](README-Docker.md#updating).)
+*   **Running from Source**: Stop the app, run `git pull` followed by `npm ci` in the project directory, and restart. (For Docker deployments, see [README-Docker.md](README-Docker.md#updating).)
 
 ---
 

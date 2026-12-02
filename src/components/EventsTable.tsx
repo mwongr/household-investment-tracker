@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, DollarSign, CalendarClock, ChevronDown } from 'lucide-react';
+import { Calendar, DollarSign, ChevronDown } from 'lucide-react';
 import type { Asset } from '../types';
 
 interface EventsTableProps {
@@ -132,19 +132,14 @@ const EventsTable = ({ assets, isCollapsed: controlledCollapsed, onToggle }: Eve
                     !isCollapsed ? 'border-b border-slate-700/80' : ''
                 }`}
             >
-                <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                        <CalendarClock size={18} />
-                    </div>
-                    <div>
-                        <h2 className="text-lg font-bold text-white tracking-tight">
-                            Upcoming Events (My Positions)
-                        </h2>
-                        <p className="text-xs text-slate-300">Upcoming earnings &amp; ex-dividend dates</p>
-                    </div>
+                <div>
+                    <h2 className="text-lg font-bold text-white tracking-tight">
+                        Upcoming Events (My Positions)
+                    </h2>
+                    <p className="text-xs text-slate-300">Upcoming earnings &amp; ex-dividend dates</p>
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold font-mono bg-slate-800 border border-slate-700 text-slate-300">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 border border-slate-700 text-slate-300">
                         {events.length}
                     </span>
                     <ChevronDown
@@ -174,10 +169,10 @@ const EventsTable = ({ assets, isCollapsed: controlledCollapsed, onToggle }: Eve
                         <tbody className="divide-y divide-slate-700/60 text-sm">
                             {events.map((evt, idx) => (
                                 <tr key={`${evt.ticker}-${evt.type}-${idx}`} className="hover:bg-slate-750/60 transition-colors">
-                                    <td className="px-6 py-3.5 text-white font-medium whitespace-nowrap font-mono tabular-nums">
+                                    <td className="px-6 py-3.5 text-white font-medium whitespace-nowrap tabular-nums">
                                         {evt.date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                                     </td>
-                                    <td className="px-6 py-3.5 font-bold font-mono text-green-400">{evt.ticker}</td>
+                                    <td className="px-6 py-3.5 font-bold text-green-400">{evt.ticker}</td>
                                     <td className="px-6 py-3.5">
                                         <span
                                             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${
@@ -190,7 +185,7 @@ const EventsTable = ({ assets, isCollapsed: controlledCollapsed, onToggle }: Eve
                                             {evt.type}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-3.5 text-slate-300 text-sm font-mono tabular-nums text-right">
+                                    <td className="px-6 py-3.5 text-slate-300 text-sm tabular-nums text-right">
                                         {evt.details}
                                     </td>
                                 </tr>

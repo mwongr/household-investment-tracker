@@ -1,5 +1,4 @@
 import React from 'react';
-import { Calculator, RefreshCw } from 'lucide-react';
 import type { Asset } from '../types';
 
 const fmt2 = (n: number) =>
@@ -31,11 +30,11 @@ const SimProjected: React.FC<SimProjectedProps> = ({
     <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-2.5 text-xs space-y-1.5">
         <div className="flex justify-between items-center gap-2">
             <span className="text-slate-300">
-                {summaryLabel}: <span className="text-white font-mono font-bold">{summaryValue}</span>
+                {summaryLabel}: <span className="text-white font-bold">{summaryValue}</span>
             </span>
             {tradeProfit !== undefined && tradeProfitPct !== undefined && (
                 <span
-                    className={`font-mono font-bold ${
+                    className={`font-bold ${
                         tradeProfit >= 0 ? 'text-green-400' : 'text-red-400'
                     }`}
                 >
@@ -47,16 +46,16 @@ const SimProjected: React.FC<SimProjectedProps> = ({
         <div className="border-t border-slate-700/70 pt-1.5 space-y-1">
             <div className="flex justify-between">
                 <span className="text-slate-400">New Book</span>
-                <span className="text-white font-mono tabular-nums font-semibold">${fmt2(newBookCost)}</span>
+                <span className="text-white tabular-nums font-semibold">${fmt2(newBookCost)}</span>
             </div>
             <div className="flex justify-between">
                 <span className="text-slate-400">New MV</span>
-                <span className="text-white font-mono tabular-nums font-semibold">${fmt2(newMarketValue)}</span>
+                <span className="text-white tabular-nums font-semibold">${fmt2(newMarketValue)}</span>
             </div>
             <div className="flex justify-between">
                 <span className="text-slate-400">New P/L</span>
                 <span
-                    className={`font-mono tabular-nums font-bold ${
+                    className={`tabular-nums font-bold ${
                         newProfit >= 0 ? 'text-green-400' : 'text-red-400'
                     }`}
                 >
@@ -65,7 +64,7 @@ const SimProjected: React.FC<SimProjectedProps> = ({
             </div>
             <div className="flex justify-between">
                 <span className="text-slate-400">New Avg</span>
-                <span className="text-blue-400 font-mono tabular-nums font-bold">${fmt2(newAvg)}</span>
+                <span className="text-blue-400 tabular-nums font-bold">${fmt2(newAvg)}</span>
             </div>
         </div>
     </div>
@@ -135,16 +134,15 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
         <div className={`grid grid-cols-1 ${stacked ? '' : 'md:grid-cols-2'} gap-5`}>
             {/* Sell Simulator */}
             <div className="space-y-2.5">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                    <Calculator size={13} className="text-blue-400" />
-                    <span>Sell Simulator</span>
+                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                    Sell Simulator
                 </h4>
 
                 <div className="relative">
                     <span className="absolute left-3 top-2 text-slate-300 text-xs font-semibold">$</span>
                     <input
                         type="number"
-                        className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-3 py-1.5 text-xs text-white placeholder-slate-400 w-full font-mono focus:outline-none focus:border-blue-500 input-no-spinner"
+                        className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-3 py-1.5 text-xs text-white placeholder-slate-400 w-full focus:outline-none focus:border-blue-500 input-no-spinner"
                         placeholder={`Target Price (Cur: $${asset.currentPrice.toFixed(2)})`}
                         value={simTargetPrice}
                         onChange={e => onSimTargetPriceChange(e.target.value)}
@@ -157,7 +155,7 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
                             <span className="absolute left-3 top-2 text-slate-300 text-xs font-semibold">$</span>
                             <input
                                 type="number"
-                                className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-2 py-1.5 text-xs text-white placeholder-slate-400 w-full font-mono focus:outline-none focus:border-blue-500 input-no-spinner"
+                                className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-2 py-1.5 text-xs text-white placeholder-slate-400 w-full focus:outline-none focus:border-blue-500 input-no-spinner"
                                 placeholder="Sell Amount"
                                 value={simSellPrice}
                                 onChange={e => onSimSellPriceChange(e.target.value)}
@@ -189,7 +187,7 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
                         <div className="relative">
                             <input
                                 type="number"
-                                className="bg-slate-900 border border-slate-700 rounded-xl pl-3 pr-10 py-1.5 text-xs text-white placeholder-slate-400 w-full font-mono focus:outline-none focus:border-blue-500 input-no-spinner"
+                                className="bg-slate-900 border border-slate-700 rounded-xl pl-3 pr-10 py-1.5 text-xs text-white placeholder-slate-400 w-full focus:outline-none focus:border-blue-500 input-no-spinner"
                                 placeholder="Shares"
                                 value={simSellShares}
                                 onChange={e => onSimSellSharesChange(e.target.value)}
@@ -228,9 +226,8 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
 
             {/* Buy Simulator */}
             <div className="space-y-2.5">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                    <RefreshCw size={13} className="text-green-400" />
-                    <span>Buy Simulator</span>
+                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                    Buy Simulator
                 </h4>
                 <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
@@ -238,7 +235,7 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
                             <span className="absolute left-3 top-2 text-slate-300 text-xs font-semibold">$</span>
                             <input
                                 type="number"
-                                className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-2 py-1.5 text-xs text-white placeholder-slate-400 w-full font-mono focus:outline-none focus:border-blue-500 input-no-spinner"
+                                className="bg-slate-900 border border-slate-700 rounded-xl pl-6 pr-2 py-1.5 text-xs text-white placeholder-slate-400 w-full focus:outline-none focus:border-blue-500 input-no-spinner"
                                 placeholder="Invest Amount"
                                 value={simBuyAmount}
                                 onChange={e => onSimBuyAmountChange(e.target.value)}
@@ -267,7 +264,7 @@ const AssetSimulators: React.FC<AssetSimulatorsProps> = ({
                     <div className="space-y-2">
                         <input
                             type="number"
-                            className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-400 w-full font-mono focus:outline-none focus:border-blue-500 input-no-spinner"
+                            className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-400 w-full focus:outline-none focus:border-blue-500 input-no-spinner"
                             placeholder="Shares"
                             value={simBuyShares}
                             onChange={e => onSimBuySharesChange(e.target.value)}

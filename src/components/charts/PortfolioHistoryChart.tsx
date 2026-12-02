@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, TrendingUp } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import {
     Area,
     AreaChart,
@@ -107,10 +107,9 @@ export const PortfolioHistoryChart: React.FC<PortfolioHistoryChartProps> = React
 
         return (
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-700/70">
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2.5 tracking-tight">
-                        <TrendingUp size={20} className="text-blue-400" />
-                        <span>Portfolio Value History</span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 className="text-lg font-bold text-white tracking-tight">
+                        Portfolio Value History
                     </h3>
 
                     {hasMultipleMembers ? (
@@ -165,7 +164,7 @@ export const PortfolioHistoryChart: React.FC<PortfolioHistoryChartProps> = React
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-700/70 text-xs">
                             <ArrowUpRight size={14} className="text-emerald-400 shrink-0" />
                             <span className="text-slate-300 font-medium">Highest:</span>
-                            <span className="font-mono font-bold text-emerald-400">
+                            <span className="font-bold text-emerald-400">
                                 {fmtCurrency(extremes.high.value)}
                             </span>
                             <span className="text-slate-400">({formatDateLabel(extremes.high.name)})</span>
@@ -173,7 +172,7 @@ export const PortfolioHistoryChart: React.FC<PortfolioHistoryChartProps> = React
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-700/70 text-xs">
                             <ArrowDownRight size={14} className="text-rose-400 shrink-0" />
                             <span className="text-slate-300 font-medium">Lowest:</span>
-                            <span className="font-mono font-bold text-rose-400">
+                            <span className="font-bold text-rose-400">
                                 {fmtCurrency(extremes.low.value)}
                             </span>
                             <span className="text-slate-400">({formatDateLabel(extremes.low.name)})</span>
@@ -194,11 +193,11 @@ export const PortfolioHistoryChart: React.FC<PortfolioHistoryChartProps> = React
                                         style={{ backgroundColor: m.color }}
                                     />
                                     <span className="font-semibold text-white">{m.name}:</span>
-                                    <span className="text-emerald-400 font-mono font-semibold">
+                                    <span className="text-emerald-400 font-semibold">
                                         High {fmtCurrency(m.extremes.high.value)}
                                     </span>
                                     <span className="text-slate-500">·</span>
-                                    <span className="text-rose-400 font-mono font-semibold">
+                                    <span className="text-rose-400 font-semibold">
                                         Low {fmtCurrency(m.extremes.low.value)}
                                     </span>
                                 </div>

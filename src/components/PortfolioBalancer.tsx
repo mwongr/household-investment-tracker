@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Sliders, AlertTriangle, CheckCircle, RotateCcw, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle, RotateCcw, Plus, Trash2 } from 'lucide-react';
 import type { Asset, Account } from '../types';
 import { useData } from '../context/DataContext';
 
@@ -119,16 +119,11 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden mt-8">
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 bg-slate-900/80 border-b border-slate-700/80">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                        <Sliders size={20} />
-                    </div>
-                    <div>
-                        <h2 className="text-lg font-bold text-white tracking-tight">Account Balancer</h2>
-                        <p className="text-xs text-slate-300">
-                            Set target weights and see how far your holdings have drifted
-                        </p>
-                    </div>
+                <div>
+                    <h2 className="text-lg font-bold text-white tracking-tight">Account Balancer</h2>
+                    <p className="text-xs text-slate-300">
+                        Set target weights and see how far your holdings have drifted
+                    </p>
                 </div>
                 <button
                     onClick={resetToActual}
@@ -145,7 +140,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                     <span className="text-xs text-slate-300 font-bold uppercase tracking-wider">
                         Total Invested (Market Value)
                     </span>
-                    <span className="font-mono tabular-nums font-bold text-white text-lg">
+                    <span className="tabular-nums font-bold text-white text-lg">
                         ${fmtCurrency(totalInvested)}
                     </span>
                 </div>
@@ -156,7 +151,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                         <span className="text-xs text-slate-300 font-bold uppercase tracking-wider">
                             Target Allocation Total
                         </span>
-                        <span className={`text-xs font-mono font-bold ${validationLabel.cls}`}>
+                        <span className={`text-xs font-bold ${validationLabel.cls}`}>
                             {validationLabel.text}
                         </span>
                     </div>
@@ -206,7 +201,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                                 <div className="flex items-center gap-2">
                                                     <input
                                                         type="text"
-                                                        className="w-24 bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-lg text-xs font-mono font-bold uppercase py-1.5 px-2.5 focus:outline-none focus:border-blue-500"
+                                                        className="w-24 bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-lg text-xs font-bold uppercase py-1.5 px-2.5 focus:outline-none focus:border-blue-500"
                                                         placeholder="TICKER"
                                                         maxLength={10}
                                                         value={extraRows.find(e => e.id === row.id)?.ticker ?? ''}
@@ -222,11 +217,11 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                                     </button>
                                                 </div>
                                             ) : (
-                                                <span className="font-bold font-mono text-white">{row.ticker}</span>
+                                                <span className="font-bold text-white">{row.ticker}</span>
                                             )}
                                         </td>
 
-                                        <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-200">
+                                        <td className="px-3 py-3 text-right tabular-nums text-slate-200">
                                             {row.currentValue > 0 ? (
                                                 `$${fmtCurrency(row.currentValue)}`
                                             ) : (
@@ -234,7 +229,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                             )}
                                         </td>
 
-                                        <td className="px-3 py-3 text-right font-mono tabular-nums text-blue-400 font-semibold">
+                                        <td className="px-3 py-3 text-right tabular-nums text-blue-400 font-semibold">
                                             {row.currentPct > 0 ? fmtPct(row.currentPct) : <span className="text-slate-400">0.00%</span>}
                                         </td>
 
@@ -249,7 +244,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                                     style={{ left: `${Math.min(row.targetPct, 100)}%` }}
                                                 />
                                             </div>
-                                            <div className="flex justify-between text-[11px] font-mono text-slate-400 mt-1 px-0.5">
+                                            <div className="flex justify-between text-[11px] text-slate-400 mt-1 px-0.5">
                                                 <span>0%</span>
                                                 <span>100%</span>
                                             </div>
@@ -262,7 +257,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                                     step="0.1"
                                                     min="0"
                                                     max="100"
-                                                    className="input-no-spinner w-16 bg-slate-900 border border-slate-700 text-white rounded-lg text-right text-sm font-mono tabular-nums py-1 px-2 focus:outline-none focus:border-blue-500"
+                                                    className="input-no-spinner w-16 bg-slate-900 border border-slate-700 text-white rounded-lg text-right text-sm tabular-nums py-1 px-2 focus:outline-none focus:border-blue-500"
                                                     value={row.targetPct || ''}
                                                     onChange={e => updateTarget(row.id, isExtra, e.target.value)}
                                                     placeholder="0"
@@ -271,7 +266,7 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                             </div>
                                         </td>
 
-                                        <td className={`px-3 py-3 text-right font-mono tabular-nums text-sm font-bold ${driftColor}`}>
+                                        <td className={`px-3 py-3 text-right tabular-nums text-sm font-bold ${driftColor}`}>
                                             {row.currentPct > 0 || row.targetPct > 0 ? (
                                                 `${driftSign}${fmtPct(drift)}`
                                             ) : (
@@ -320,9 +315,9 @@ const PortfolioBalancer: React.FC<Props> = ({ account, assets, totalInvested }) 
                                     key={action.ticker}
                                     className="p-3 rounded-xl border bg-slate-800/90 border-slate-700/80 text-center"
                                 >
-                                    <p className="text-xs font-mono font-bold text-white mb-0.5">{action.ticker}</p>
+                                    <p className="text-xs font-bold text-white mb-0.5">{action.ticker}</p>
                                     <p
-                                        className={`text-sm font-mono tabular-nums font-bold ${
+                                        className={`text-sm tabular-nums font-bold ${
                                             action.delta > 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >

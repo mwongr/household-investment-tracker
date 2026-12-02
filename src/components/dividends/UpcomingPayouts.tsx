@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { CalendarClock } from 'lucide-react';
 import type { UpcomingPayout } from '../../types/dividends';
 
 interface UpcomingPayoutsProps {
@@ -40,18 +39,15 @@ export const UpcomingPayouts: React.FC<UpcomingPayoutsProps> = React.memo(
         return (
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 flex flex-col">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-2.5">
-                        <CalendarClock size={18} className="text-blue-400" />
-                        <div>
-                            <h2 className="text-base font-bold text-white tracking-tight">
-                                Upcoming Payouts
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                                {filtered.length > 0
-                                    ? `Est. ${fmtCurrency(totalCad, 'CAD')} over next ${windowDays} days`
-                                    : `Next ${windowDays} days dividend calendar`}
-                            </p>
-                        </div>
+                    <div>
+                        <h2 className="text-base font-bold text-white tracking-tight">
+                            Upcoming Payouts
+                        </h2>
+                        <p className="text-xs text-slate-400">
+                            {filtered.length > 0
+                                ? `Est. ${fmtCurrency(totalCad, 'CAD')} over next ${windowDays} days`
+                                : `Next ${windowDays} days dividend calendar`}
+                        </p>
                     </div>
 
                     <div className="inline-flex rounded-lg border border-slate-700 bg-slate-900/70 p-0.5 text-xs">
@@ -99,7 +95,7 @@ export const UpcomingPayouts: React.FC<UpcomingPayoutsProps> = React.memo(
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="font-bold font-mono text-sm text-white">
+                                        <span className="font-bold text-sm text-white">
                                             {item.ticker}
                                         </span>
                                         <span
@@ -115,18 +111,18 @@ export const UpcomingPayouts: React.FC<UpcomingPayoutsProps> = React.memo(
                                             {item.accountName}
                                         </span>
                                     </div>
-                                    <div className="text-xs text-slate-400 mt-0.5 font-mono tabular-nums">
+                                    <div className="text-xs text-slate-400 mt-0.5 tabular-nums">
                                         Ex: {formatShortDate(item.exDividendDate)} · Pay:{' '}
                                         {formatShortDate(item.payDate)}
                                     </div>
                                 </div>
 
                                 <div className="text-right shrink-0">
-                                    <p className="font-mono font-bold text-sm text-emerald-400 tabular-nums">
+                                    <p className="font-bold text-sm text-emerald-400 tabular-nums">
                                         {fmtCurrency(item.estimatedCad, 'CAD')}
                                     </p>
                                     {item.nativeCurrency === 'USD' && (
-                                        <p className="font-mono text-[11px] text-slate-400 tabular-nums">
+                                        <p className="text-[11px] text-slate-400 tabular-nums">
                                             {fmtCurrency(item.estimatedNative, 'USD')} USD
                                         </p>
                                     )}

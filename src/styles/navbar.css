@@ -144,7 +144,6 @@
 .net-worth-pill .value {
     font-size: 0.9rem;
     font-weight: 700;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-variant-numeric: tabular-nums;
     color: var(--color-accent-green);
 }
@@ -166,9 +165,9 @@
 }
 
 .light .nav-icon-btn {
-    background-color: #f1f5f9;
-    border-color: #cbd5e1;
-    color: #334155;
+    background-color: #f1f4fa;
+    border-color: #e3e6ed;
+    color: #12161d;
 }
 
 .nav-icon-btn:hover,
@@ -179,8 +178,8 @@
 }
 
 .light .net-worth-pill {
-    background-color: #f1f5f9;
-    border-color: #cbd5e1;
+    background-color: #f1f4fa;
+    border-color: #e3e6ed;
 }
 
 .mobile-menu-btn {

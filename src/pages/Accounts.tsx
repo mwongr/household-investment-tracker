@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Trash2, X, Save, Wallet, Pencil, TrendingUp, Upload, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
+import { Plus, Trash2, X, Save, Pencil, TrendingUp, Upload, ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import type { Account, AccountType } from '../types';
 import CsvImportModal from '../components/CsvImportModal';
@@ -202,16 +202,11 @@ const Accounts = () => {
         <div className="space-y-6">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                        <Wallet size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Accounts</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Manage household investment accounts, cash balances &amp; holdings
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Accounts</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Manage household investment accounts, cash balances &amp; holdings
+                    </p>
                 </div>
                 {!isEditing && (
                     <div className="flex items-center gap-2.5 self-start sm:self-auto">
@@ -435,7 +430,7 @@ const Accounts = () => {
                             <input
                                 type="number"
                                 step="0.01"
-                                className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm font-mono tabular-nums font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm tabular-nums font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                 placeholder="0.00"
                                 value={initialCash}
                                 onChange={e => setInitialCash(e.target.value)}
@@ -586,12 +581,9 @@ const Accounts = () => {
                                             <td className="px-5 py-4">
                                                 <Link
                                                     to={`/accounts/${acc.id}`}
-                                                    className="font-bold text-white hover:text-blue-400 transition-colors inline-flex items-center gap-2.5"
+                                                    className="font-bold text-white hover:text-blue-400 transition-colors"
                                                 >
-                                                    <span className="p-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-400">
-                                                        <Wallet size={15} />
-                                                    </span>
-                                                    <span>{acc.name}</span>
+                                                    {acc.name}
                                                 </Link>
                                             </td>
                                             <td className="px-5 py-4 text-slate-200 font-medium">
@@ -603,21 +595,20 @@ const Accounts = () => {
                                                     {acc.type}
                                                 </span>
                                             </td>
-                                            <td className="px-5 py-4 text-right font-mono tabular-nums text-slate-200 font-semibold">
+                                            <td className="px-5 py-4 text-right tabular-nums text-slate-200 font-semibold">
                                                 {assetCount}
                                             </td>
-                                            <td className="px-5 py-4 text-right font-mono tabular-nums font-bold text-green-400">
+                                            <td className="px-5 py-4 text-right tabular-nums font-bold text-green-400">
                                                 ${acc.cashBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                             </td>
                                             <td className="px-5 py-4">
                                                 <div className="flex justify-end items-center gap-2">
                                                     <Link
                                                         to={`/accounts/${acc.id}`}
-                                                        style={{ color: '#ffffff' }}
-                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 shadow-sm transition-colors"
+                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition-colors"
                                                         title="Manage Assets"
                                                     >
-                                                        <TrendingUp size={14} /> Assets
+                                                        <TrendingUp size={14} className="text-blue-400" /> Assets
                                                     </Link>
                                                     <button
                                                         type="button"

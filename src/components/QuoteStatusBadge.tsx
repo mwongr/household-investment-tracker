@@ -69,7 +69,7 @@ export function UnknownSymbolsBanner({
             <div>
                 <p className="font-semibold">
                     {unknown.length === 1 ? 'Symbol' : 'Symbols'} not found on Yahoo Finance:{' '}
-                    <span className="font-mono">{unknown.join(', ')}</span>
+                    <span className="">{unknown.join(', ')}</span>
                 </p>
                 <p className="mt-1 text-red-300/90">
                     Their prices aren't updating, so values shown use the last known or purchase price.{' '}

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, Layers } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import type { HoldingIncomeRow } from '../../types/dividends';
 import { aggregateHoldingsByTicker } from '../../utils/dividendAnalytics';
 
@@ -98,16 +98,13 @@ export const IncomeByHolding: React.FC<IncomeByHoldingProps> = React.memo(
         return (
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl overflow-hidden">
                 <div className="px-5 py-4 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                        <Layers size={18} className="text-blue-400" />
-                        <div>
-                            <h2 className="text-base font-bold text-white tracking-tight">
-                                Income by Holding &amp; Concentration
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                                Forward annual dividend contribution per position
-                            </p>
-                        </div>
+                    <div>
+                        <h2 className="text-base font-bold text-white tracking-tight">
+                            Income by Holding &amp; Concentration
+                        </h2>
+                        <p className="text-xs text-slate-400">
+                            Forward annual dividend contribution per position
+                        </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -231,7 +228,7 @@ export const IncomeByHolding: React.FC<IncomeByHoldingProps> = React.memo(
                                         >
                                             <td className="px-5 py-3 whitespace-nowrap">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-bold font-mono text-white">
+                                                    <span className="font-bold text-white">
                                                         {row.ticker}
                                                     </span>
                                                     {row.isEstimated && (
@@ -254,7 +251,7 @@ export const IncomeByHolding: React.FC<IncomeByHoldingProps> = React.memo(
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3 text-right font-mono font-semibold text-emerald-400 tabular-nums whitespace-nowrap">
+                                            <td className="px-4 py-3 text-right font-semibold text-emerald-400 tabular-nums whitespace-nowrap">
                                                 {fmtCad(row.projectedAnnualCad)}
                                             </td>
                                             <td className="px-4 py-3">
@@ -275,7 +272,7 @@ export const IncomeByHolding: React.FC<IncomeByHoldingProps> = React.memo(
                                                         />
                                                     </div>
                                                     <span
-                                                        className={`font-mono text-xs tabular-nums w-12 text-right ${
+                                                        className={`text-xs tabular-nums w-12 text-right ${
                                                             isConcentrated
                                                                 ? 'text-blue-400 font-semibold'
                                                                 : 'text-slate-300'
@@ -285,10 +282,10 @@ export const IncomeByHolding: React.FC<IncomeByHoldingProps> = React.memo(
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-right font-mono text-slate-200 tabular-nums whitespace-nowrap">
+                                            <td className="px-4 py-3 text-right text-slate-200 tabular-nums whitespace-nowrap">
                                                 {row.currentYieldPct.toFixed(2)}%
                                             </td>
-                                            <td className="px-5 py-3 text-right font-mono text-slate-200 tabular-nums whitespace-nowrap">
+                                            <td className="px-5 py-3 text-right text-slate-200 tabular-nums whitespace-nowrap">
                                                 {row.yieldOnCostPct > 0
                                                     ? `${row.yieldOnCostPct.toFixed(2)}%`
                                                     : '—'}

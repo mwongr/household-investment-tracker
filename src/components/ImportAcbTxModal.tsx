@@ -312,18 +312,13 @@ export const ImportAcbTxModal: React.FC<ImportAcbTxModalProps> = ({
             <div className="bg-slate-800 rounded-2xl w-full max-w-4xl max-h-[90vh] border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
                 {/* Header */}
                 <div className="px-6 py-4 border-b border-slate-700/80 flex justify-between items-center bg-slate-900/60">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2 bg-blue-500/15 border border-blue-500/35 rounded-xl text-blue-400">
-                            <ListPlus size={20} />
-                        </div>
-                        <div>
-                            <h3 className="text-lg font-bold text-white">
-                                Import Transactions into {acbAccountName}
-                            </h3>
-                            <p className="text-xs text-slate-300">
-                                Choose existing trades from a portfolio account to add to your ACB history
-                            </p>
-                        </div>
+                    <div>
+                        <h3 className="text-lg font-bold text-white">
+                            Import Transactions into {acbAccountName}
+                        </h3>
+                        <p className="text-xs text-slate-300">
+                            Choose existing trades from a portfolio account to add to your ACB history
+                        </p>
                     </div>
                     <button
                         onClick={onClose}
@@ -363,7 +358,7 @@ export const ImportAcbTxModal: React.FC<ImportAcbTxModalProps> = ({
                                 Ticker
                             </label>
                             <select
-                                className={`${selectClass} font-mono`}
+                                className={`${selectClass}`}
                                 value={filterTicker}
                                 onChange={e => setFilterTicker(e.target.value)}
                             >
@@ -398,7 +393,7 @@ export const ImportAcbTxModal: React.FC<ImportAcbTxModalProps> = ({
                                 Year
                             </label>
                             <select
-                                className={`${selectClass} font-mono`}
+                                className={`${selectClass}`}
                                 value={filterYear}
                                 onChange={e => setFilterYear(e.target.value)}
                             >
@@ -506,11 +501,11 @@ export const ImportAcbTxModal: React.FC<ImportAcbTxModalProps> = ({
                                                     aria-label={`Select ${ticker} ${mappedType} on ${date}`}
                                                 />
                                             </td>
-                                            <td className="py-3 px-3 font-mono text-xs text-slate-200 whitespace-nowrap">
+                                            <td className="py-3 px-3 text-xs text-slate-200 whitespace-nowrap">
                                                 {date}
                                             </td>
                                             <td className="py-3 px-3 whitespace-nowrap">
-                                                <span className="font-mono font-bold text-white">
+                                                <span className="font-bold text-white">
                                                     {ticker}
                                                 </span>
                                                 {isUsd && (
@@ -527,7 +522,7 @@ export const ImportAcbTxModal: React.FC<ImportAcbTxModalProps> = ({
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="py-3 px-3 font-mono text-xs text-slate-300">
+                                            <td className="py-3 px-3 text-xs text-slate-300">
                                                 {(mappedType === 'Buy' || mappedType === 'Sell') && (
                                                     <span>
                                                         {tx.shares ?? 0} shs @ $

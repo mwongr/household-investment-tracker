@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, HandCoins, RefreshCw, Wallet } from 'lucide-react';
+import { AlertCircle, RefreshCw, Wallet } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useChartTheme } from '../hooks/useChartTheme';
 import { useDividendMetadata } from '../hooks/useDividendMetadata';
@@ -82,18 +82,13 @@ const Dividends = () => {
     return (
         <div className="space-y-6">
             <header className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-slate-900 border border-blue-500/40 text-blue-400">
-                        <HandCoins size={22} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl font-bold text-white tracking-tight">
-                            Dividends
-                        </h1>
-                        <p className="text-xs text-slate-400">
-                            Historical dividend income &amp; forward 12-month projections (CAD)
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl font-bold text-white tracking-tight">
+                        Dividends
+                    </h1>
+                    <p className="text-xs text-slate-400">
+                        Historical dividend income &amp; forward 12-month projections (CAD)
+                    </p>
                 </div>
 
                 {hasHoldings && (

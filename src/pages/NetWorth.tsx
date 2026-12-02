@@ -2,20 +2,11 @@ import React, { useState, useRef } from 'react';
 import { useData } from '../context/DataContext';
 import { useTheme } from '../context/ThemeContext';
 import {
-    TrendingUp,
-    Wallet,
-    Landmark,
-    Activity,
-    PiggyBank,
-    CreditCard,
     Plus,
     Trash2,
-    Home,
-    Receipt,
     Pencil,
     Check,
     X,
-    Coins,
     FileText,
     Download,
 } from 'lucide-react';
@@ -203,7 +194,7 @@ const NetWorth = () => {
         const canvas = await html2canvas(contentRef.current, {
             scale: 2,
             useCORS: true,
-            backgroundColor: theme === 'dark' ? '#090e1a' : '#FAF7F0',
+            backgroundColor: theme === 'dark' ? '#090e1a' : '#f7f9fd',
         });
 
         const imgData = canvas.toDataURL('image/png');
@@ -280,20 +271,15 @@ const NetWorth = () => {
     return (
         <div className="networth-page">
             {/* Page Header */}
-            <div className="flex flex-col gap-5 pb-5 border-b border-slate-700/80">
+            <div className="flex flex-col gap-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                        <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                            <TrendingUp size={24} />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                                Net Worth Dashboard
-                            </h1>
-                            <p className="text-sm text-slate-300 mt-0.5">
-                                Track household assets, bank cash, liabilities &amp; monthly living expenses
-                            </p>
-                        </div>
+                    <div>
+                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                            Net Worth Dashboard
+                        </h1>
+                        <p className="text-sm text-slate-300 mt-0.5">
+                            Track household assets, bank cash, liabilities &amp; monthly living expenses
+                        </p>
                     </div>
 
                     <div className="flex flex-wrap gap-2.5">
@@ -347,75 +333,50 @@ const NetWorth = () => {
                 {/* Summary KPI Grid */}
                 <div className="networth-summary-grid">
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-2">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Total Net Worth
-                            </span>
-                            <div className="p-2 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400">
-                                <Activity size={18} />
-                            </div>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Total Net Worth
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-bold tabular-nums text-white">
                             {formatter.format(netWorth)}
                         </span>
                     </div>
 
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-2">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Gross Assets
-                            </span>
-                            <div className="p-2 bg-green-500/15 border border-green-500/30 rounded-xl text-green-400">
-                                <Wallet size={18} />
-                            </div>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-green-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Gross Assets
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-bold tabular-nums text-green-400">
                             {formatter.format(grossAssets)}
                         </span>
                     </div>
 
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-2">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Cash in Hand
-                            </span>
-                            <div className="p-2 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400">
-                                <Coins size={18} />
-                            </div>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Cash in Hand
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-bold tabular-nums text-white">
                             {formatter.format(totalCashInHand)}
                         </span>
-                        <div className="text-xs text-slate-300 font-mono flex flex-wrap justify-between gap-2 border-t border-slate-700/70 pt-2">
+                        <div className="text-xs text-slate-300 flex flex-wrap justify-between gap-2 border-t border-slate-700/70 pt-2">
                             <span>Inv: {formatter.format(investmentCash)}</span>
                             <span>Bank: {formatter.format(bankCash)}</span>
                         </div>
                     </div>
 
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-2">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Total Liabilities
-                            </span>
-                            <div className="p-2 bg-red-500/15 border border-red-500/30 rounded-xl text-red-400">
-                                <Landmark size={18} />
-                            </div>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-red-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Total Liabilities
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-bold tabular-nums text-red-400">
                             {formatter.format(totalLiabilities)}
                         </span>
                     </div>
 
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-2">
-                        <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Mo. Expenses
-                            </span>
-                            <div className="p-2 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400">
-                                <Receipt size={18} />
-                            </div>
-                        </div>
-                        <span className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-blue-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Mo. Expenses
+                        </span>
+                        <span className="text-2xl sm:text-3xl font-bold tabular-nums text-blue-400">
                             {formatter.format(totalExpenses)}
                         </span>
                     </div>
@@ -460,7 +421,7 @@ const NetWorth = () => {
                                 <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                                     Est. 4% Safe Withdrawal / mo
                                 </p>
-                                <p className="text-xl font-bold font-mono tabular-nums text-blue-400">
+                                <p className="text-xl font-bold tabular-nums text-blue-400">
                                     {formatter.format(estimatedMonthlyIncome)}
                                 </p>
                             </div>
@@ -469,7 +430,7 @@ const NetWorth = () => {
                                     Passive Net Cashflow
                                 </p>
                                 <p
-                                    className={`text-2xl font-bold font-mono tabular-nums ${
+                                    className={`text-2xl font-bold tabular-nums ${
                                         netCashFlow >= 0 ? 'text-green-400' : 'text-red-400'
                                     }`}
                                 >
@@ -482,14 +443,9 @@ const NetWorth = () => {
 
                     {/* Debt-to-Asset Ratio */}
                     <div className="lg:col-span-3 bg-slate-800/95 border border-slate-700/90 shadow-xl rounded-2xl p-6 flex flex-col justify-between gap-3">
-                        <div className="flex items-start justify-between gap-2">
-                            <h3 className="text-base font-bold text-white tracking-tight">Debt-to-Asset Ratio</h3>
-                            <div className="p-2 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400">
-                                <Activity size={18} />
-                            </div>
-                        </div>
+                        <h3 className="text-base font-bold text-white tracking-tight">Debt-to-Asset Ratio</h3>
                         <div>
-                            <p className="text-3xl font-bold font-mono tabular-nums text-white">
+                            <p className="text-3xl font-bold tabular-nums text-white">
                                 {debtToAssetRatio.toFixed(1)}%
                             </p>
                             <p className="text-xs text-slate-300 mt-1">
@@ -505,13 +461,10 @@ const NetWorth = () => {
                         {/* Bank Accounts */}
                         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
                             <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex justify-between items-center gap-4">
-                                <h2 className="text-lg font-bold text-white flex items-center gap-2.5">
-                                    <span className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                                        <PiggyBank size={18} />
-                                    </span>
-                                    <span>Bank Accounts</span>
+                                <h2 className="text-lg font-bold text-white">
+                                    Bank Accounts
                                 </h2>
-                                <span className="font-mono tabular-nums font-bold text-lg text-white">
+                                <span className="tabular-nums font-bold text-lg text-white">
                                     {formatter.format(totalCash)}
                                 </span>
                             </div>
@@ -532,7 +485,7 @@ const NetWorth = () => {
                                     <input
                                         type="number"
                                         step="0.01"
-                                        className={`${inputClass} input-no-spinner w-full sm:w-32 font-mono`}
+                                        className={`${inputClass} input-no-spinner w-full sm:w-32`}
                                         placeholder="Balance"
                                         value={newBankBalance}
                                         onChange={e => setNewBankBalance(e.target.value)}
@@ -582,7 +535,7 @@ const NetWorth = () => {
                                                                 <input
                                                                     type="number"
                                                                     step="0.01"
-                                                                    className={`${inputClass} input-no-spinner w-28 py-1.5 px-2.5 text-right font-mono inline-block`}
+                                                                    className={`${inputClass} input-no-spinner w-28 py-1.5 px-2.5 text-right inline-block`}
                                                                     value={editBankBalance}
                                                                     onChange={e => setEditBankBalance(e.target.value)}
                                                                 />
@@ -623,7 +576,7 @@ const NetWorth = () => {
                                                                     </span>
                                                                 )}
                                                             </td>
-                                                            <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-white">
+                                                            <td className="px-4 py-3 text-right tabular-nums font-bold text-white">
                                                                 {formatter.format(bank.balance)}
                                                             </td>
                                                             <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -662,17 +615,14 @@ const NetWorth = () => {
                         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
                             <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex justify-between items-center gap-4">
                                 <div>
-                                    <h2 className="text-lg font-bold text-white flex items-center gap-2.5">
-                                        <span className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                                            <Activity size={18} />
-                                        </span>
-                                        <span>Investment Assets</span>
+                                    <h2 className="text-lg font-bold text-white">
+                                        Investment Assets
                                     </h2>
                                     <p className="text-xs text-slate-300 mt-1">
                                         Read-only view derived from your configured accounts and assets
                                     </p>
                                 </div>
-                                <span className="font-mono tabular-nums font-bold text-lg text-blue-400">
+                                <span className="tabular-nums font-bold text-lg text-blue-400">
                                     {formatter.format(totalInvestments)}
                                 </span>
                             </div>
@@ -714,13 +664,13 @@ const NetWorth = () => {
                                                                 {acc.type}
                                                             </span>
                                                         </td>
-                                                        <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-200">
+                                                        <td className="px-4 py-3 text-right tabular-nums text-slate-200">
                                                             {formatter.format(accAssetsTotal)}
                                                         </td>
-                                                        <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-300">
+                                                        <td className="px-4 py-3 text-right tabular-nums text-slate-300">
                                                             {formatter.format(acc.cashBalance)}
                                                         </td>
-                                                        <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-blue-400">
+                                                        <td className="px-4 py-3 text-right tabular-nums font-bold text-blue-400">
                                                             {formatter.format(total)}
                                                         </td>
                                                     </tr>
@@ -735,13 +685,13 @@ const NetWorth = () => {
                                                 >
                                                     Total
                                                 </td>
-                                                <td className="px-4 py-3 text-right font-mono tabular-nums text-blue-400">
+                                                <td className="px-4 py-3 text-right tabular-nums text-blue-400">
                                                     {formatter.format(investmentMarketValue)}
                                                 </td>
-                                                <td className="px-4 py-3 text-right font-mono tabular-nums text-green-400">
+                                                <td className="px-4 py-3 text-right tabular-nums text-green-400">
                                                     {formatter.format(investmentCash)}
                                                 </td>
-                                                <td className="px-4 py-3 text-right font-mono tabular-nums text-blue-400">
+                                                <td className="px-4 py-3 text-right tabular-nums text-blue-400">
                                                     {formatter.format(totalInvestments)}
                                                 </td>
                                             </tr>
@@ -757,13 +707,10 @@ const NetWorth = () => {
                         {/* Liabilities */}
                         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
                             <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex justify-between items-center gap-4">
-                                <h2 className="text-lg font-bold text-white flex items-center gap-2.5">
-                                    <span className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                                        <CreditCard size={18} />
-                                    </span>
-                                    <span>Liabilities</span>
+                                <h2 className="text-lg font-bold text-white">
+                                    Liabilities
                                 </h2>
-                                <span className="font-mono tabular-nums font-bold text-lg text-white">
+                                <span className="tabular-nums font-bold text-lg text-white">
                                     {formatter.format(totalLiabilities)}
                                 </span>
                             </div>
@@ -784,7 +731,7 @@ const NetWorth = () => {
                                     <input
                                         type="number"
                                         step="0.01"
-                                        className={`${inputClass} input-no-spinner w-full sm:w-28 font-mono`}
+                                        className={`${inputClass} input-no-spinner w-full sm:w-28`}
                                         placeholder="Balance"
                                         value={newLibBalance}
                                         onChange={e => setNewLibBalance(e.target.value)}
@@ -834,7 +781,7 @@ const NetWorth = () => {
                                                                 <input
                                                                     type="number"
                                                                     step="0.01"
-                                                                    className={`${inputClass} input-no-spinner w-24 py-1.5 px-2.5 text-right font-mono inline-block`}
+                                                                    className={`${inputClass} input-no-spinner w-24 py-1.5 px-2.5 text-right inline-block`}
                                                                     value={editLibBalance}
                                                                     onChange={e => setEditLibBalance(e.target.value)}
                                                                 />
@@ -863,7 +810,7 @@ const NetWorth = () => {
                                                             <td className="px-4 py-3 font-semibold text-white">
                                                                 {liab.name}
                                                             </td>
-                                                            <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-white">
+                                                            <td className="px-4 py-3 text-right tabular-nums font-bold text-white">
                                                                 {formatter.format(liab.balance)}
                                                             </td>
                                                             <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -901,13 +848,10 @@ const NetWorth = () => {
                         {/* Monthly Living Expenses */}
                         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
                             <div className="px-5 py-4 bg-slate-900/80 border-b border-slate-700/80 flex justify-between items-center gap-4">
-                                <h2 className="text-lg font-bold text-white flex items-center gap-2.5">
-                                    <span className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                                        <Home size={18} />
-                                    </span>
-                                    <span>Mo. Expenses</span>
+                                <h2 className="text-lg font-bold text-white">
+                                    Mo. Expenses
                                 </h2>
-                                <span className="font-mono tabular-nums font-bold text-lg text-blue-400">
+                                <span className="tabular-nums font-bold text-lg text-blue-400">
                                     {formatter.format(totalExpenses)}
                                 </span>
                             </div>
@@ -940,7 +884,7 @@ const NetWorth = () => {
                                     <input
                                         type="number"
                                         step="0.01"
-                                        className={`${inputClass} input-no-spinner w-24 font-mono`}
+                                        className={`${inputClass} input-no-spinner w-24`}
                                         placeholder="Amount"
                                         value={newExpAmount}
                                         onChange={e => setNewExpAmount(e.target.value)}
@@ -1005,7 +949,7 @@ const NetWorth = () => {
                                                                 <input
                                                                     type="number"
                                                                     step="0.01"
-                                                                    className={`${inputClass} input-no-spinner w-24 py-1.5 px-2.5 text-right font-mono inline-block`}
+                                                                    className={`${inputClass} input-no-spinner w-24 py-1.5 px-2.5 text-right inline-block`}
                                                                     value={editExpAmount}
                                                                     onChange={e => setEditExpAmount(e.target.value)}
                                                                 />
@@ -1039,7 +983,7 @@ const NetWorth = () => {
                                                                     {exp.category}
                                                                 </span>
                                                             </td>
-                                                            <td className="px-4 py-3 text-right font-mono tabular-nums font-bold text-blue-400">
+                                                            <td className="px-4 py-3 text-right tabular-nums font-bold text-blue-400">
                                                                 {formatter.format(exp.amount)}
                                                             </td>
                                                             <td className="px-4 py-3 text-right whitespace-nowrap">

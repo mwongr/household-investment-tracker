@@ -12,23 +12,16 @@ import { AllocationDonut } from '../components/charts/AllocationDonut';
 import { TopMoversBar } from '../components/charts/TopMoversBar';
 import { PortfolioHistoryChart } from '../components/charts/PortfolioHistoryChart';
 import {
-    DollarSign,
     TrendingUp,
     TrendingDown,
     Users,
-    Wallet,
-    Award,
-    AlertTriangle,
     ArrowUpDown,
     Eye,
     Pencil,
     Check,
     X,
     RefreshCw,
-    Layers,
     ArrowRightLeft,
-    LayoutDashboard,
-    Building2,
     Sparkles,
     Plus,
     Upload,
@@ -86,17 +79,10 @@ const PerformerCard: React.FC<PerformerCardProps> = ({
     return (
         <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl flex flex-col justify-between gap-4">
             <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
-                    <div className="flex items-center gap-2">
-                        {isPosMode ? (
-                            <Award size={18} className="text-green-400 shrink-0" />
-                        ) : (
-                            <AlertTriangle size={18} className="text-red-400 shrink-0" />
-                        )}
-                        <h3 className={`text-sm font-bold uppercase tracking-wider ${isPosMode ? 'text-green-400' : 'text-red-400'}`}>
-                            {title}
-                        </h3>
-                    </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 className={`text-sm font-bold uppercase tracking-wider ${isPosMode ? 'text-green-400' : 'text-red-400'}`}>
+                        {title}
+                    </h3>
 
                     {negativeAsset && (
                         <div className="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-700/70">
@@ -132,12 +118,12 @@ const PerformerCard: React.FC<PerformerCardProps> = ({
                             {asset.name || asset.ticker}
                         </h4>
                         <p className="text-slate-300 text-xs sm:text-sm mt-0.5 truncate">
-                            <span className="font-mono font-bold text-white">{asset.ticker}</span> • {asset.accountName} ({asset.memberName})
+                            <span className="font-bold text-white">{asset.ticker}</span> • {asset.accountName} ({asset.memberName})
                         </p>
                     </div>
 
                     <div
-                        className={`px-3 py-1.5 rounded-xl border bg-slate-900/80 border-slate-700 font-mono tabular-nums font-bold text-base shrink-0 ${
+                        className={`px-3 py-1.5 rounded-xl border bg-slate-900/80 border-slate-700 tabular-nums font-bold text-base shrink-0 ${
                             isBadgePos ? 'text-green-400' : 'text-red-400'
                         }`}
                     >
@@ -150,50 +136,50 @@ const PerformerCard: React.FC<PerformerCardProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/65 border border-slate-700/70 rounded-xl p-3.5">
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">Current Price</p>
-                        <p className="text-sm sm:text-base font-mono tabular-nums font-bold text-white">
+                        <p className="text-sm sm:text-base tabular-nums font-bold text-white">
                             ${fmt2(asset.currentPrice)}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">Shares</p>
-                        <p className="text-sm sm:text-base font-mono tabular-nums font-bold text-white">
+                        <p className="text-sm sm:text-base tabular-nums font-bold text-white">
                             {asset.quantity.toLocaleString()}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">Cost / Share</p>
-                        <p className="text-sm sm:text-base font-mono tabular-nums font-bold text-white">
+                        <p className="text-sm sm:text-base tabular-nums font-bold text-white">
                             ${fmt2(asset.averageCost)}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">Market Value</p>
-                        <p className="text-sm sm:text-base font-mono tabular-nums font-bold text-white">
+                        <p className="text-sm sm:text-base tabular-nums font-bold text-white">
                             ${fmt2(asset.marketValue)}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">Book Cost</p>
-                        <p className="text-sm sm:text-base font-mono tabular-nums font-bold text-white">
+                        <p className="text-sm sm:text-base tabular-nums font-bold text-white">
                             ${fmt2(asset.customBookCost || asset.totalCost)}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">52W Low</p>
-                        <p className="text-sm font-mono tabular-nums font-semibold text-slate-300">
+                        <p className="text-sm tabular-nums font-semibold text-slate-300">
                             {asset.low52Week ? `$${fmt2(asset.low52Week)}` : '—'}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">52W High</p>
-                        <p className="text-sm font-mono tabular-nums font-semibold text-slate-300">
+                        <p className="text-sm tabular-nums font-semibold text-slate-300">
                             {asset.high52Week ? `$${fmt2(asset.high52Week)}` : '—'}
                         </p>
                     </div>
                     <div>
                         <p className="text-slate-400 text-xs font-semibold uppercase mb-0.5">% to 52W High</p>
                         <p
-                            className={`text-sm font-mono tabular-nums font-bold ${
+                            className={`text-sm tabular-nums font-bold ${
                                 asset.percentTo52WeekHigh >= 0 ? 'text-green-400' : 'text-red-400'
                             }`}
                         >
@@ -205,10 +191,10 @@ const PerformerCard: React.FC<PerformerCardProps> = ({
             </div>
 
             <div className="space-y-3">
-                <div className="pt-3 border-t border-slate-700/70 flex justify-between items-center">
+                <div className="flex justify-between items-center">
                     <span className="text-slate-300 text-xs font-bold uppercase tracking-wider">{footerLabel}</span>
                     <span
-                        className={`text-lg font-mono tabular-nums font-bold ${
+                        className={`text-lg tabular-nums font-bold ${
                             isFooterPos ? 'text-green-400' : 'text-red-400'
                         }`}
                     >
@@ -774,16 +760,11 @@ const Dashboard = () => {
         <div className="space-y-8">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                        <LayoutDashboard size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Dashboard</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Household portfolio summary, account rankings &amp; asset performance
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Dashboard</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Household portfolio summary, account rankings &amp; asset performance
+                    </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -886,12 +867,9 @@ const Dashboard = () => {
                     <div className="flex justify-between items-start gap-2">
                         <div>
                             <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">Net Worth</p>
-                            <h2 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white mt-2">
+                            <h2 className="text-2xl sm:text-3xl font-bold tabular-nums text-white mt-2">
                                 ${fmt2(totalValue)}
                             </h2>
-                        </div>
-                        <div className="p-2.5 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400 shrink-0">
-                            <DollarSign size={20} />
                         </div>
                     </div>
                 </div>
@@ -900,12 +878,9 @@ const Dashboard = () => {
                     <div className="flex justify-between items-start gap-2">
                         <div>
                             <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">Total Invested</p>
-                            <h2 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white mt-2">
+                            <h2 className="text-2xl sm:text-3xl font-bold tabular-nums text-white mt-2">
                                 ${fmt2(totalInvested)}
                             </h2>
-                        </div>
-                        <div className="p-2.5 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400 shrink-0">
-                            <Wallet size={20} />
                         </div>
                     </div>
                 </div>
@@ -915,21 +890,12 @@ const Dashboard = () => {
                         <div>
                             <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">Total Profit ($)</p>
                             <h2
-                                className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums mt-2 ${
+                                className={`text-2xl sm:text-3xl font-bold tabular-nums mt-2 ${
                                     totalProfit >= 0 ? 'text-green-400' : 'text-red-400'
                                 }`}
                             >
                                 {totalProfit >= 0 ? '+' : '-'}${fmt2(Math.abs(totalProfit))}
                             </h2>
-                        </div>
-                        <div
-                            className={`p-2.5 rounded-xl border shrink-0 ${
-                                totalProfit >= 0
-                                    ? 'bg-green-500/15 border-green-500/30 text-green-400'
-                                    : 'bg-red-500/15 border-red-500/30 text-red-400'
-                            }`}
-                        >
-                            <DollarSign size={20} />
                         </div>
                     </div>
                 </div>
@@ -939,22 +905,13 @@ const Dashboard = () => {
                         <div>
                             <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">Total Profit (%)</p>
                             <h2
-                                className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums mt-2 ${
+                                className={`text-2xl sm:text-3xl font-bold tabular-nums mt-2 ${
                                     totalProfitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                 }`}
                             >
                                 {totalProfitPercent >= 0 ? '+' : ''}
                                 {totalProfitPercent.toFixed(2)}%
                             </h2>
-                        </div>
-                        <div
-                            className={`p-2.5 rounded-xl border shrink-0 ${
-                                totalProfitPercent >= 0
-                                    ? 'bg-green-500/15 border-green-500/30 text-green-400'
-                                    : 'bg-red-500/15 border-red-500/30 text-red-400'
-                            }`}
-                        >
-                            {totalProfitPercent >= 0 ? <TrendingUp size={20} /> : <TrendingDown size={20} />}
                         </div>
                     </div>
                 </div>
@@ -963,12 +920,9 @@ const Dashboard = () => {
                     <div className="flex justify-between items-start gap-2">
                         <div>
                             <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">Cash Available</p>
-                            <h2 className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-white mt-2">
+                            <h2 className="text-2xl sm:text-3xl font-bold tabular-nums text-white mt-2">
                                 ${fmt2(totalCash)}
                             </h2>
-                        </div>
-                        <div className="p-2.5 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400 shrink-0">
-                            <Wallet size={20} />
                         </div>
                     </div>
                 </div>
@@ -976,9 +930,8 @@ const Dashboard = () => {
 
             {/* Member Overview Section */}
             <section className="space-y-4">
-                <h2 className="text-xl font-bold text-white flex items-center gap-2.5 tracking-tight">
-                    <Users size={22} className="text-blue-400" />
-                    <span>Member Overview</span>
+                <h2 className="text-xl font-bold text-white tracking-tight">
+                    Member Overview
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {memberDetails.map(member => (
@@ -993,7 +946,7 @@ const Dashboard = () => {
                                     <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                         Total Worth
                                     </p>
-                                    <p className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-white">
+                                    <p className="text-xl sm:text-2xl font-bold tabular-nums text-white">
                                         ${fmt2(member.totalWorth)}
                                     </p>
                                 </div>
@@ -1002,7 +955,7 @@ const Dashboard = () => {
                                     <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                         Invested
                                     </p>
-                                    <p className="text-lg sm:text-xl font-semibold font-mono tabular-nums text-slate-200">
+                                    <p className="text-lg sm:text-xl font-semibold tabular-nums text-slate-200">
                                         ${fmt2(member.invested)}
                                     </p>
                                 </div>
@@ -1013,7 +966,7 @@ const Dashboard = () => {
                                     </p>
                                     <div className="flex items-center gap-1.5">
                                         <p
-                                            className={`text-base sm:text-lg font-bold font-mono tabular-nums ${
+                                            className={`text-base sm:text-lg font-bold tabular-nums ${
                                                 member.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                             }`}
                                         >
@@ -1026,7 +979,7 @@ const Dashboard = () => {
                                         )}
                                     </div>
                                     <p
-                                        className={`text-xs font-mono tabular-nums font-bold ${
+                                        className={`text-xs tabular-nums font-bold ${
                                             member.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
@@ -1039,23 +992,23 @@ const Dashboard = () => {
                                     <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                         Cash Available
                                     </p>
-                                    <p className="text-base sm:text-lg font-semibold font-mono tabular-nums text-slate-200">
+                                    <p className="text-base sm:text-lg font-semibold tabular-nums text-slate-200">
                                         ${fmt2(member.cash)}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="pt-3 border-t border-slate-700/70 grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                         Deposited This Year
                                     </p>
                                     <div className="flex flex-wrap items-baseline gap-2">
-                                        <p className="text-lg font-bold font-mono tabular-nums text-blue-400">
+                                        <p className="text-lg font-bold tabular-nums text-blue-400">
                                             ${fmt2(member.depositedThisYear)}
                                         </p>
                                         <span
-                                            className="text-xs text-slate-300 font-medium font-mono"
+                                            className="text-xs text-slate-300 font-medium"
                                             title="To TFSA accounts"
                                         >
                                             (TFSA: $
@@ -1071,7 +1024,7 @@ const Dashboard = () => {
                                     <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                         Withdrawn This Year
                                     </p>
-                                    <p className="text-lg font-bold font-mono tabular-nums text-amber-400">
+                                    <p className="text-lg font-bold tabular-nums text-amber-400">
                                         ${fmt2(member.withdrawnThisYear)}
                                     </p>
                                 </div>
@@ -1135,19 +1088,16 @@ const Dashboard = () => {
                         {
                             id: 'person',
                             label: 'Person',
-                            icon: <Users size={19} className="text-blue-400" />,
                             data: allocationByPerson,
                         },
                         {
                             id: 'accountType',
                             label: 'Account Type',
-                            icon: <Wallet size={19} className="text-blue-400" />,
                             data: allocationByAccountType,
                         },
                         {
                             id: 'institution',
                             label: 'Institution',
-                            icon: <Building2 size={19} className="text-blue-400" />,
                             data: allocationByInstitution,
                         },
                     ]}
@@ -1166,7 +1116,7 @@ const Dashboard = () => {
                                     type="number"
                                     value={tempGoal}
                                     onChange={e => setTempGoal(e.target.value)}
-                                    className="bg-slate-900 border border-slate-600 rounded-xl px-3 py-1.5 text-white font-mono text-sm w-36 focus:outline-none focus:border-blue-500"
+                                    className="bg-slate-900 border border-slate-600 rounded-xl px-3 py-1.5 text-white text-sm w-36 focus:outline-none focus:border-blue-500"
                                     autoFocus
                                 />
                                 <button
@@ -1190,7 +1140,7 @@ const Dashboard = () => {
                                 className="flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/70 border border-slate-700/80 hover:border-blue-500/60 transition-colors cursor-pointer"
                                 onClick={() => setIsEditingGoal(true)}
                             >
-                                <span className="text-slate-200 text-sm font-mono font-semibold">
+                                <span className="text-slate-200 text-sm font-semibold">
                                     Target: ${financialGoal.toLocaleString()}
                                 </span>
                                 <Pencil size={13} className="text-slate-300" />
@@ -1210,17 +1160,17 @@ const Dashboard = () => {
                         />
                         {/* Inner Cover */}
                         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-48 h-48 bg-slate-800 rounded-full flex items-start justify-center pt-5">
-                            <span className="text-xs font-mono font-bold text-blue-400 bg-blue-500/15 border border-blue-500/35 px-2.5 py-0.5 rounded-full">
+                            <span className="text-xs font-bold text-blue-400 bg-blue-500/15 border border-blue-500/35 px-2.5 py-0.5 rounded-full">
                                 {goalProgressPct.toFixed(1)}%
                             </span>
                         </div>
                     </div>
 
-                    <h2 className="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-white mb-1.5">
+                    <h2 className="text-3xl sm:text-4xl font-bold tabular-nums text-white mb-1.5">
                         ${totalValue.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                     </h2>
                     <p
-                        className={`text-sm font-mono tabular-nums font-bold ${
+                        className={`text-sm tabular-nums font-bold ${
                             isPositivePerformance ? 'text-green-400' : 'text-red-400'
                         }`}
                     >
@@ -1235,7 +1185,6 @@ const Dashboard = () => {
 
                 <TopMoversBar
                     title="Top 5 Assets (% Profit)"
-                    icon={<TrendingUp size={19} className="text-green-400" />}
                     data={top5AssetsPercent}
                     variant="positive"
                     chartTheme={chartTheme}
@@ -1243,7 +1192,6 @@ const Dashboard = () => {
 
                 <TopMoversBar
                     title="Bottom 5 Assets (% Profit)"
-                    icon={<TrendingDown size={19} className="text-red-400" />}
                     data={bottom5AssetsPercent}
                     variant="negative"
                     chartTheme={chartTheme}
@@ -1262,7 +1210,7 @@ const Dashboard = () => {
                 >
                     <h3 className="text-lg font-bold text-white tracking-tight">Accounts Ranked by Performance</h3>
                     <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
                             {sortedAccountPerformance.length}
                         </span>
                         <ChevronDown
@@ -1308,25 +1256,25 @@ const Dashboard = () => {
                         <tbody className="divide-y divide-slate-700/60 text-sm">
                             {sortedAccountPerformance.map(account => (
                                 <tr key={account.accountId} className="hover:bg-slate-750/60 transition-colors">
-                                    <td className="px-4 py-3.5 text-slate-300 font-mono font-bold">#{account.rank}</td>
+                                    <td className="px-4 py-3.5 text-slate-300 font-bold">#{account.rank}</td>
                                     <td className="px-4 py-3.5 text-white font-bold">{account.accountName}</td>
                                     <td className="px-4 py-3.5 text-slate-300">{account.memberName}</td>
                                     <td className="px-4 py-3.5 text-slate-300">{account.institutionName}</td>
-                                    <td className="px-4 py-3.5 text-right text-slate-300 font-mono tabular-nums font-medium">
+                                    <td className="px-4 py-3.5 text-right text-slate-300 tabular-nums font-medium">
                                         ${fmt2(account.bookCost)}
                                     </td>
-                                    <td className="px-4 py-3.5 text-right text-white font-mono tabular-nums font-bold">
+                                    <td className="px-4 py-3.5 text-right text-white tabular-nums font-bold">
                                         ${fmt2(account.marketValue)}
                                     </td>
                                     <td
-                                        className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                        className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                             account.profitDollar >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
                                         {account.profitDollar >= 0 ? '+' : '-'}${fmt2(Math.abs(account.profitDollar))}
                                     </td>
                                     <td
-                                        className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                        className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                             account.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
@@ -1362,7 +1310,7 @@ const Dashboard = () => {
                 >
                     <h3 className="text-lg font-bold text-white tracking-tight">All Assets Ranked by Performance</h3>
                     <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
                             {sortedAssetPerformance.length}
                         </span>
                         <ChevronDown
@@ -1426,8 +1374,8 @@ const Dashboard = () => {
                         <tbody className="divide-y divide-slate-700/60 text-sm">
                             {sortedAssetPerformance.map(asset => (
                                 <tr key={asset.id} className="hover:bg-slate-750/60 transition-colors">
-                                    <td className="px-3 py-3 text-slate-300 font-mono font-bold">#{asset.rank}</td>
-                                    <td className="px-3 py-3 text-white font-mono font-bold">
+                                    <td className="px-3 py-3 text-slate-300 font-bold">#{asset.rank}</td>
+                                    <td className="px-3 py-3 text-white font-bold">
                                         <span className="inline-flex items-center gap-1.5">
                                             {asset.ticker}
                                             {asset.currency === 'USD' && (
@@ -1437,11 +1385,11 @@ const Dashboard = () => {
                                             )}
                                         </span>
                                     </td>
-                                    <td className="px-3 py-3 text-right text-slate-200 font-mono tabular-nums font-medium">
+                                    <td className="px-3 py-3 text-right text-slate-200 tabular-nums font-medium">
                                         ${fmt2(asset.currentPrice)}
                                     </td>
                                     <td
-                                        className={`px-3 py-3 text-right font-mono tabular-nums font-semibold ${
+                                        className={`px-3 py-3 text-right tabular-nums font-semibold ${
                                             asset.todayChangePercent >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
@@ -1449,45 +1397,45 @@ const Dashboard = () => {
                                         {asset.todayChangePercent.toFixed(2)}%
                                     </td>
                                     <td
-                                        className={`px-3 py-3 text-right font-mono tabular-nums font-semibold ${
+                                        className={`px-3 py-3 text-right tabular-nums font-semibold ${
                                             (asset.todayChangeDollar || 0) >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
                                         {(asset.todayChangeDollar || 0) >= 0 ? '+' : '-'}$
                                         {fmt2(Math.abs(asset.todayChangeDollar || 0))}
                                     </td>
-                                    <td className="px-3 py-3 text-right text-slate-300 font-mono tabular-nums">
+                                    <td className="px-3 py-3 text-right text-slate-300 tabular-nums">
                                         ${fmt2(asset.averageCost)}
                                     </td>
-                                    <td className="px-3 py-3 text-right text-slate-300 font-mono tabular-nums">
+                                    <td className="px-3 py-3 text-right text-slate-300 tabular-nums">
                                         ${fmt2(asset.customBookCost || asset.totalCost)}
                                     </td>
-                                    <td className="px-3 py-3 text-right text-white font-mono tabular-nums font-bold">
+                                    <td className="px-3 py-3 text-right text-white tabular-nums font-bold">
                                         ${fmt2(asset.marketValue)}
                                     </td>
                                     <td
-                                        className={`px-3 py-3 text-right font-mono tabular-nums font-bold ${
+                                        className={`px-3 py-3 text-right tabular-nums font-bold ${
                                             asset.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
                                         {asset.profit >= 0 ? '+' : '-'}${fmt2(Math.abs(asset.profit))}
                                     </td>
                                     <td
-                                        className={`px-3 py-3 text-right font-mono tabular-nums font-bold ${
+                                        className={`px-3 py-3 text-right tabular-nums font-bold ${
                                             asset.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                         }`}
                                     >
                                         {asset.profitPercent >= 0 ? '+' : ''}
                                         {asset.profitPercent.toFixed(2)}%
                                     </td>
-                                    <td className="px-3 py-3 text-right text-slate-300 font-mono tabular-nums">
+                                    <td className="px-3 py-3 text-right text-slate-300 tabular-nums">
                                         {asset.low52Week ? `$${fmt2(asset.low52Week)}` : '—'}
                                     </td>
-                                    <td className="px-3 py-3 text-right text-slate-300 font-mono tabular-nums">
+                                    <td className="px-3 py-3 text-right text-slate-300 tabular-nums">
                                         {asset.high52Week ? `$${fmt2(asset.high52Week)}` : '—'}
                                     </td>
                                     <td
-                                        className={`px-3 py-3 text-right font-mono tabular-nums font-semibold ${
+                                        className={`px-3 py-3 text-right tabular-nums font-semibold ${
                                             asset.percentTo52WeekHigh >= -5 ? 'text-green-400' : 'text-slate-300'
                                         }`}
                                     >
@@ -1513,9 +1461,8 @@ const Dashboard = () => {
 
             {/* Breakdown by Member, Institution & Account */}
             <section className="space-y-6">
-                <h3 className="text-xl font-bold text-white flex items-center gap-2.5 tracking-tight">
-                    <Users size={22} className="text-blue-400" />
-                    <span>Breakdown by Member, Institution &amp; Account</span>
+                <h3 className="text-xl font-bold text-white tracking-tight">
+                    Breakdown by Member, Institution &amp; Account
                 </h3>
 
                 <div className="space-y-6">
@@ -1544,7 +1491,7 @@ const Dashboard = () => {
                                         <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                             Total Cash
                                         </p>
-                                        <p className="text-lg font-bold text-white font-mono tabular-nums">
+                                        <p className="text-lg font-bold text-white tabular-nums">
                                             ${fmt2(mb.stats.totalCash)}
                                         </p>
                                     </div>
@@ -1552,7 +1499,7 @@ const Dashboard = () => {
                                         <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                             Total Book Cost
                                         </p>
-                                        <p className="text-lg font-bold text-white font-mono tabular-nums">
+                                        <p className="text-lg font-bold text-white tabular-nums">
                                             ${fmt2(mb.stats.totalBookCost)}
                                         </p>
                                     </div>
@@ -1560,7 +1507,7 @@ const Dashboard = () => {
                                         <p className="text-slate-300 text-xs font-bold uppercase tracking-wider mb-1">
                                             Total Market Value
                                         </p>
-                                        <p className="text-lg font-bold text-white font-mono tabular-nums">
+                                        <p className="text-lg font-bold text-white tabular-nums">
                                             ${fmt2(mb.stats.totalMarketValue)}
                                         </p>
                                     </div>
@@ -1570,7 +1517,7 @@ const Dashboard = () => {
                                         </p>
                                         <div className="flex items-center gap-2">
                                             <p
-                                                className={`text-lg font-bold font-mono tabular-nums ${
+                                                className={`text-lg font-bold tabular-nums ${
                                                     mb.stats.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'
                                                 }`}
                                             >
@@ -1578,7 +1525,7 @@ const Dashboard = () => {
                                                 {fmt2(Math.abs(mb.stats.totalProfit))}
                                             </p>
                                             <span
-                                                className={`text-sm font-mono font-bold ${
+                                                className={`text-sm font-bold ${
                                                     mb.stats.totalProfitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                                 }`}
                                             >
@@ -1617,40 +1564,35 @@ const Dashboard = () => {
                                                         !accountCollapsed ? 'border-b border-slate-700/80' : ''
                                                     }`}
                                                 >
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="p-2 bg-blue-500/15 border border-blue-500/30 rounded-xl text-blue-400">
-                                                            <Wallet size={18} />
-                                                        </div>
-                                                        <div>
-                                                            <h5 className="font-bold text-white">
-                                                                {group.institution.name}
-                                                            </h5>
-                                                            <p className="text-slate-300 text-sm">{accGroup.account.name}</p>
-                                                        </div>
+                                                    <div>
+                                                        <h5 className="font-bold text-white">
+                                                            {group.institution.name}
+                                                        </h5>
+                                                        <p className="text-slate-300 text-sm">{accGroup.account.name}</p>
                                                     </div>
                                                     <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                                                         <div>
                                                             <span className="text-slate-400 font-semibold mr-1.5">Cash:</span>
-                                                            <span className="text-white tabular-nums font-mono font-semibold">
+                                                            <span className="text-white tabular-nums font-semibold">
                                                                 ${fmt2(accGroup.account.cashBalance)}
                                                             </span>
                                                         </div>
                                                         <div>
                                                             <span className="text-slate-400 font-semibold mr-1.5">Book:</span>
-                                                            <span className="text-slate-200 tabular-nums font-mono font-semibold">
+                                                            <span className="text-slate-200 tabular-nums font-semibold">
                                                                 ${fmt2(accGroup.stats.bookCost)}
                                                             </span>
                                                         </div>
                                                         <div>
                                                             <span className="text-slate-400 font-semibold mr-1.5">Value:</span>
-                                                            <span className="text-white font-bold tabular-nums font-mono">
+                                                            <span className="text-white font-bold tabular-nums">
                                                                 ${fmt2(accGroup.stats.marketValue)}
                                                             </span>
                                                         </div>
                                                         <div>
                                                             <span className="text-slate-400 font-semibold mr-1.5">P/L:</span>
                                                             <span
-                                                                className={`font-bold tabular-nums font-mono ${
+                                                                className={`font-bold tabular-nums ${
                                                                     accGroup.stats.profit >= 0
                                                                         ? 'text-green-400'
                                                                         : 'text-red-400'
@@ -1663,7 +1605,7 @@ const Dashboard = () => {
                                                         <div>
                                                             <span className="text-slate-400 font-semibold mr-1.5">P/L %:</span>
                                                             <span
-                                                                className={`font-bold tabular-nums font-mono ${
+                                                                className={`font-bold tabular-nums ${
                                                                     accGroup.stats.profitPercent >= 0
                                                                         ? 'text-green-400'
                                                                         : 'text-red-400'
@@ -1730,7 +1672,7 @@ const Dashboard = () => {
                                                             ) : (
                                                                 accGroup.assets.map(asset => (
                                                                 <tr key={asset.id} className="hover:bg-slate-800/70 transition-colors">
-                                                                    <td className="px-4 py-2.5 text-white font-mono font-bold">
+                                                                    <td className="px-4 py-2.5 text-white font-bold">
                                                                         <span className="inline-flex items-center gap-1.5">
                                                                             {asset.ticker}
                                                                             {asset.currency === 'USD' && (
@@ -1740,23 +1682,23 @@ const Dashboard = () => {
                                                                             )}
                                                                         </span>
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-200 font-mono tabular-nums">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-200 tabular-nums">
                                                                         {asset.quantity}
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-200 font-mono tabular-nums font-medium">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-200 tabular-nums font-medium">
                                                                         ${fmt2(asset.currentPrice)}
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-300 font-mono tabular-nums">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-300 tabular-nums">
                                                                         ${fmt2(asset.averageCost)}
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-300 font-mono tabular-nums">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-300 tabular-nums">
                                                                         ${fmt2(asset.customBookCost || asset.totalCost)}
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-white font-mono tabular-nums font-bold">
+                                                                    <td className="px-4 py-2.5 text-right text-white tabular-nums font-bold">
                                                                         ${fmt2(asset.marketValue)}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-2.5 text-right font-mono tabular-nums font-semibold ${
+                                                                        className={`px-4 py-2.5 text-right tabular-nums font-semibold ${
                                                                             asset.todayChangePercent >= 0
                                                                                 ? 'text-green-400'
                                                                                 : 'text-red-400'
@@ -1766,7 +1708,7 @@ const Dashboard = () => {
                                                                         {asset.todayChangePercent.toFixed(2)}%
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-2.5 text-right font-mono tabular-nums font-semibold ${
+                                                                        className={`px-4 py-2.5 text-right tabular-nums font-semibold ${
                                                                             (asset.todayChangeDollar || 0) >= 0
                                                                                 ? 'text-green-400'
                                                                                 : 'text-red-400'
@@ -1776,7 +1718,7 @@ const Dashboard = () => {
                                                                         {fmt2(Math.abs(asset.todayChangeDollar || 0))}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-2.5 text-right font-mono tabular-nums font-bold ${
+                                                                        className={`px-4 py-2.5 text-right tabular-nums font-bold ${
                                                                             asset.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                                                         }`}
                                                                     >
@@ -1784,7 +1726,7 @@ const Dashboard = () => {
                                                                         {fmt2(Math.abs(asset.profit))}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-2.5 text-right font-mono tabular-nums font-bold ${
+                                                                        className={`px-4 py-2.5 text-right tabular-nums font-bold ${
                                                                             asset.profitPercent >= 0
                                                                                 ? 'text-green-400'
                                                                                 : 'text-red-400'
@@ -1793,14 +1735,14 @@ const Dashboard = () => {
                                                                         {asset.profitPercent >= 0 ? '+' : ''}
                                                                         {asset.profitPercent.toFixed(2)}%
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-300 font-mono tabular-nums">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-300 tabular-nums">
                                                                         {asset.low52Week ? `$${fmt2(asset.low52Week)}` : '—'}
                                                                     </td>
-                                                                    <td className="px-4 py-2.5 text-right text-slate-300 font-mono tabular-nums">
+                                                                    <td className="px-4 py-2.5 text-right text-slate-300 tabular-nums">
                                                                         {asset.high52Week ? `$${fmt2(asset.high52Week)}` : '—'}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-2.5 text-right font-mono tabular-nums font-semibold ${
+                                                                        className={`px-4 py-2.5 text-right tabular-nums font-semibold ${
                                                                             asset.percentTo52WeekHigh >= -5
                                                                                 ? 'text-green-400'
                                                                                 : 'text-slate-300'
@@ -1846,12 +1788,11 @@ const Dashboard = () => {
                         !collapsedSections['combinedStocks'] ? 'border-b border-slate-700/80' : ''
                     }`}
                 >
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2.5 tracking-tight">
-                        <Layers size={20} className="text-blue-400" />
-                        <span>Combined Stocks (All Accounts)</span>
+                    <h3 className="text-lg font-bold text-white tracking-tight">
+                        Combined Stocks (All Accounts)
                     </h3>
                     <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
                             {aggregatedStocks.length}
                         </span>
                         <ChevronDown
@@ -1914,25 +1855,25 @@ const Dashboard = () => {
                             <tbody className="divide-y divide-slate-700/60 text-sm">
                                 {aggregatedStocks.map(stock => (
                                     <tr key={stock.ticker} className="hover:bg-slate-750/60 transition-colors">
-                                        <td className="px-4 py-3.5 text-white font-mono font-bold">{stock.ticker}</td>
-                                        <td className="px-4 py-3.5 text-right text-slate-200 font-mono tabular-nums">
+                                        <td className="px-4 py-3.5 text-white font-bold">{stock.ticker}</td>
+                                        <td className="px-4 py-3.5 text-right text-slate-200 tabular-nums">
                                             {stock.totalShares.toLocaleString(undefined, { maximumFractionDigits: 4 })}
                                         </td>
-                                        <td className="px-4 py-3.5 text-right text-slate-300 font-mono tabular-nums font-medium">
+                                        <td className="px-4 py-3.5 text-right text-slate-300 tabular-nums font-medium">
                                             ${fmt2(stock.totalInvested)}
                                         </td>
-                                        <td className="px-4 py-3.5 text-right text-white font-mono tabular-nums font-bold">
+                                        <td className="px-4 py-3.5 text-right text-white tabular-nums font-bold">
                                             ${fmt2(stock.totalMarketValue)}
                                         </td>
                                         <td
-                                            className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                            className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                 stock.profit >= 0 ? 'text-green-400' : 'text-red-400'
                                             }`}
                                         >
                                             {stock.profit >= 0 ? '+' : '-'}${fmt2(Math.abs(stock.profit))}
                                         </td>
                                         <td
-                                            className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                            className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                 stock.profitPercent >= 0 ? 'text-green-400' : 'text-red-400'
                                             }`}
                                         >

@@ -8,7 +8,6 @@ import {
     Upload,
     Shield,
     X,
-    TrendingUp
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useData } from '../context/DataContext';
@@ -112,18 +111,13 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                     </button>
                 )}
 
-                <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2.5 rounded-2xl bg-blue-500/20 border border-blue-500/35 text-blue-400">
-                        <TrendingUp size={22} />
-                    </div>
-                    <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
-                            Getting Started
-                        </span>
-                        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                            Welcome to Household Investment Tracker
-                        </h2>
-                    </div>
+                <div className="mb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+                        Getting Started
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                        Welcome to Household Investment Tracker
+                    </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl leading-relaxed">
                     Track multi-brokerage portfolios, calculate adjusted cost base, optimize spousal RRSP taxes, and monitor net worth—100% private and stored locally.
@@ -392,7 +386,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                                             value={cashBalance}
                                             onChange={(e) => setCashBalance(e.target.value)}
                                             placeholder="0.00"
-                                            className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 focus:border-blue-500 text-white rounded-xl text-sm outline-none font-mono"
+                                            className="w-full px-4 py-2.5 bg-slate-800 border border-slate-700 focus:border-blue-500 text-white rounded-xl text-sm outline-none"
                                         />
                                     </div>
                                 </div>

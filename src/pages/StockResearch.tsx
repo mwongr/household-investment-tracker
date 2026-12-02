@@ -5,7 +5,7 @@ import StockDetails, { type StockData } from '../components/StockDetails';
 import StockComparison from '../components/StockComparison';
 import { useData } from '../context/DataContext';
 import type { WatchlistItem } from '../types';
-import { RefreshCw, Trash2, ArrowUp, ArrowDown, ArrowUpDown, LineChart, AlertCircle, Plus, Bookmark } from 'lucide-react';
+import { RefreshCw, Trash2, ArrowUp, ArrowDown, ArrowUpDown, AlertCircle, Plus } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 
 const DEFAULT_QUICK_TICKERS = ['XEQT.TO', 'VFV.TO', 'TD.TO', 'AAPL', 'MSFT', 'NVDA'];
@@ -157,16 +157,11 @@ const StockResearch = () => {
         <div className="space-y-8">
             {/* Page Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 rounded-2xl bg-blue-500/15 border border-blue-500/35 text-blue-400 shadow-sm">
-                        <LineChart size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Stock Research</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Live quotes, technical signals, watchlist monitoring &amp; performance comparison
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Stock Research</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Live quotes, technical signals, watchlist monitoring &amp; performance comparison
+                    </p>
                 </div>
             </div>
 
@@ -201,19 +196,14 @@ const StockResearch = () => {
             <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden">
                 {/* Watchlist Toolbar */}
                 <div className="p-5 bg-slate-900/70 border-b border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                            <Bookmark size={18} />
+                    <div>
+                        <div className="flex items-center gap-2.5">
+                            <h2 className="text-lg font-bold text-white tracking-tight">My Watchlist</h2>
+                            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-800 border border-slate-700 text-slate-300">
+                                {watchlist.length}
+                            </span>
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2.5">
-                                <h2 className="text-lg font-bold text-white tracking-tight">My Watchlist</h2>
-                                <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono bg-slate-800 border border-slate-700 text-slate-300">
-                                    {watchlist.length}
-                                </span>
-                            </div>
-                            <p className="text-xs text-slate-300">Click any row to open full quote &amp; technical analysis</p>
-                        </div>
+                        <p className="text-xs text-slate-300">Click any row to open full quote &amp; technical analysis</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
@@ -318,7 +308,7 @@ const StockResearch = () => {
                                         >
                                             <td className="px-4 py-3.5">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-bold font-mono text-white text-sm">{item.ticker}</span>
+                                                    <span className="font-bold text-white text-sm">{item.ticker}</span>
                                                     {isSelected && (
                                                         <span className="w-2 h-2 rounded-full bg-blue-400 shrink-0" title="Currently viewing" />
                                                     )}
@@ -330,14 +320,14 @@ const StockResearch = () => {
                                                 )}
                                             </td>
 
-                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums font-semibold text-white text-sm">
+                                            <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-white text-sm">
                                                 {item.price != null ? `$${item.price.toFixed(2)}` : '—'}
                                             </td>
 
                                             <td className="px-4 py-3.5 text-right">
                                                 {item.changePercent != null ? (
                                                     <span
-                                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono tabular-nums font-bold text-xs border bg-slate-900/80 border-slate-700 ${
+                                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md tabular-nums font-bold text-xs border bg-slate-900/80 border-slate-700 ${
                                                             isPos ? 'text-green-400' : 'text-red-400'
                                                         }`}
                                                     >
@@ -374,7 +364,7 @@ const StockResearch = () => {
 
                                             <td className="px-4 py-3.5">
                                                 <div className="space-y-1.5">
-                                                    <div className="flex justify-between text-xs font-mono tabular-nums gap-3">
+                                                    <div className="flex justify-between text-xs tabular-nums gap-3">
                                                         <span className="text-slate-300">
                                                             {item.low52Week != null ? `$${item.low52Week.toFixed(2)}` : '—'}
                                                         </span>
@@ -394,7 +384,7 @@ const StockResearch = () => {
                                             </td>
 
                                             <td className="px-4 py-3.5 text-right">
-                                                <div className="flex flex-col items-end gap-0.5 font-mono tabular-nums text-xs">
+                                                <div className="flex flex-col items-end gap-0.5 tabular-nums text-xs">
                                                     <span className="text-white font-semibold">{formatVolume(item.volume)}</span>
                                                     <span className="text-slate-400">Avg {formatVolume(item.avgVolume)}</span>
                                                 </div>

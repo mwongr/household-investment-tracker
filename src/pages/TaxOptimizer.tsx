@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Target, TrendingDown, ShieldCheck, Zap, Save, Check, AlertTriangle, BarChart3, ChevronRight, History, Settings, Trash2, Eye, Plus, DollarSign, SlidersHorizontal, Percent, Gauge, Wallet, Banknote } from 'lucide-react';
+import { Target, Save, Check, AlertTriangle, ChevronRight, Settings, Trash2, Eye, Plus } from 'lucide-react';
 import {
   calculateOptimization,
   DEFAULT_QUEBEC_ABATEMENT,
@@ -229,7 +229,7 @@ const NextMilestoneCard: React.FC<{ result: OptimizationResult; contribution: nu
   if (additionalNeeded < 1) {
     return (
       <div className="milestone-card">
-        <div className="milestone-title"><Target size={13} /> Next Milestone</div>
+        <div className="milestone-title">Next Milestone</div>
         <div className="milestone-amount" style={{ color: isDark ? '#34d399' : '#047857', fontSize: '1.1rem' }}>✓ Bracket Drop Achieved!</div>
         <div className="milestone-desc">Your current contribution already pushes you into a lower bracket.</div>
       </div>
@@ -238,7 +238,7 @@ const NextMilestoneCard: React.FC<{ result: OptimizationResult; contribution: nu
 
   return (
     <div className="milestone-card">
-      <div className="milestone-title"><Target size={13} /> Next Milestone</div>
+      <div className="milestone-title">Next Milestone</div>
       <div className="milestone-amount">{fmt.format(additionalNeeded)}</div>
       <div className="milestone-desc">
         more to contribute to exit the{' '}
@@ -279,7 +279,7 @@ const BracketReference: React.FC<{ settings: TaxSettings }> = ({ settings }) => 
   return (
     <div className="tax-panel">
       <div className="tax-panel-header">
-        <span className="tax-panel-title"><BarChart3 size={15} /> Bracket Reference</span>
+        <span className="tax-panel-title">Bracket Reference</span>
         <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)' }}>Abatement: {(abatement * 100).toFixed(1)}%</span>
       </div>
       <div className="tax-panel-body" style={{ padding: '0.75rem 1rem' }}>
@@ -499,10 +499,9 @@ const TaxOptimizer: React.FC = () => {
   return (
     <div className="tax-optimizer-page">
       {/* Header */}
-      <div className="page-header pb-4 border-b border-slate-700 flex justify-between items-center">
+      <div className="page-header flex justify-between items-center">
         <div>
           <h1 className="page-title">
-            <ShieldCheck className="text-blue-400" size={30} />
             Tax Bracket Optimizer
           </h1>
           <p className="page-subtitle">
@@ -529,12 +528,7 @@ const TaxOptimizer: React.FC = () => {
           <div className="tax-kpi-grid">
             <div className="tax-kpi-card tax-kpi-hero">
               <div className="tax-kpi-hero-header">
-                <div className="tax-kpi-hero-title-group">
-                  <div className="tax-kpi-hero-icon">
-                    <DollarSign size={16} />
-                  </div>
-                  <span className="tax-kpi-label" style={{ color: 'var(--color-text-secondary)' }}>Estimated Tax Refund</span>
-                </div>
+                <span className="tax-kpi-label" style={{ color: 'var(--color-text-secondary)' }}>Estimated Tax Refund</span>
                 <span className="tax-net-cost-pill">
                   {contribution > 0 ? (
                     <>Net cost: <strong>{fmt.format(netOutOfPocket)}</strong></>
@@ -569,7 +563,6 @@ const TaxOptimizer: React.FC = () => {
             <div className="tax-kpi-card">
               <div className="tax-kpi-header-row">
                 <span className="tax-kpi-label">Effective Savings Rate</span>
-                <Percent size={14} className="text-green-400" />
               </div>
               <span className="tax-kpi-value text-green-400">{result.effectiveTaxSavingsPercentage.toFixed(1)}%</span>
               <span className="tax-kpi-sub">Refund per dollar contributed</span>
@@ -578,7 +571,6 @@ const TaxOptimizer: React.FC = () => {
             <div className="tax-kpi-card">
               <div className="tax-kpi-header-row">
                 <span className="tax-kpi-label">Top Marginal Rate</span>
-                <Gauge size={14} className="text-blue-400" />
               </div>
               <span className="tax-kpi-value text-blue-400">
                 {(result.newCombinedRate * 100).toFixed(1)}%
@@ -589,7 +581,6 @@ const TaxOptimizer: React.FC = () => {
             <div className="tax-kpi-card">
               <div className="tax-kpi-header-row">
                 <span className="tax-kpi-label">Taxable Income</span>
-                <Wallet size={14} className="text-blue-400" />
               </div>
               <span className="tax-kpi-value text-blue-400">{fmt.format(result.taxableIncome)}</span>
               <span className="tax-kpi-sub">After {fmt.format(contribution)} RRSP deduction</span>
@@ -611,7 +602,7 @@ const TaxOptimizer: React.FC = () => {
           {/* Inputs */}
           <div className="tax-panel">
             <div className="tax-panel-header">
-              <span className="tax-panel-title"><Zap size={15} /> Your Income & RRSP Details</span>
+              <span className="tax-panel-title">Your Income & RRSP Details</span>
             </div>
             <div className="tax-panel-body">
               <div className="tax-input-grid">
@@ -674,7 +665,6 @@ const TaxOptimizer: React.FC = () => {
                 <div className="tax-slider-header">
                   <div className="tax-slider-title-wrap">
                     <label htmlFor="tax-rrsp-slider" className="tax-slider-title">
-                      <SlidersHorizontal size={14} className="text-blue-400" />
                       Proposed RRSP Contribution
                     </label>
                     <span className="tax-slider-subtitle">Drag slider or enter an exact amount</span>
@@ -782,7 +772,6 @@ const TaxOptimizer: React.FC = () => {
                 <div className="tax-extra-cash-row">
                   <div className="tax-extra-cash-label-wrap">
                     <label htmlFor="tax-extra-cash-input" className="tax-extra-cash-label">
-                      <Banknote size={14} className="text-green-400" />
                       Extra Cash Towards Contribution
                     </label>
                     <span className="tax-extra-cash-hint">Lump sum applied toward your goal</span>
@@ -943,7 +932,7 @@ const TaxOptimizer: React.FC = () => {
           {/* Layer Cake */}
           <div className="tax-panel">
             <div className="tax-panel-header">
-              <span className="tax-panel-title"><BarChart3 size={15} /> Tax Layer Cake</span>
+              <span className="tax-panel-title">Tax Layer Cake</span>
               <span style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)' }}>
                 Blue stripes = RRSP Shield
               </span>
@@ -969,7 +958,7 @@ const TaxOptimizer: React.FC = () => {
           {result && (
             <div className="tax-panel">
               <div className="tax-panel-header">
-                <span className="tax-panel-title"><TrendingDown size={15} /> Sweet Spot Analysis</span>
+                <span className="tax-panel-title">Sweet Spot Analysis</span>
               </div>
               <div className="tax-panel-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
@@ -997,7 +986,7 @@ const TaxOptimizer: React.FC = () => {
           {/* Save Scenario */}
           <div className="tax-panel">
             <div className="tax-panel-header">
-              <span className="tax-panel-title"><Save size={15} /> Save This Scenario</span>
+              <span className="tax-panel-title">Save This Scenario</span>
             </div>
             <div className="tax-panel-body">
               <button
@@ -1029,7 +1018,7 @@ const TaxOptimizer: React.FC = () => {
           {/* Saved Scenarios History */}
           <div className="tax-panel">
             <div className="tax-panel-header">
-              <span className="tax-panel-title"><History size={15} /> Scenario History</span>
+              <span className="tax-panel-title">Scenario History</span>
               <span style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)' }}>{scenarios.length} saved</span>
             </div>
             <div className="tax-panel-body" style={{ padding: '0.5rem 0.75rem' }}>

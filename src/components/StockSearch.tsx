@@ -81,7 +81,7 @@ const StockSearch = ({ onSearch, isLoading, quickTickers = [], activeTicker }: S
                                     onSearch(sym);
                                 }}
                                 style={isActive ? { color: '#ffffff' } : undefined}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-mono transition-all border ${
+                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
                                     isActive
                                         ? 'bg-blue-600 border-blue-500 shadow-sm'
                                         : 'bg-slate-800 border-slate-700 text-slate-200 hover:border-blue-500/60 hover:bg-slate-750'

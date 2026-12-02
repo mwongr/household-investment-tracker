@@ -8,12 +8,7 @@ import {
     ExternalLink,
     Github,
     RefreshCw,
-    Sparkles,
-    Terminal,
     AlertCircle,
-    Layers,
-    DollarSign,
-    Lock,
 } from 'lucide-react';
 import { useVersion } from '../hooks/useVersion';
 import { useTheme } from '../context/ThemeContext';
@@ -36,7 +31,7 @@ const About: React.FC = () => {
     const isDark = theme === 'dark';
     const [copied, setCopied] = useState(false);
 
-    const commandText = 'git pull origin main && npm ci';
+    const commandText = 'git pull\nnpm ci';
 
     const handleCopy = async () => {
         try {
@@ -60,17 +55,8 @@ const About: React.FC = () => {
     return (
         <div className="max-w-4xl mx-auto space-y-8 pb-12 animate-in fade-in duration-200">
             {/* Top Hero Banner */}
-            <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
-                <div className="absolute -top-12 -right-12 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left relative z-10">
-                    <img
-                        src={isDark ? '/Household-Investment-Tracker-Logo-white.svg' : '/Household-Investment-Tracker-Logo-black.svg'}
-                        alt="Household Investment Tracker Logo"
-                        className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-sm shrink-0"
-                    />
-
+            <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-lg">
+                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
                     <div className="space-y-2 flex-1">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
                             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -118,8 +104,7 @@ const About: React.FC = () => {
             <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-5 shadow-lg">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4">
                     <div>
-                        <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                            <Sparkles className="w-5 h-5 text-emerald-400" />
+                        <h2 className="text-lg font-bold text-white">
                             Software Updates
                         </h2>
                         <p className="text-xs text-slate-400 mt-0.5">
@@ -231,8 +216,7 @@ const About: React.FC = () => {
                 {distribution !== 'exe' && (
                     <div className="space-y-3 pt-2">
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                                <Terminal className="w-4 h-4 text-emerald-400" />
+                            <span className="text-xs font-semibold text-slate-300">
                                 Update via Command Line
                             </span>
                             <button
@@ -254,7 +238,7 @@ const About: React.FC = () => {
                             </button>
                         </div>
 
-                        <div className="bg-slate-950 border border-slate-700 rounded-lg p-3 font-mono text-xs text-emerald-400 font-semibold overflow-x-auto">
+                        <div className="bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs text-emerald-400 font-semibold overflow-x-auto whitespace-pre-line">
                             <code>{commandText}</code>
                         </div>
 
@@ -268,9 +252,6 @@ const About: React.FC = () => {
             {/* Core Features & Canadian Optimization Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 space-y-2 shadow-md">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
-                        <DollarSign className="w-4 h-4" />
-                    </div>
                     <h3 className="font-semibold text-slate-100 text-sm">Optimized for Canada</h3>
                     <p className="text-xs text-slate-400 leading-relaxed">
                         Full support for TFSA, RRSP, FHSA, and Non-Registered accounts. Combined CRA and Revenu Québec bracket drop simulations and ACB ledger tracking.
@@ -278,9 +259,6 @@ const About: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 space-y-2 shadow-md">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
-                        <Lock className="w-4 h-4" />
-                    </div>
                     <h3 className="font-semibold text-slate-100 text-sm">100% Local & Private</h3>
                     <p className="text-xs text-slate-400 leading-relaxed">
                         Financial data is stored strictly on your local disk in{' '}
@@ -294,9 +272,6 @@ const About: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-800 border border-slate-700 rounded-xl p-5 space-y-2 shadow-md">
-                    <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
-                        <Layers className="w-4 h-4" />
-                    </div>
                     <h3 className="font-semibold text-slate-100 text-sm">Modern Stack</h3>
                     <p className="text-xs text-slate-400 leading-relaxed">
                         Built with React 19, TypeScript, Vite 7, Express 5, Recharts, TradingView Lightweight Charts, and Tailwind CSS for speed and responsiveness.

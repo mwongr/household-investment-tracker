@@ -13,22 +13,20 @@ import type { ChartTheme } from '../../hooks/useChartTheme';
 
 interface TopMoversBarProps {
     title: string;
-    icon: React.ReactNode;
     data: { name: string; value: number }[];
     variant: 'positive' | 'negative';
     chartTheme: ChartTheme;
 }
 
 export const TopMoversBar: React.FC<TopMoversBarProps> = React.memo(
-    ({ title, icon, data, variant, chartTheme }) => {
+    ({ title, data, variant, chartTheme }) => {
         const primary = variant === 'positive' ? '#10b981' : '#ef4444';
         const secondary = variant === 'positive' ? '#34d399' : '#f87171';
 
         return (
             <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl h-[410px] flex flex-col">
-                <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2.5 pb-3 border-b border-slate-700/70">
-                    {icon}
-                    <span>{title}</span>
+                <h3 className="text-lg font-bold text-white mb-4">
+                    {title}
                 </h3>
                 <div className="flex-1 w-full min-h-0 bg-slate-900/50 border border-slate-700/60 rounded-xl p-2">
                     <ResponsiveContainer width="100%" height="100%">

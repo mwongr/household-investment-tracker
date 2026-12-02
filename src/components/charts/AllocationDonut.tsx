@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import type { ChartTheme } from '../../hooks/useChartTheme';
 
-const COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#06b6d4', '#6366f1', '#14b8a6'];
+const DARK_COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#10b981', '#06b6d4', '#6366f1', '#14b8a6'];
+const LIGHT_COLORS = ['#2563eb', '#e2484d', '#26a126', '#ba56c7', '#ab7d00', '#0198a2'];
 
 export interface AllocationView {
     id: string;
     label: string;
-    icon: React.ReactNode;
     data: { name: string; value: number }[];
 }
 
@@ -22,13 +22,13 @@ export const AllocationDonut: React.FC<AllocationDonutProps> = React.memo(
         const [activeViewId, setActiveViewId] = useState<string>(views[0]?.id ?? '');
         const activeView = views.find(v => v.id === activeViewId) ?? views[0];
         const data = activeView?.data ?? [];
+        const palette = chartTheme.isDark ? DARK_COLORS : LIGHT_COLORS;
 
         return (
             <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl h-[410px] flex flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
-                    <h3 className="text-lg font-bold text-white flex items-center gap-2.5 tracking-tight">
-                        {activeView?.icon}
-                        <span>Allocation by {activeView?.label ?? 'Portfolio'}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 className="text-lg font-bold text-white tracking-tight">
+                        Allocation by {activeView?.label ?? 'Portfolio'}
                     </h3>
                     {views.length > 1 && (
                         <div className="flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-700/70">
@@ -70,7 +70,7 @@ export const AllocationDonut: React.FC<AllocationDonutProps> = React.memo(
                                         isAnimationActive={false}
                                     >
                                         {data.map((_entry, index) => (
-                                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                            <Cell key={`cell-${index}`} fill={palette[index % palette.length]} />
                                         ))}
                                     </Pie>
                                     <Tooltip
@@ -85,7 +85,7 @@ export const AllocationDonut: React.FC<AllocationDonutProps> = React.memo(
                             {centerTotal !== undefined && (
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none">
                                     <p className="text-slate-300 text-xs uppercase font-bold tracking-wider">Total</p>
-                                    <p className="text-xl font-bold font-mono tabular-nums text-white">
+                                    <p className="text-xl font-bold tabular-nums text-white">
                                         ${centerTotal.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })}
                                     </p>
                                 </div>
@@ -96,7 +96,7 @@ export const AllocationDonut: React.FC<AllocationDonutProps> = React.memo(
                                 <div key={entry.name} className="flex items-center gap-2 text-xs font-semibold text-slate-200">
                                     <span
                                         className="w-2.5 h-2.5 rounded-full shrink-0"
-                                        style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                                        style={{ backgroundColor: palette[index % palette.length] }}
                                     />
                                     <span>{entry.name}</span>
                                 </div>

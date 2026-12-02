@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { TrendingDown, RotateCcw, ChevronRight, AlertTriangle, CheckCircle } from 'lucide-react';
+import { RotateCcw, ChevronRight, AlertTriangle, CheckCircle } from 'lucide-react';
 import type { Asset } from '../types';
 
 interface Props {
@@ -75,18 +75,13 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
         <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden mt-8">
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 bg-slate-900/80 border-b border-slate-700/80">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                        <TrendingDown size={20} />
-                    </div>
-                    <div>
-                        <h2 className="text-lg font-bold text-white tracking-tight">Average Down Calculator</h2>
-                        <p className="text-xs text-slate-300">
-                            {selected
-                                ? `Analyzing ${selected.ticker} — click another holding to switch`
-                                : 'Select a holding below to model an average-down scenario'}
-                        </p>
-                    </div>
+                <div>
+                    <h2 className="text-lg font-bold text-white tracking-tight">Average Down Calculator</h2>
+                    <p className="text-xs text-slate-300">
+                        {selected
+                            ? `Analyzing ${selected.ticker} — click another holding to switch`
+                            : 'Select a holding below to model an average-down scenario'}
+                    </p>
                 </div>
                 {selected && (
                     <button
@@ -128,7 +123,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                 ) : (
                                                     <CheckCircle size={12} className="text-green-400 shrink-0" />
                                                 )}
-                                                <span className="font-bold font-mono text-white text-sm">
+                                                <span className="font-bold text-white text-sm">
                                                     {asset.ticker}
                                                 </span>
                                                 {isDown && (
@@ -137,11 +132,11 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-xs text-slate-300 font-mono truncate">
+                                            <p className="text-xs text-slate-300 truncate">
                                                 {asset.quantity.toLocaleString()} shs @ ${fmt(asset.averageCost)}
                                             </p>
                                             <p
-                                                className={`text-xs font-mono font-bold mt-0.5 ${
+                                                className={`text-xs font-bold mt-0.5 ${
                                                     isDown ? 'text-red-400' : 'text-green-400'
                                                 }`}
                                             >
@@ -163,25 +158,25 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                 {selected && (
                     <div className="border-t border-slate-700/80 pt-5 space-y-5">
                         <div className="flex flex-wrap items-center gap-3 p-3.5 bg-slate-900/75 rounded-xl border border-slate-700/80 text-sm">
-                            <span className="font-bold font-mono text-white">{selected.ticker}</span>
+                            <span className="font-bold text-white">{selected.ticker}</span>
                             <span className="text-slate-400">·</span>
                             <span className="text-slate-300">{selected.quantity.toLocaleString()} shares held</span>
                             <span className="text-slate-400">·</span>
                             <span className="text-slate-300">
                                 Avg cost{' '}
-                                <span className="text-white font-mono tabular-nums font-semibold">
+                                <span className="text-white tabular-nums font-semibold">
                                     ${fmt(selected.averageCost)}
                                 </span>
                             </span>
                             <span className="text-slate-400">·</span>
                             <span className="text-slate-300">
                                 Current price{' '}
-                                <span className="text-white font-mono tabular-nums font-semibold">
+                                <span className="text-white tabular-nums font-semibold">
                                     ${fmt(selected.currentPrice)}
                                 </span>
                             </span>
                             <span
-                                className={`font-mono tabular-nums font-bold ml-auto ${
+                                className={`tabular-nums font-bold ml-auto ${
                                     selected.profitPercent < 0 ? 'text-red-400' : 'text-green-400'
                                 }`}
                             >
@@ -200,7 +195,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                         type="number"
                                         min="0"
                                         step="0.01"
-                                        className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm font-mono tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                                        className="input-no-spinner w-full bg-slate-900 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                                         placeholder={`e.g. ${fmt(selected.currentPrice)}`}
                                         value={newPrice}
                                         onChange={e => setNewPrice(e.target.value)}
@@ -227,7 +222,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                 min="0"
                                                 max={maxNewShares}
                                                 step="1"
-                                                className="input-no-spinner w-24 bg-slate-900 border border-slate-700 text-white rounded-lg text-right text-sm font-mono tabular-nums py-1 px-2.5 focus:outline-none focus:border-blue-500"
+                                                className="input-no-spinner w-24 bg-slate-900 border border-slate-700 text-white rounded-lg text-right text-sm tabular-nums py-1 px-2.5 focus:outline-none focus:border-blue-500"
                                                 value={newShares}
                                                 onChange={e =>
                                                     setNewShares(
@@ -247,7 +242,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                         onChange={e => setNewShares(parseInt(e.target.value))}
                                         className="w-full accent-blue-500 cursor-pointer"
                                     />
-                                    <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
+                                    <div className="flex justify-between text-xs text-slate-400 mt-1">
                                         <span>0</span>
                                         <span>{(maxNewShares / 2).toLocaleString()}</span>
                                         <span>{maxNewShares.toLocaleString()}</span>
@@ -270,13 +265,13 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                 New Average Cost
                                             </p>
                                             <p
-                                                className={`text-3xl font-bold font-mono tabular-nums ${
+                                                className={`text-3xl font-bold tabular-nums ${
                                                     result.isAveragingDown ? 'text-green-400' : 'text-amber-400'
                                                 }`}
                                             >
                                                 ${fmt(result.newAvgCost)}
                                             </p>
-                                            <p className="text-xs text-slate-300 mt-1 font-mono">
+                                            <p className="text-xs text-slate-300 mt-1">
                                                 was ${fmt(selected.averageCost)}
                                                 {result.isAveragingDown ? (
                                                     <span className="text-green-400 font-bold ml-1.5">
@@ -299,7 +294,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                     {selected.currentPrice < result.newAvgCost ? (
                                                         <>
                                                             Stock needs to rise{' '}
-                                                            <span className="text-white font-mono font-bold">
+                                                            <span className="text-white font-bold">
                                                                 {Math.abs(result.currentGap).toFixed(1)}%
                                                             </span>{' '}
                                                             from ${fmt(selected.currentPrice)} to break even at $
@@ -320,11 +315,11 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                 <p className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                                                     Capital Required
                                                 </p>
-                                                <p className="text-xs font-mono text-slate-400 mt-0.5">
+                                                <p className="text-xs text-slate-400 mt-0.5">
                                                     {newShares.toLocaleString()} shares × ${fmt(parseFloat(newPrice))}
                                                 </p>
                                             </div>
-                                            <span className="font-mono tabular-nums font-bold text-xl text-white">
+                                            <span className="tabular-nums font-bold text-xl text-white">
                                                 ${fmt(result.capitalNeeded)}
                                             </span>
                                         </div>
@@ -333,7 +328,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                             <p className="text-xs font-bold text-slate-300 uppercase tracking-wider">
                                                 Total Shares After
                                             </p>
-                                            <span className="font-mono tabular-nums font-bold text-white">
+                                            <span className="tabular-nums font-bold text-white">
                                                 {result.totalShares.toLocaleString()}
                                             </span>
                                         </div>
@@ -348,7 +343,7 @@ const AverageDownCalc: React.FC<Props> = ({ assets }) => {
                                                         total savings vs. old average
                                                     </p>
                                                 </div>
-                                                <span className="font-mono tabular-nums font-bold text-lg text-green-400">
+                                                <span className="tabular-nums font-bold text-lg text-green-400">
                                                     ${fmt(result.savings)}
                                                 </span>
                                             </div>

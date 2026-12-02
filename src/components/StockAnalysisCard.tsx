@@ -7,7 +7,7 @@ import {
     type ISeriesApi,
     type UTCTimestamp,
 } from 'lightweight-charts';
-import { TrendingUp, TrendingDown, Minus, RefreshCw, AlertCircle, Activity } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, RefreshCw, AlertCircle } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import type { AnalysisData } from '../types';
 
@@ -41,7 +41,7 @@ const RsiGauge = ({ rsi }: { rsi: number | null | undefined }) => {
                     <span className="text-xs text-slate-300 uppercase font-bold tracking-wider">RSI (14)</span>
                     <p className="text-xs text-slate-400 mt-0.5">Relative Strength Index</p>
                 </div>
-                <span className={`text-2xl font-bold font-mono tabular-nums ${labelColor}`}>
+                <span className={`text-2xl font-bold tabular-nums ${labelColor}`}>
                     {(rsi ?? 0).toFixed(1)}
                 </span>
             </div>
@@ -166,19 +166,19 @@ const MacdPanel = ({ macd }: { macd: AnalysisData['indicators']['macd'] }) => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-3.5 flex sm:flex-col justify-between items-center sm:text-center gap-1">
                     <div className="text-xs font-medium text-slate-300">MACD Line</div>
-                    <div className={`font-mono tabular-nums font-bold text-base ${macdLine != null ? (macdLine >= 0 ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
+                    <div className={`tabular-nums font-bold text-base ${macdLine != null ? (macdLine >= 0 ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
                         {fmt(macdLine)}
                     </div>
                 </div>
                 <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-3.5 flex sm:flex-col justify-between items-center sm:text-center gap-1">
                     <div className="text-xs font-medium text-slate-300">Signal Line</div>
-                    <div className={`font-mono tabular-nums font-bold text-base ${signal != null ? (signal >= 0 ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
+                    <div className={`tabular-nums font-bold text-base ${signal != null ? (signal >= 0 ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
                         {fmt(signal)}
                     </div>
                 </div>
                 <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-3.5 flex sm:flex-col justify-between items-center sm:text-center gap-1">
                     <div className="text-xs font-medium text-slate-300">Histogram</div>
-                    <div className={`font-mono tabular-nums font-bold text-base ${histogram != null ? (isPos ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
+                    <div className={`tabular-nums font-bold text-base ${histogram != null ? (isPos ? 'text-green-400' : 'text-red-400') : 'text-slate-300'}`}>
                         {fmt(histogram)}
                     </div>
                 </div>
@@ -222,7 +222,7 @@ const TargetLevels = ({ targets, currentPrice }: {
                 {/* Buy Zone */}
                 <div className="bg-green-500/10 border border-green-500/35 rounded-xl p-4 space-y-1.5">
                     <div className="text-xs text-green-400 uppercase font-bold tracking-wider">Buy Zone</div>
-                    <div className="text-green-400 font-mono tabular-nums font-bold text-2xl">{fmt(targets.suggestedBuyPrice)}</div>
+                    <div className="text-green-400 tabular-nums font-bold text-2xl">{fmt(targets.suggestedBuyPrice)}</div>
                     <div className="text-xs text-slate-300">Lower Bollinger Band</div>
                     {buyDist && (
                         <div className={`text-xs font-semibold pt-1 ${
@@ -236,7 +236,7 @@ const TargetLevels = ({ targets, currentPrice }: {
                 {/* Sell Zone */}
                 <div className="bg-red-500/10 border border-red-500/35 rounded-xl p-4 space-y-1.5">
                     <div className="text-xs text-red-400 uppercase font-bold tracking-wider">Sell Zone</div>
-                    <div className="text-red-400 font-mono tabular-nums font-bold text-2xl">{fmt(targets.suggestedSellPrice)}</div>
+                    <div className="text-red-400 tabular-nums font-bold text-2xl">{fmt(targets.suggestedSellPrice)}</div>
                     <div className="text-xs text-slate-300">Upper Bollinger Band</div>
                     {sellDist && (
                         <div className={`text-xs font-semibold pt-1 ${
@@ -250,7 +250,7 @@ const TargetLevels = ({ targets, currentPrice }: {
                 {/* Fibonacci Entry */}
                 <div className="bg-indigo-500/10 border border-indigo-500/35 rounded-xl p-4 space-y-1.5">
                     <div className="text-xs text-indigo-400 uppercase font-bold tracking-wider">Fib 61.8% Entry</div>
-                    <div className="text-indigo-400 font-mono tabular-nums font-bold text-2xl">{fmt(targets.fibEntry)}</div>
+                    <div className="text-indigo-400 tabular-nums font-bold text-2xl">{fmt(targets.fibEntry)}</div>
                     <div className="text-xs text-slate-300">52W High → Low retracement</div>
                     {fibDist && (
                         <div className="text-xs font-semibold text-indigo-400 pt-1">
@@ -265,16 +265,16 @@ const TargetLevels = ({ targets, currentPrice }: {
                 <div className="bg-slate-900/75 border border-slate-700/80 rounded-xl p-4 space-y-2.5">
                     <div className="flex flex-wrap justify-between items-center gap-2 text-xs font-medium">
                         <span className="text-slate-300">
-                            52W Low: <span className="text-white font-mono tabular-nums font-bold">{fmt(targets.low52w)}</span>
+                            52W Low: <span className="text-white tabular-nums font-bold">{fmt(targets.low52w)}</span>
                         </span>
                         {bbWidth != null && (
                             <span className="text-slate-300">
-                                BB Width: <span className="text-white font-mono tabular-nums font-bold">{bbWidth.toFixed(1)}%</span>
+                                BB Width: <span className="text-white tabular-nums font-bold">{bbWidth.toFixed(1)}%</span>
                                 <span className="ml-1.5 text-slate-400">({bbWidth > 5 ? 'High volatility' : 'Low volatility / squeeze'})</span>
                             </span>
                         )}
                         <span className="text-slate-300">
-                            52W High: <span className="text-white font-mono tabular-nums font-bold">{fmt(targets.high52w)}</span>
+                            52W High: <span className="text-white tabular-nums font-bold">{fmt(targets.high52w)}</span>
                         </span>
                     </div>
                     <div className="relative h-2.5 bg-slate-800 border border-slate-700 rounded-full overflow-hidden">
@@ -506,14 +506,9 @@ const StockAnalysisCard = ({ ticker }: StockAnalysisCardProps) => {
         <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-6 shadow-xl space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-700/80">
-                <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-blue-400">
-                        <Activity size={20} />
-                    </div>
-                    <div>
-                        <h3 className="text-lg font-bold text-white tracking-tight">Technical Analysis</h3>
-                        <p className="text-xs text-slate-300">Last 250 trading days · EMA, RSI, MACD &amp; Bollinger Targets</p>
-                    </div>
+                <div>
+                    <h3 className="text-lg font-bold text-white tracking-tight">Technical Analysis</h3>
+                    <p className="text-xs text-slate-300">Last 250 trading days · EMA, RSI, MACD &amp; Bollinger Targets</p>
                 </div>
 
                 <div className="flex items-center gap-3">
@@ -572,7 +567,7 @@ const StockAnalysisCard = ({ ticker }: StockAnalysisCardProps) => {
                                         <span className="w-3 h-3 rounded-full bg-amber-400 shrink-0" />
                                         <span className="text-sm font-medium text-slate-200">EMA 50</span>
                                     </div>
-                                    <span className="font-mono tabular-nums font-bold text-white">
+                                    <span className="tabular-nums font-bold text-white">
                                         {data.indicators.ema50 != null
                                             ? `$${data.indicators.ema50.toFixed(2)}`
                                             : '—'}
@@ -583,7 +578,7 @@ const StockAnalysisCard = ({ ticker }: StockAnalysisCardProps) => {
                                         <span className="w-3 h-3 rounded-full bg-purple-400 shrink-0" />
                                         <span className="text-sm font-medium text-slate-200">EMA 200</span>
                                     </div>
-                                    <span className="font-mono tabular-nums font-bold text-white">
+                                    <span className="tabular-nums font-bold text-white">
                                         {data.indicators.ema200 != null
                                             ? `$${data.indicators.ema200.toFixed(2)}`
                                             : '—'}

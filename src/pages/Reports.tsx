@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useData } from '../context/DataContext';
-import { Download, FileText, Filter, Trash2, FileBarChart, X, Calendar } from 'lucide-react';
+import { Download, FileText, Trash2, X } from 'lucide-react';
 import '../styles/shared.css';
 
 const toIsoDate = (d: Date) => {
@@ -268,16 +268,11 @@ const Reports = () => {
         <div className="space-y-6">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                        <FileBarChart size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Reports</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Filter transaction history, inspect member asset summaries &amp; export CSVs
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Reports</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Filter transaction history, inspect member asset summaries &amp; export CSVs
+                    </p>
                 </div>
                 {activeTab === 'assets' && (
                     <button
@@ -321,8 +316,8 @@ const Reports = () => {
                     {/* Filter Bar */}
                     <div className="bg-slate-800/95 border border-slate-700/90 rounded-2xl p-4 shadow-xl space-y-3">
                         <div className="flex flex-wrap items-center gap-3 text-sm">
-                            <div className="flex items-center gap-2 text-slate-200 font-bold text-xs uppercase tracking-wider whitespace-nowrap border-r border-slate-700 pr-3">
-                                <Filter size={15} className="text-blue-400" /> Filters
+                            <div className="text-slate-200 font-bold text-xs uppercase tracking-wider whitespace-nowrap border-r border-slate-700 pr-3">
+                                Filters
                             </div>
 
                             <select
@@ -402,7 +397,7 @@ const Reports = () => {
                                 <span className="text-slate-300 text-xs uppercase tracking-wider font-bold">From</span>
                                 <input
                                     type="date"
-                                    className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-blue-500"
+                                    className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-blue-500"
                                     value={startDate}
                                     onChange={e => {
                                         setStartDate(e.target.value);
@@ -414,7 +409,7 @@ const Reports = () => {
                                 <span className="text-slate-300 text-xs uppercase tracking-wider font-bold">To</span>
                                 <input
                                     type="date"
-                                    className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-blue-500"
+                                    className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-blue-500"
                                     value={endDate}
                                     onChange={e => {
                                         setEndDate(e.target.value);
@@ -435,8 +430,8 @@ const Reports = () => {
 
                         {/* Quick Date Presets */}
                         <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/70">
-                            <div className="flex items-center gap-1.5 text-slate-300 font-bold text-xs uppercase tracking-wider whitespace-nowrap mr-1">
-                                <Calendar size={14} className="text-blue-400" /> Presets
+                            <div className="text-slate-300 font-bold text-xs uppercase tracking-wider whitespace-nowrap mr-1">
+                                Presets
                             </div>
                             {datePresets.map(preset => {
                                 const isActive = startDate === preset.start && endDate === preset.end;
@@ -484,7 +479,7 @@ const Reports = () => {
                                             <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                 Deposits
                                             </span>
-                                            <span className="text-green-400 font-mono tabular-nums font-bold text-base">
+                                            <span className="text-green-400 tabular-nums font-bold text-base">
                                                 ${fmt2(totals.deposits)}
                                             </span>
                                         </div>
@@ -492,7 +487,7 @@ const Reports = () => {
                                             <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                 Withdrawals
                                             </span>
-                                            <span className="text-red-400 font-mono tabular-nums font-bold text-base">
+                                            <span className="text-red-400 tabular-nums font-bold text-base">
                                                 ${fmt2(totals.withdrawals)}
                                             </span>
                                         </div>
@@ -500,7 +495,7 @@ const Reports = () => {
                                             <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                 Buys
                                             </span>
-                                            <span className="text-blue-400 font-mono tabular-nums font-bold text-base">
+                                            <span className="text-blue-400 tabular-nums font-bold text-base">
                                                 ${fmt2(totals.buys)}
                                             </span>
                                         </div>
@@ -508,7 +503,7 @@ const Reports = () => {
                                             <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                 Sells
                                             </span>
-                                            <span className="text-red-400 font-mono tabular-nums font-bold text-base">
+                                            <span className="text-red-400 tabular-nums font-bold text-base">
                                                 ${fmt2(totals.sells)}
                                             </span>
                                         </div>
@@ -516,7 +511,7 @@ const Reports = () => {
                                             <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                 Dividends
                                             </span>
-                                            <span className="text-amber-400 font-mono tabular-nums font-bold text-base">
+                                            <span className="text-amber-400 tabular-nums font-bold text-base">
                                                 ${fmt2(totals.dividends)}
                                             </span>
                                         </div>
@@ -525,7 +520,7 @@ const Reports = () => {
                                                 <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                     Interest
                                                 </span>
-                                                <span className="text-emerald-400 font-mono tabular-nums font-bold text-base">
+                                                <span className="text-emerald-400 tabular-nums font-bold text-base">
                                                     ${fmt2(totals.interest)}
                                                 </span>
                                             </div>
@@ -535,7 +530,7 @@ const Reports = () => {
                                                 <span className="text-slate-300 uppercase text-[11px] font-bold tracking-wider">
                                                     Fees
                                                 </span>
-                                                <span className="text-amber-400 font-mono tabular-nums font-bold text-base">
+                                                <span className="text-amber-400 tabular-nums font-bold text-base">
                                                     ${fmt2(totals.fees)}
                                                 </span>
                                             </div>
@@ -569,23 +564,23 @@ const Reports = () => {
                                     {paginatedData.length > 0 ? (
                                         paginatedData.map(tx => (
                                             <tr key={tx.id} className="hover:bg-slate-750/60 transition-colors">
-                                                <td className="px-5 py-3.5 text-slate-300 font-mono tabular-nums whitespace-nowrap">
+                                                <td className="px-5 py-3.5 text-slate-300 tabular-nums whitespace-nowrap">
                                                     {formatTxDate(tx.date)}
                                                 </td>
                                                 <td className="px-5 py-3.5 text-slate-200 font-medium whitespace-nowrap">
                                                     {tx.type}
                                                 </td>
-                                                <td className="px-5 py-3.5 font-bold font-mono text-white">
+                                                <td className="px-5 py-3.5 font-bold text-white">
                                                     {tx.ticker || '—'}
                                                 </td>
-                                                <td className="px-5 py-3.5 text-slate-300 font-mono tabular-nums">
+                                                <td className="px-5 py-3.5 text-slate-300 tabular-nums">
                                                     {tx.type === 'Stock Split' && tx.splitFrom && tx.splitTo
                                                         ? `${tx.splitTo}-for-${tx.splitFrom} Split`
                                                         : tx.shares
                                                         ? `${tx.shares} @ $${tx.pricePerShare?.toFixed(2)}`
                                                         : '—'}
                                                 </td>
-                                                <td className="px-5 py-3.5 text-right font-mono tabular-nums font-bold text-white">
+                                                <td className="px-5 py-3.5 text-right tabular-nums font-bold text-white">
                                                     ${fmt2(tx.amount)}
                                                 </td>
                                                 <td className="px-5 py-3.5 text-slate-200 font-medium">
@@ -624,7 +619,7 @@ const Reports = () => {
                                 <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
                                     <span>Show:</span>
                                     <select
-                                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-white font-mono focus:outline-none focus:border-blue-500"
+                                        className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-white focus:outline-none focus:border-blue-500"
                                         value={rowsPerPage}
                                         onChange={e => {
                                             setRowsPerPage(Number(e.target.value));
@@ -640,7 +635,7 @@ const Reports = () => {
                                 </div>
 
                                 <div className="flex items-center gap-4">
-                                    <span className="text-xs font-mono font-semibold text-slate-300">
+                                    <span className="text-xs font-semibold text-slate-300">
                                         {rowsPerPage === -1
                                             ? `1–${totalItems} of ${totalItems}`
                                             : `${startIndex + 1}–${Math.min(startIndex + rowsPerPage, totalItems)} of ${totalItems}`}
@@ -685,7 +680,7 @@ const Reports = () => {
                                     <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                         Member Net Invested
                                     </div>
-                                    <div className="font-mono tabular-nums font-bold text-xl text-white">
+                                    <div className="tabular-nums font-bold text-xl text-white">
                                         ${fmt2(member.totalInvested)}
                                     </div>
                                 </div>
@@ -727,26 +722,26 @@ const Reports = () => {
                                                                     key={asset.id}
                                                                     className="hover:bg-slate-800/60 transition-colors"
                                                                 >
-                                                                    <td className="px-4 py-3 font-bold font-mono text-white">
+                                                                    <td className="px-4 py-3 font-bold text-white">
                                                                         {asset.ticker}
                                                                     </td>
-                                                                    <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-200">
+                                                                    <td className="px-4 py-3 text-right tabular-nums text-slate-200">
                                                                         {asset.quantity.toLocaleString(undefined, {
                                                                             minimumFractionDigits: 2,
                                                                             maximumFractionDigits: 4,
                                                                         })}
                                                                     </td>
-                                                                    <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-300">
+                                                                    <td className="px-4 py-3 text-right tabular-nums text-slate-300">
                                                                         ${fmt2(costPerShare)}
                                                                     </td>
-                                                                    <td className="px-4 py-3 text-right font-mono tabular-nums text-slate-300">
+                                                                    <td className="px-4 py-3 text-right tabular-nums text-slate-300">
                                                                         ${fmt2(invested)}
                                                                     </td>
-                                                                    <td className="px-4 py-3 text-right font-mono tabular-nums font-semibold text-white">
+                                                                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-white">
                                                                         ${fmt2(asset.marketValue)}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-3 text-right font-mono tabular-nums font-bold ${
+                                                                        className={`px-4 py-3 text-right tabular-nums font-bold ${
                                                                             asset.profit >= 0
                                                                                 ? 'text-green-400'
                                                                                 : 'text-red-400'
@@ -756,7 +751,7 @@ const Reports = () => {
                                                                         {fmt2(Math.abs(asset.profit))}
                                                                     </td>
                                                                     <td
-                                                                        className={`px-4 py-3 text-right font-mono tabular-nums font-bold ${
+                                                                        className={`px-4 py-3 text-right tabular-nums font-bold ${
                                                                             asset.profitPercent >= 0
                                                                                 ? 'text-green-400'
                                                                                 : 'text-red-400'
@@ -776,14 +771,14 @@ const Reports = () => {
                                                             >
                                                                 Account Total
                                                             </td>
-                                                            <td className="px-4 py-3 text-right font-mono tabular-nums text-white">
+                                                            <td className="px-4 py-3 text-right tabular-nums text-white">
                                                                 ${fmt2(account.totalInvested)}
                                                             </td>
-                                                            <td className="px-4 py-3 text-right font-mono tabular-nums text-white">
+                                                            <td className="px-4 py-3 text-right tabular-nums text-white">
                                                                 ${fmt2(account.totalValue)}
                                                             </td>
                                                             <td
-                                                                className={`px-4 py-3 text-right font-mono tabular-nums ${
+                                                                className={`px-4 py-3 text-right tabular-nums ${
                                                                     account.totalProfit >= 0
                                                                         ? 'text-green-400'
                                                                         : 'text-red-400'
@@ -793,7 +788,7 @@ const Reports = () => {
                                                                 {fmt2(Math.abs(account.totalProfit))}
                                                             </td>
                                                             <td
-                                                                className={`px-4 py-3 text-right font-mono tabular-nums ${
+                                                                className={`px-4 py-3 text-right tabular-nums ${
                                                                     account.totalInvested > 0 && account.totalProfit >= 0
                                                                         ? 'text-green-400'
                                                                         : account.totalProfit < 0
@@ -823,7 +818,7 @@ const Reports = () => {
                                         <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                             Total Invested
                                         </div>
-                                        <div className="font-mono tabular-nums font-bold text-lg text-white mt-0.5">
+                                        <div className="tabular-nums font-bold text-lg text-white mt-0.5">
                                             ${fmt2(member.totalInvested)}
                                         </div>
                                     </div>
@@ -831,7 +826,7 @@ const Reports = () => {
                                         <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                             Total Current Value
                                         </div>
-                                        <div className="font-mono tabular-nums font-bold text-lg text-white mt-0.5">
+                                        <div className="tabular-nums font-bold text-lg text-white mt-0.5">
                                             ${fmt2(member.totalValue)}
                                         </div>
                                     </div>
@@ -840,7 +835,7 @@ const Reports = () => {
                                             Total Profit/Loss
                                         </div>
                                         <div
-                                            className={`font-mono tabular-nums font-bold text-lg mt-0.5 ${
+                                            className={`tabular-nums font-bold text-lg mt-0.5 ${
                                                 member.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'
                                             }`}
                                         >
@@ -869,7 +864,7 @@ const Reports = () => {
                                             <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                                 Total Invested
                                             </div>
-                                            <div className="font-mono tabular-nums font-bold text-xl text-white mt-1">
+                                            <div className="tabular-nums font-bold text-xl text-white mt-1">
                                                 ${fmt2(grandInvested)}
                                             </div>
                                         </div>
@@ -877,7 +872,7 @@ const Reports = () => {
                                             <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                                                 Total Current Value
                                             </div>
-                                            <div className="font-mono tabular-nums font-bold text-xl text-white mt-1">
+                                            <div className="tabular-nums font-bold text-xl text-white mt-1">
                                                 ${fmt2(grandValue)}
                                             </div>
                                         </div>
@@ -886,7 +881,7 @@ const Reports = () => {
                                                 Total Profit/Loss
                                             </div>
                                             <div
-                                                className={`font-mono tabular-nums font-bold text-xl mt-1 ${
+                                                className={`tabular-nums font-bold text-xl mt-1 ${
                                                     grandProfit >= 0 ? 'text-green-400' : 'text-red-400'
                                                 }`}
                                             >

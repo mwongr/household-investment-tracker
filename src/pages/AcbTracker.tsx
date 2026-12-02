@@ -444,16 +444,11 @@ const AcbTracker = () => {
         <div className="space-y-6 pb-12">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                    <div className="p-3 bg-blue-500/15 rounded-2xl border border-blue-500/35 text-blue-400 shadow-sm">
-                        <Calculator size={24} />
-                    </div>
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">ACB Tracker</h1>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                            Track Adjusted Cost Base, Return of Capital &amp; capital gains for non-registered accounts
-                        </p>
-                    </div>
+                <div>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">ACB Tracker</h1>
+                    <p className="text-sm text-slate-300 mt-0.5">
+                        Track Adjusted Cost Base, Return of Capital &amp; capital gains for non-registered accounts
+                    </p>
                 </div>
                 <button
                     onClick={() => setIsAddAccountModalOpen(true)}
@@ -468,9 +463,8 @@ const AcbTracker = () => {
                 {/* Left Sidebar: Accounts */}
                 <aside className="w-full lg:w-72 shrink-0 flex flex-col gap-3 lg:sticky lg:top-24">
                     <div className="flex justify-between items-center bg-slate-800/95 px-4 py-3.5 rounded-2xl border border-slate-700/90 shadow-xl">
-                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                            <Calculator size={16} className="text-blue-400" />
-                            <span>ACB Accounts</span>
+                        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+                            ACB Accounts
                         </h2>
                         <button
                             onClick={() => setIsAddAccountModalOpen(true)}
@@ -578,7 +572,7 @@ const AcbTracker = () => {
                                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                                             ACB Accounts
                                         </p>
-                                        <p className="text-2xl font-bold font-mono tabular-nums text-white">
+                                        <p className="text-2xl font-bold tabular-nums text-white">
                                             {allAccountOverviews.length}
                                         </p>
                                     </div>
@@ -586,7 +580,7 @@ const AcbTracker = () => {
                                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
                                             Combined Total ACB
                                         </p>
-                                        <p className="text-2xl font-bold font-mono tabular-nums text-white">
+                                        <p className="text-2xl font-bold tabular-nums text-white">
                                             $
                                             {fmt2(
                                                 allAccountOverviews.reduce((sum, o) => sum + o.totalAcb, 0)
@@ -604,7 +598,7 @@ const AcbTracker = () => {
                                             );
                                             return (
                                                 <p
-                                                    className={`text-2xl font-bold font-mono tabular-nums ${
+                                                    className={`text-2xl font-bold tabular-nums ${
                                                         totalCg >= 0 ? 'text-green-400' : 'text-red-400'
                                                     }`}
                                                 >
@@ -666,7 +660,7 @@ const AcbTracker = () => {
                                                         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">
                                                             Total ACB
                                                         </p>
-                                                        <p className="font-mono tabular-nums font-bold text-base text-white">
+                                                        <p className="tabular-nums font-bold text-base text-white">
                                                             ${fmt2(totalAcb)}
                                                         </p>
                                                     </div>
@@ -675,7 +669,7 @@ const AcbTracker = () => {
                                                             Realized CG
                                                         </p>
                                                         <p
-                                                            className={`font-mono tabular-nums font-bold text-base ${
+                                                            className={`tabular-nums font-bold text-base ${
                                                                 totalCg >= 0 ? 'text-green-400' : 'text-red-400'
                                                             }`}
                                                         >
@@ -689,7 +683,7 @@ const AcbTracker = () => {
                                                         {tickers.slice(0, 6).map(t => (
                                                             <span
                                                                 key={t}
-                                                                className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200"
+                                                                className="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200"
                                                             >
                                                                 {t}
                                                             </span>
@@ -809,26 +803,26 @@ const AcbTracker = () => {
                                                             onClick={() => setSelectedTicker(summary.ticker)}
                                                             className={`cursor-pointer transition-colors ${
                                                                 isSelected
-                                                                    ? 'bg-blue-500/15 hover:bg-blue-500/20'
+                                                                    ? 'acb-selected-row bg-blue-500/15 hover:bg-blue-500/20'
                                                                     : 'hover:bg-slate-750/60'
                                                             }`}
                                                         >
-                                                            <td className="px-5 py-3.5 font-mono font-bold text-white whitespace-nowrap">
+                                                            <td className="px-5 py-3.5 font-bold text-white whitespace-nowrap">
                                                                 <span className={isSelected ? 'text-blue-400' : 'text-white'}>
                                                                     {summary.ticker}
                                                                 </span>
                                                             </td>
-                                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums text-slate-200 whitespace-nowrap">
+                                                            <td className="px-4 py-3.5 text-right tabular-nums text-slate-200 whitespace-nowrap">
                                                                 {formatShares(summary.shares)}
                                                             </td>
-                                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums font-semibold text-white whitespace-nowrap">
+                                                            <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-white whitespace-nowrap">
                                                                 ${fmt2(summary.acb)}
                                                             </td>
-                                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums font-bold text-blue-400 whitespace-nowrap">
+                                                            <td className="px-4 py-3.5 text-right tabular-nums font-bold text-blue-400 whitespace-nowrap">
                                                                 ${fmt4(summary.acbPerShare)}
                                                             </td>
                                                             <td
-                                                                className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold whitespace-nowrap ${
+                                                                className={`px-4 py-3.5 text-right tabular-nums font-bold whitespace-nowrap ${
                                                                     summary.cg >= 0 ? 'text-green-400' : 'text-red-400'
                                                                 }`}
                                                             >
@@ -878,11 +872,11 @@ const AcbTracker = () => {
                                                 }`}
                                             >
                                                 <div className="flex justify-between items-center mb-3.5">
-                                                    <h3 className="text-xl font-bold font-mono text-white">
+                                                    <h3 className="text-xl font-bold text-white">
                                                         {summary.ticker}
                                                     </h3>
                                                     <div className="flex items-center gap-1.5">
-                                                        <span className="text-xs font-mono font-bold px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg text-slate-200">
+                                                        <span className="text-xs font-bold px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg text-slate-200">
                                                             {formatShares(summary.shares)} shs
                                                         </span>
                                                         <button
@@ -912,7 +906,7 @@ const AcbTracker = () => {
                                                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">
                                                             Total ACB
                                                         </p>
-                                                        <p className="font-mono tabular-nums font-bold text-sm text-white">
+                                                        <p className="tabular-nums font-bold text-sm text-white">
                                                             ${fmt2(summary.acb)}
                                                         </p>
                                                     </div>
@@ -920,7 +914,7 @@ const AcbTracker = () => {
                                                         <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">
                                                             ACB / Share
                                                         </p>
-                                                        <p className="font-mono tabular-nums font-bold text-sm text-blue-400">
+                                                        <p className="tabular-nums font-bold text-sm text-blue-400">
                                                             ${fmt4(summary.acbPerShare)}
                                                         </p>
                                                     </div>
@@ -929,7 +923,7 @@ const AcbTracker = () => {
                                                             Realized CG
                                                         </span>
                                                         <span
-                                                            className={`font-mono tabular-nums font-bold text-sm ${
+                                                            className={`tabular-nums font-bold text-sm ${
                                                                 summary.cg >= 0 ? 'text-green-400' : 'text-red-400'
                                                             }`}
                                                         >
@@ -948,7 +942,7 @@ const AcbTracker = () => {
                                 <section className="bg-slate-800/95 border border-slate-700/90 rounded-2xl shadow-xl overflow-hidden flex flex-col">
                                     <div className="px-5 py-4 border-b border-slate-700/80 flex flex-wrap justify-between items-center gap-4 bg-slate-900/80">
                                         <h3 className="text-lg font-bold text-white tracking-tight">
-                                            <span className="text-blue-400 font-mono">{selectedTicker}</span> Tracking
+                                            <span className="text-blue-400">{selectedTicker}</span> Tracking
                                             History
                                         </h3>
 
@@ -958,7 +952,7 @@ const AcbTracker = () => {
                                                     Year:
                                                 </span>
                                                 <select
-                                                    className="bg-slate-800 border border-slate-700 rounded-xl py-1.5 px-3 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500"
+                                                    className="bg-slate-800 border border-slate-700 rounded-xl py-1.5 px-3 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
                                                     value={selectedYear}
                                                     onChange={e => setSelectedYear(e.target.value)}
                                                 >
@@ -988,7 +982,7 @@ const AcbTracker = () => {
                                                         {selectedYear} Gain/Loss
                                                     </p>
                                                     <p
-                                                        className={`font-mono tabular-nums text-lg font-bold ${
+                                                        className={`tabular-nums text-lg font-bold ${
                                                             yearSummary.totalGains >= 0
                                                                 ? 'text-green-400'
                                                                 : 'text-red-400'
@@ -1002,7 +996,7 @@ const AcbTracker = () => {
                                                     <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                                                         Total Buys
                                                     </p>
-                                                    <p className="font-mono tabular-nums text-lg font-bold text-white">
+                                                    <p className="tabular-nums text-lg font-bold text-white">
                                                         {yearSummary.buys}
                                                     </p>
                                                 </div>
@@ -1010,7 +1004,7 @@ const AcbTracker = () => {
                                                     <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                                                         Total Sells
                                                     </p>
-                                                    <p className="font-mono tabular-nums text-lg font-bold text-white">
+                                                    <p className="tabular-nums text-lg font-bold text-white">
                                                         {yearSummary.sells}
                                                     </p>
                                                 </div>
@@ -1018,7 +1012,7 @@ const AcbTracker = () => {
                                                     <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
                                                         CG Dividends
                                                     </p>
-                                                    <p className="font-mono tabular-nums text-lg font-bold text-white">
+                                                    <p className="tabular-nums text-lg font-bold text-white">
                                                         {yearSummary.dividends}
                                                     </p>
                                                 </div>
@@ -1037,10 +1031,10 @@ const AcbTracker = () => {
                                                     <th className="px-4 py-3.5 text-right">Amount</th>
                                                     <th className="px-4 py-3.5 text-right">Shares Bal.</th>
                                                     <th className="px-4 py-3.5 text-right">ACB +/-</th>
-                                                    <th className="px-4 py-3.5 text-right bg-blue-500/10 text-blue-400">
+                                                    <th className="px-4 py-3.5 text-right">
                                                         Total ACB
                                                     </th>
-                                                    <th className="px-4 py-3.5 text-right bg-blue-500/10 text-blue-400">
+                                                    <th className="px-4 py-3.5 text-right">
                                                         ACB/Share
                                                     </th>
                                                     <th className="px-4 py-3.5 text-right">Gain/Loss</th>
@@ -1062,25 +1056,12 @@ const AcbTracker = () => {
                                                                 key={row.tx.id}
                                                                 className="hover:bg-slate-750/60 transition-colors"
                                                             >
-                                                                <td className="px-4 py-3.5 text-slate-300 font-mono tabular-nums whitespace-nowrap">
+                                                                <td className="px-4 py-3.5 text-slate-300 tabular-nums whitespace-nowrap">
                                                                     {row.tx.date}
                                                                 </td>
                                                                 <td className="px-4 py-3.5">
                                                                     <div className="flex flex-col items-start gap-1">
-                                                                        <span
-                                                                            className={`px-2 py-0.5 rounded-md text-xs font-bold uppercase border ${
-                                                                                [
-                                                                                    'Buy',
-                                                                                    'Reinvested Dividend',
-                                                                                    'Reinvested Capital Gains Distribution',
-                                                                                    'Split',
-                                                                                ].includes(row.tx.type)
-                                                                                    ? 'bg-green-500/15 border-green-500/35 text-green-400'
-                                                                                    : row.tx.type === 'Sell'
-                                                                                    ? 'bg-red-500/15 border-red-500/35 text-red-400'
-                                                                                    : 'bg-blue-500/15 border-blue-500/35 text-blue-400'
-                                                                            }`}
-                                                                        >
+                                                                        <span className="text-slate-200">
                                                                             {row.tx.type === 'Split' && row.tx.splitFrom && row.tx.splitTo
                                                                                 ? `Split (${row.tx.splitTo}-for-${row.tx.splitFrom})`
                                                                                 : row.tx.type}
@@ -1093,7 +1074,7 @@ const AcbTracker = () => {
                                                                     </div>
                                                                 </td>
                                                                 <td
-                                                                    className={`px-4 py-3.5 text-right font-mono tabular-nums font-semibold ${
+                                                                    className={`px-4 py-3.5 text-right tabular-nums font-semibold ${
                                                                         row.sharesChange > 0
                                                                             ? 'text-green-400'
                                                                             : row.sharesChange < 0
@@ -1106,17 +1087,17 @@ const AcbTracker = () => {
                                                                         ? formatShares(row.sharesChange)
                                                                         : '—'}
                                                                 </td>
-                                                                <td className="px-4 py-3.5 text-right font-mono tabular-nums text-slate-200">
+                                                                <td className="px-4 py-3.5 text-right tabular-nums text-slate-200">
                                                                     {rowInfo.price}
                                                                 </td>
-                                                                <td className="px-4 py-3.5 text-right font-mono tabular-nums text-slate-200">
+                                                                <td className="px-4 py-3.5 text-right tabular-nums text-slate-200">
                                                                     {rowInfo.amount}
                                                                 </td>
-                                                                <td className="px-4 py-3.5 text-right font-mono tabular-nums text-slate-200">
+                                                                <td className="px-4 py-3.5 text-right tabular-nums text-slate-200">
                                                                     {formatShares(row.sharesAfter)}
                                                                 </td>
                                                             <td
-                                                                className={`px-4 py-3.5 text-right font-mono tabular-nums font-semibold ${
+                                                                className={`px-4 py-3.5 text-right tabular-nums font-semibold ${
                                                                     row.acbChange > 0
                                                                         ? 'text-green-400'
                                                                         : row.acbChange < 0
@@ -1129,14 +1110,14 @@ const AcbTracker = () => {
                                                                     ? `$${fmt2(Math.abs(row.acbChange))}`
                                                                     : '—'}
                                                             </td>
-                                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums font-bold text-white bg-blue-500/10">
+                                                            <td className="px-4 py-3.5 text-right tabular-nums font-bold text-white">
                                                                 ${fmt2(row.acbAfter)}
                                                             </td>
-                                                            <td className="px-4 py-3.5 text-right font-mono tabular-nums font-bold text-blue-400 bg-blue-500/10">
+                                                            <td className="px-4 py-3.5 text-right tabular-nums font-bold text-blue-400">
                                                                 ${fmt4(row.acbPerShare)}
                                                             </td>
                                                             <td
-                                                                className={`px-4 py-3.5 text-right font-mono tabular-nums font-bold ${
+                                                                className={`px-4 py-3.5 text-right tabular-nums font-bold ${
                                                                     row.capitalGainOrLoss > 0
                                                                         ? 'text-green-400'
                                                                         : row.capitalGainOrLoss < 0
@@ -1271,7 +1252,7 @@ const AcbTracker = () => {
                                     <input
                                         type="text"
                                         required
-                                        className={`${inputClass} font-mono font-bold uppercase`}
+                                        className={`${inputClass} font-bold uppercase`}
                                         value={txForm.ticker || ''}
                                         onChange={e =>
                                             setTxForm({ ...txForm, ticker: e.target.value.toUpperCase() })
@@ -1286,7 +1267,7 @@ const AcbTracker = () => {
                                     <input
                                         type="date"
                                         required
-                                        className={`${inputClass} font-mono`}
+                                        className={`${inputClass}`}
                                         value={txForm.date}
                                         onChange={e => setTxForm({ ...txForm, date: e.target.value })}
                                     />
@@ -1337,7 +1318,7 @@ const AcbTracker = () => {
                                                     step="any"
                                                     min="0"
                                                     required
-                                                    className={`${inputClass} input-no-spinner font-mono`}
+                                                    className={`${inputClass} input-no-spinner`}
                                                     value={txForm.shares ?? ''}
                                                     onChange={e => setTxForm({ ...txForm, shares: e.target.value })}
                                                 />
@@ -1351,7 +1332,7 @@ const AcbTracker = () => {
                                                     step="any"
                                                     min="0"
                                                     required
-                                                    className={`${inputClass} input-no-spinner font-mono`}
+                                                    className={`${inputClass} input-no-spinner`}
                                                     value={txForm.pricePerShare ?? ''}
                                                     onChange={e =>
                                                         setTxForm({ ...txForm, pricePerShare: e.target.value })
@@ -1367,7 +1348,7 @@ const AcbTracker = () => {
                                                 type="number"
                                                 step="any"
                                                 min="0"
-                                                className={`${inputClass} input-no-spinner font-mono`}
+                                                className={`${inputClass} input-no-spinner`}
                                                 placeholder="0.00"
                                                 value={txForm.commission ?? ''}
                                                 onChange={e => setTxForm({ ...txForm, commission: e.target.value })}
@@ -1401,7 +1382,7 @@ const AcbTracker = () => {
                                             step="any"
                                             min="0"
                                             required
-                                            className={`${inputClass} input-no-spinner font-mono`}
+                                            className={`${inputClass} input-no-spinner`}
                                             value={txForm.amount ?? ''}
                                             onChange={e => setTxForm({ ...txForm, amount: e.target.value })}
                                         />
@@ -1421,7 +1402,7 @@ const AcbTracker = () => {
                                                 step="any"
                                                 min="0"
                                                 required
-                                                className={`${inputClass} input-no-spinner font-mono`}
+                                                className={`${inputClass} input-no-spinner`}
                                                 value={txForm.reinvestedAmount ?? ''}
                                                 onChange={e =>
                                                     setTxForm({ ...txForm, reinvestedAmount: e.target.value })
@@ -1437,7 +1418,7 @@ const AcbTracker = () => {
                                                 step="any"
                                                 min="0"
                                                 required
-                                                className={`${inputClass} input-no-spinner font-mono`}
+                                                className={`${inputClass} input-no-spinner`}
                                                 value={txForm.reinvestedShares ?? ''}
                                                 onChange={e =>
                                                     setTxForm({ ...txForm, reinvestedShares: e.target.value })
@@ -1458,7 +1439,7 @@ const AcbTracker = () => {
                                                 step="any"
                                                 min="0.0001"
                                                 required
-                                                className={`${inputClass} input-no-spinner font-mono`}
+                                                className={`${inputClass} input-no-spinner`}
                                                 value={txForm.splitFrom ?? ''}
                                                 onChange={e => setTxForm({ ...txForm, splitFrom: e.target.value })}
                                             />
@@ -1472,7 +1453,7 @@ const AcbTracker = () => {
                                                 step="any"
                                                 min="0.0001"
                                                 required
-                                                className={`${inputClass} input-no-spinner font-mono`}
+                                                className={`${inputClass} input-no-spinner`}
                                                 value={txForm.splitTo ?? ''}
                                                 onChange={e => setTxForm({ ...txForm, splitTo: e.target.value })}
                                             />

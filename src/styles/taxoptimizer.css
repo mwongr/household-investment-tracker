@@ -1191,22 +1191,22 @@
 }
 
 /* ============================================================
-   Light Mode Design System Overrides (Crisp Cards on Cream Canvas)
+   Light Mode Design System Overrides (Crisp Cards on #f7f9fd)
    ============================================================ */
 .light .tax-kpi-card {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  border-color: #e3e6ed;
+  box-shadow: 0 1px 2px rgba(18, 22, 29, 0.04), 0 2px 8px -2px rgba(18, 22, 29, 0.04);
 }
 
 .light .tax-kpi-card:hover {
-  border-color: #94a3b8;
+  border-color: #8f9298;
 }
 
 .light .tax-kpi-card.tax-kpi-hero {
   background: #ffffff;
-  border: 1px solid rgba(37, 99, 235, 0.35);
-  box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.1), 0 1px 2px rgba(15, 23, 42, 0.04);
+  border: 1px solid #a0c1ff;
+  box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.1), 0 1px 2px rgba(18, 22, 29, 0.04);
 }
 
 .light .tax-kpi-card.tax-kpi-hero::before {
@@ -1214,44 +1214,44 @@
 }
 
 .light .tax-kpi-card.tax-kpi-hero:hover {
-  border-color: rgba(37, 99, 235, 0.55);
+  border-color: #6d9eff;
   box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.14);
 }
 
 .light .tax-kpi-hero-icon {
-  background: rgba(4, 120, 87, 0.1);
-  border-color: rgba(4, 120, 87, 0.25);
-  color: #047857;
+  background: #e0f7e4;
+  border-color: rgba(0, 154, 70, 0.3);
+  color: #00672d;
 }
 
 .light .tax-kpi-hero-value {
-  color: #047857;
+  color: #00672d;
 }
 
 .light .tax-net-cost-pill {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: #f1f4fa;
+  border-color: #e3e6ed;
   color: var(--color-text-secondary);
 }
 
 .light .tax-refund-bar {
-  background: #e2e8f0;
+  background: #e3e6ed;
 }
 
 .light .tax-panel {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+  border-color: #e3e6ed;
+  box-shadow: 0 1px 2px rgba(18, 22, 29, 0.04), 0 2px 8px -2px rgba(18, 22, 29, 0.04);
 }
 
 .light .tax-panel-header {
-  background: #f8fafc;
-  border-bottom-color: #cbd5e1;
+  background: #ffffff;
+  border-bottom-color: #e3e6ed;
 }
 
 .light .tax-input {
   background: #ffffff;
-  border-color: #94a3b8;
+  border-color: #8f9298;
   color: var(--color-text-primary);
 }
 
@@ -1263,8 +1263,8 @@
 
 .light .tax-slider-card {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-color: #e3e6ed;
+  box-shadow: 0 1px 2px rgba(18, 22, 29, 0.04);
 }
 
 .light .tax-slider-currency {
@@ -1273,7 +1273,7 @@
 
 .light .tax-slider-input {
   background: #ffffff;
-  border-color: rgba(37, 99, 235, 0.38);
+  border-color: #a0c1ff;
 }
 
 .light .tax-slider {
@@ -1281,67 +1281,67 @@
     to right,
     #2563eb 0%,
     #2563eb var(--slider-pct, 50%),
-    #cbd5e1 var(--slider-pct, 50%),
-    #cbd5e1 100%
+    #e3e6ed var(--slider-pct, 50%),
+    #e3e6ed 100%
   );
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+  box-shadow: inset 0 1px 2px rgba(18, 22, 29, 0.14);
 }
 
 .light .tax-slider::-moz-range-track {
-  background: #cbd5e1;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+  background: #e3e6ed;
+  box-shadow: inset 0 1px 2px rgba(18, 22, 29, 0.14);
 }
 
 .light .tax-preset-btn {
   background: #ffffff;
-  border-color: #cbd5e1;
+  border-color: #e3e6ed;
   color: var(--color-text-secondary);
 }
 
 .light .tax-preset-btn:hover:not(:disabled) {
-  background: #eff6ff;
-  border-color: rgba(37, 99, 235, 0.45);
-  color: #1e3a8a;
+  background: #f0f5ff;
+  border-color: #a0c1ff;
+  color: #103993;
 }
 
 .light .tax-preset-btn.active {
-  background: #dbeafe;
+  background: #dde9ff;
   border-color: #2563eb;
-  color: #1e40af;
+  color: #103993;
 }
 
 .light .tax-preset-btn.sweetspot {
-  background: #ecfdf5;
-  border-color: rgba(4, 120, 87, 0.38);
-  color: #047857;
+  background: #e0f7e4;
+  border-color: rgba(0, 154, 70, 0.38);
+  color: #00672d;
 }
 
 .light .tax-preset-btn.sweetspot:hover:not(:disabled),
 .light .tax-preset-btn.sweetspot.active {
-  background: #d1fae5;
-  border-color: #059669;
-  color: #065f46;
+  background: #e0f7e4;
+  border-color: #009a46;
+  color: #00672d;
 }
 
 .light .tax-schedule-card {
   background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-color: #e3e6ed;
+  box-shadow: 0 1px 2px rgba(18, 22, 29, 0.04);
 }
 
 .light .tax-schedule-header {
-  background: #f1f5f9;
-  border-bottom-color: #cbd5e1;
+  background: #f1f4fa;
+  border-bottom-color: #e3e6ed;
 }
 
 .light .tax-extra-cash-row {
   background: #ffffff;
-  border-bottom-color: #e2e8f0;
+  border-bottom-color: #e3e6ed;
 }
 
 .light .layer-cake-bar-wrap {
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
-  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 10px rgba(18, 22, 29, 0.12);
+  border: 1px solid #e3e6ed;
 }
 
 .light .layer-cake-table th {
@@ -1355,64 +1355,64 @@
 }
 
 .light .layer-cake-table tr.shielded-row td {
-  background: rgba(37, 99, 235, 0.08);
-  color: #1e40af;
+  background: #f0f5ff;
+  color: #103993;
   font-weight: 500;
 }
 
 .light .milestone-card {
-  background: #eff6ff;
-  border-color: rgba(37, 99, 235, 0.3);
+  background: #f0f5ff;
+  border-color: #a0c1ff;
   box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
 }
 
 .light .milestone-title {
-  color: #1d4ed8;
+  color: #1a52d0;
 }
 
 .light .milestone-amount {
-  color: #1e3a8a;
+  color: #103993;
 }
 
 .light .milestone-bracket-drop {
   background: #ffffff;
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid #c4d9ff;
 }
 
-.light .milestone-from-rate { color: #b91c1c; }
-.light .milestone-to-rate   { color: #047857; }
+.light .milestone-from-rate { color: #90302e; }
+.light .milestone-to-rate   { color: #00672d; }
 
 .light .diminishing-warning {
-  background: #fffbeb;
-  border-color: rgba(217, 119, 6, 0.45);
+  background: #feedd7;
+  border-color: rgba(199, 134, 0, 0.45);
 }
 
 .light .diminishing-warning-icon {
-  background: rgba(217, 119, 6, 0.16);
-  color: #b45309;
+  background: rgba(199, 134, 0, 0.16);
+  color: #734c00;
 }
 
 .light .diminishing-warning-title {
-  color: #92400e;
+  color: #734c00;
 }
 
 .light .diminishing-warning-body {
-  color: #78350f;
+  color: #734c00;
 }
 
-.light .rate-high    { color: #b91c1c; }
-.light .rate-medium  { color: #c2410c; }
-.light .rate-low-mid { color: #b45309; }
-.light .rate-low     { color: #047857; }
+.light .rate-high    { color: #90302e; }
+.light .rate-medium  { color: #734c00; }
+.light .rate-low-mid { color: #734c00; }
+.light .rate-low     { color: #00672d; }
 
 .light .tax-modal-overlay {
-  background: rgba(28, 25, 23, 0.45);
+  background: rgba(18, 22, 29, 0.45);
 }
 
 .light .tax-modal-content {
   background: #ffffff;
   border-color: var(--color-border);
-  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.22);
+  box-shadow: 0 20px 50px rgba(18, 22, 29, 0.22);
 }
 
 .light .tax-modal-header,
@@ -1421,19 +1421,19 @@
 }
 
 .light .add-bracket-btn {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #f1f4fa;
+  border-color: #e3e6ed;
   color: var(--color-text-secondary);
 }
 
 .light .add-bracket-btn:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
+  background: #dde9ff;
+  border-color: #8f9298;
   color: var(--color-text-primary);
 }
 
 .light .delete-bracket-btn {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #f1f4fa;
+  border-color: #e3e6ed;
   color: var(--color-text-muted);
 }
